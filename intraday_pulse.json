@@ -1,20 +1,29 @@
 {
-  "updatedAt": "2026-11-30 17:36:43 (台灣時間)",
-  "updatedEpochMs": 1796031403451,
+  "updatedAt": "2026-12-01 00:32:59 (台灣時間)",
+  "updatedEpochMs": 1796056379972,
   "intervalMinutes": 20,
-  "sessionCode": "OFF_HOURS",
-  "checkpointLabel": "📡 盤中策略雷達快照",
-  "overallStrategy": "⚡ 盤中有 1 檔新買進候選股進入狙擊區！切忌早盤亂追，尾盤站穩再出手。",
+  "sessionCode": "US_QUIET_SCAN",
+  "checkpointLabel": "🔎 美股盤中 20m 巡檢撮合 (00:32)",
+  "overallStrategy": "🎯 盤中浮現 1 檔大 Boss 可執行買賣／防守訊號，請查看建議明細！",
   "executedTrades": [],
-  "bossActionableSignals": [],
+  "bossActionableSignals": [
+    {
+      "key": "NEWBUY:ANET:TRIGGER",
+      "type": "🎯 新買進觸價建議",
+      "title": "ANET Arista Networks 現價 182.88 (+4.66%)",
+      "detail": "現價 182.88 已越過 181.5！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 181.5 再進場。"
+    }
+  ],
   "alertedToday": {
-    "date": "2026-11-30",
-    "keys": []
+    "date": "2026-12-01",
+    "keys": [
+      "NEWBUY:ANET:TRIGGER"
+    ]
   },
   "fundLiveSummary": {
-    "navTwd": 1031250,
-    "totalReturnPct": 3.12,
-    "alphaVs0050Pct": -1.09,
+    "navTwd": 1029831,
+    "totalReturnPct": 2.98,
+    "alphaVs0050Pct": -1.23,
     "cashTwd": 139610
   },
   "marketPulse": {
@@ -22,8 +31,8 @@
     "twiiChangePct": 4.61,
     "tw0050Price": 96.9,
     "tw0050ChangePct": 4.87,
-    "usdTwd": 32.92,
-    "vix": 23.49
+    "usdTwd": 32.87,
+    "vix": 22.82
   },
   "positionAdvices": [
     {
@@ -31,14 +40,14 @@
       "name": "iShares 20+Y Treasury",
       "market": "US_ETF",
       "entryPrice": 82.24,
-      "intradayPrice": 81.27,
-      "dayChangePct": -1.18,
-      "pnlFromEntryPct": -1.18,
+      "intradayPrice": 81.09,
+      "dayChangePct": -0.22,
+      "pnlFromEntryPct": -1.4,
       "stopLoss": 80.1,
       "targetPrice": 88.5,
-      "distToStopPct": 1.44,
+      "distToStopPct": 1.22,
       "badge": "🟠 逼近防守線",
-      "advice": "距停損價 80.1 僅剩 1.44%，盤中嚴禁逢低攤平加碼，觀察尾盤低檔承接力道。",
+      "advice": "距停損價 80.1 僅剩 1.22%，盤中嚴禁逢低攤平加碼，觀察尾盤低檔承接力道。",
       "priority": 2
     },
     {
@@ -106,14 +115,14 @@
       "name": "Meta Platforms",
       "market": "US",
       "entryPrice": 609.89,
-      "intradayPrice": 628.96,
-      "dayChangePct": 3.13,
-      "pnlFromEntryPct": 3.13,
+      "intradayPrice": 627.4,
+      "dayChangePct": -0.25,
+      "pnlFromEntryPct": 2.87,
       "stopLoss": 584.0,
       "targetPrice": 715.0,
-      "distToStopPct": 7.15,
+      "distToStopPct": 6.92,
       "badge": "🔵 正常震盪・紀律續抱",
-      "advice": "盤中 +3.13% 溫和整理，距停損 584.0 尚有 7.15% 安全緩衝，維持原計畫續抱。",
+      "advice": "盤中 -0.25% 溫和整理，距停損 584.0 尚有 6.92% 安全緩衝，維持原計畫續抱。",
       "priority": 4
     },
     {
@@ -121,14 +130,14 @@
       "name": "Palantir Technologies",
       "market": "US",
       "entryPrice": 170.91,
-      "intradayPrice": 172.17,
-      "dayChangePct": 5.24,
-      "pnlFromEntryPct": 0.74,
+      "intradayPrice": 170.47,
+      "dayChangePct": -0.99,
+      "pnlFromEntryPct": -0.26,
       "stopLoss": 157.5,
       "targetPrice": 198.0,
-      "distToStopPct": 8.52,
-      "badge": "🟢 強於大盤・安心續抱",
-      "advice": "盤中 +5.24% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 157.5）。",
+      "distToStopPct": 7.61,
+      "badge": "🔵 正常震盪・紀律續抱",
+      "advice": "盤中 -0.99% 溫和整理，距停損 157.5 尚有 7.61% 安全緩衝，維持原計畫續抱。",
       "priority": 4
     },
     {
@@ -164,6 +173,22 @@
   ],
   "watchlistAdvices": [
     {
+      "symbol": "ANET",
+      "name": "Arista Networks",
+      "market": "US",
+      "intradayPrice": 182.88,
+      "dayChangePct": 4.66,
+      "breakoutBuyAbove": 181.5,
+      "pullbackBuyBelow": null,
+      "gapToTriggerPct": 0.0,
+      "shares": 9,
+      "stopLoss": 170.0,
+      "targetPrice": 212.0,
+      "badge": "⚡ 盤中越過觸發價（等尾盤確認）",
+      "advice": "現價 182.88 已越過 181.5！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 181.5 再進場。",
+      "priority": 1
+    },
+    {
       "symbol": "6223.TWO",
       "name": "旺矽",
       "market": "TW",
@@ -192,24 +217,8 @@
       "stopLoss": 538.0,
       "targetPrice": 655.0,
       "badge": "👀 兵臨城下・重點盯盤",
-      "advice": "現價 563.0（+9.53%）距右側突破價 565.0 僅差 0.36%！隨時可能點火攻關，列入今日頭號觀察名單（⚠️ 注意台幣目前 32.92 尚未升破 <32.90 濾網）。",
+      "advice": "現價 563.0（+9.53%）距右側突破價 565.0 僅差 0.36%！隨時可能點火攻關，列入今日頭號觀察名單。",
       "priority": 2
-    },
-    {
-      "symbol": "ANET",
-      "name": "Arista Networks",
-      "market": "US",
-      "intradayPrice": 174.73,
-      "dayChangePct": 6.55,
-      "breakoutBuyAbove": 181.5,
-      "pullbackBuyBelow": null,
-      "gapToTriggerPct": 3.87,
-      "shares": 9,
-      "stopLoss": 170.0,
-      "targetPrice": 212.0,
-      "badge": "⏳ 尚未進射程・觀望",
-      "advice": "現價 174.73（+6.55%）距突破門檻 181.5 尚差 3.87%，靜待右側轉強，盤中不摸底。",
-      "priority": 4
     },
     {
       "symbol": "3665.TW",
@@ -411,22 +420,22 @@
     }
   ],
   "scanHistoryToday": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "totalRuns": 1,
     "runs": [
       {
-        "time": "17:36:43",
-        "label": "📡 盤中策略雷達快照",
+        "time": "00:32:59",
+        "label": "🔎 美股盤中 20m 巡檢撮合 (00:32)",
         "twiiPrice": 41119.55,
         "twiiChangePct": 4.61,
-        "navTwd": 1031250,
-        "alphaPct": -1.09,
+        "navTwd": 1029831,
+        "alphaPct": -1.23,
         "quotesChecked": 26,
         "tradesCount": 0,
-        "activeBossSignals": 0,
-        "newBossSignals": 0,
+        "activeBossSignals": 1,
+        "newBossSignals": 1,
         "tgPushed": true,
-        "note": "📡 整點／關鍵哨推播完畢｜巡檢 26 檔即時報價"
+        "note": "🎯 觸發 1 筆新買賣建議（ANET Arista Networks 現價 182.88 (+4.66%)）"
       }
     ]
   }
