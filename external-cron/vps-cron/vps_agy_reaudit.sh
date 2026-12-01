@@ -5,7 +5,8 @@
 #
 # Production Stability Features:
 # 1. `flock` lockfile prevents overlapping runs.
-# 2. Explicit PATH resolution for cron environments.
+# 2. Runs in local non-interactive `--print` mode inside ~/alpha-cron/workspace
+#    using the VPS's authenticated `gh` CLI (since --remote-agent does not support --print).
 # 3. `--print-timeout 25m` prevents hung sessions.
 # 4. 1 automatic retry with 60s backoff on transient failure.
 # 5. Per-run logs stored in ~/alpha-cron/logs/ (auto-pruned to last 14 runs).
@@ -19,11 +20,12 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:$HOME/.gemini/bin:/usr/local/bin:/usr/bin:/bin:${PATH:-}"
 
 BASE_DIR="${HOME}/alpha-cron"
+WORK_DIR="${BASE_DIR}/workspace"
 LOG_DIR="${BASE_DIR}/logs"
 LOCK_FILE="/tmp/antigravity_agy_reaudit.lock"
 ENV_FILE="${ALPHA_CRON_ENV:-$HOME/.alpha_cron.env}"
 
-mkdir -p "$LOG_DIR"
+mkdir -p "$LOG_DIR" "$WORK_DIR"
 
 if [[ -f "$ENV_FILE" ]]; then
   # shellcheck disable=SC1090
@@ -33,16 +35,16 @@ fi
 AGY_BIN="${AGY_BIN:-$(command -v agy || true)}"
 AGY_TIMEOUT="${AGY_TIMEOUT:-25m}"
 AGY_EFFORT="${AGY_EFFORT:-medium}"
-# Default to --remote-agent so the cloud VM with gdrive/github/skills is used cleanly.
-# Set AGY_USE_LOCAL=1 in ~/.alpha_cron.env to run locally on VPS instead.
-AGY_USE_LOCAL="${AGY_USE_LOCAL:-0}"
-AGY_PROJECT="${AGY_PROJECT:-}"
 
-PROMPT='請載入 antigravity-group-hq 技能完成雲端無縫交接，並執行二部【每週例行深度 AI 財報／籌碼／選股重審】：
-1. 檢查剛由 20:00 排程更新的 alpha-stock-warroom/boss_watchlist.json（台股 10 檔＋美股 15 檔）與 portfolio.json（百萬模擬倉）。
-2. 針對本週劇烈變動、跌破防守線、觸及減碼區或強勢突破月季線之標的，喚醒二部 PRO 風控官（或直接進行深度基本面、新聞催化與均線風險重審），必要時更新 boss_watchlist.json 的防守死線／反彈減碼區／croOneLiner 與模擬倉條件單。
-3. 將本次重審結論同步更新至 alpha-stock-warroom（commit & push）、24/7 RPG 辦公室 state.json（打卡回報）與 Google Drive（sync_to_drive.py）。
-4. 若有重大換股建議或風控調整，直接透過 send_telegram_alert.py 或 Telegram API 推播精簡結論給大 Boss。嚴守 $0 零成本原則，禁止任何付費操作。'
+PROMPT='你是 Antigravity 集團第二事業部（Alpha 股市投資戰情部）總管與 PRO 毒舌風控官。請於本機工作目錄執行【每週例行深度 AI 財報／籌碼／選股重審】（嚴守 $0 零成本原則，禁止任何付費操作）：
+1. 確保本目錄下有最新的兩個倉庫（若無則用 gh repo clone，有則 git pull --ff-only）：
+   - howardKung/alpha-stock-warroom
+   - howardKung/project-lifeblood-rpg-office
+2. 讀取 alpha-stock-warroom/boss_watchlist.json（大 Boss 台股 10 檔＋美股 15 檔）與 portfolio.json（百萬模擬倉）及最新 daily-reports/ 報告。
+3. 針對本週劇烈變動、跌破防守死線、觸及反彈減碼區或強勢突破月季線之標的，進行深度基本面、新聞催化與均線結構重審，必要時更新 boss_watchlist.json 的防守死線／反彈減碼區／croOneLiner 與模擬倉檢討摘要。
+4. 將本次深度重審重點報告寫入 alpha-stock-warroom/daily-reports/ai-reaudit-YYYY-MM-DD.md，並更新 project-lifeblood-rpg-office/state.json 的 reports 置頂打卡回報（以台灣時間記錄）。
+5. Commit 並 Push 兩個倉庫至 origin main（若本機無 gdrive CLI 則略過 Drive 同步，下次雲端視窗交接會自動從 GitHub main 同步回 Drive）。
+6. 最後輸出一段精簡中文總結（含台股 10 檔、美股 15 檔與模擬倉重點動作）。'
 
 check_env() {
   echo "[CHECK] Taiwan Time: $(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S %a TWT')"
@@ -52,8 +54,12 @@ check_env() {
   fi
   echo "[OK] Found agy CLI: $AGY_BIN"
   "$AGY_BIN" models >/dev/null 2>&1 && echo "[OK] agy CLI auth & models reachable" || echo "[WARN] 'agy models' returned non-zero; verify agy login on this VPS."
-  echo "[INFO] Mode: $([[ "$AGY_USE_LOCAL" == "1" ]] && echo 'Local VPS' || echo 'Remote Cloud Agent (--remote-agent)')"
-  [[ -n "$AGY_PROJECT" ]] && echo "[INFO] Project: $AGY_PROJECT" || echo "[INFO] Project: (default remote project)"
+  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    echo "[OK] gh CLI authenticated (can clone/push alpha-stock-warroom & project-lifeblood-rpg-office)"
+  else
+    echo "[WARN] gh CLI not authenticated — git push may fail."
+  fi
+  echo "[INFO] Mode: Local VPS Print Mode (--print, workspace: $WORK_DIR)"
 }
 
 run_audit() {
@@ -69,18 +75,21 @@ run_audit() {
     exit 0
   fi
 
+  cd "$WORK_DIR"
+
   local date_tag run_log
   date_tag="$(TZ='Asia/Taipei' date '+%Y-%m-%d_%H%M')"
   run_log="${LOG_DIR}/agy_reaudit_${date_tag}.log"
 
-  local cmd=("$AGY_BIN" "--print-timeout" "$AGY_TIMEOUT" "--mode" "auto" "--dangerously-skip-permissions" "--effort" "$AGY_EFFORT")
-  if [[ "$AGY_USE_LOCAL" != "1" ]]; then
-    cmd+=("--remote-agent")
-  fi
-  if [[ -n "$AGY_PROJECT" ]]; then
-    cmd+=("--project" "$AGY_PROJECT")
-  fi
-  cmd+=("--print=${PROMPT}")
+  local cmd=(
+    "$AGY_BIN"
+    "--print-timeout" "$AGY_TIMEOUT"
+    "--mode" "auto"
+    "--dangerously-skip-permissions"
+    "--effort" "$AGY_EFFORT"
+    "--add-dir" "$WORK_DIR"
+    "--print=${PROMPT}"
+  )
 
   local attempt=1
   local max_attempts=2
