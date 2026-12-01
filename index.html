@@ -226,7 +226,8 @@
     <!-- Navigation Tabs -->
     <div class="tabs">
       <button class="tab-btn active" data-tab="holdings">🎯 分析結果 vs 預期目標 vs 實際績效</button>
-      <button class="tab-btn tab-btn-news" data-tab="boss">👑 大 Boss 10 檔 PRO 處方箋</button>
+      <button class="tab-btn tab-btn-news" data-tab="boss">🇹🇼 大 Boss 台股 10 檔</button>
+      <button class="tab-btn tab-btn-news" data-tab="boss-us">🇺🇸 大 Boss 美股 15 檔</button>
       <button class="tab-btn" data-tab="daily">📅 每日投資結果報告 (Daily Reports)</button>
       <button class="tab-btn" data-tab="research">🏛️ 二部總經・供應鏈・風控研報摘要</button>
       <button class="tab-btn tab-btn-news" data-tab="news">📰 大 Boss 情報早報 ＆ 社群輿情站</button>
@@ -340,7 +341,9 @@
             <thead>
               <tr>
                 <th>象限 / 標的</th>
+                <th class="num">股數 / 成本價</th>
                 <th class="num">最新市價 (今日%)</th>
+                <th class="num">帳面損益 (TWD / %)</th>
                 <th class="num">20MA 月線</th>
                 <th>🛡️ 軌道 ①：下檔鐵血防守死線</th>
                 <th>🎯 軌道 ②：上檔反彈減碼／停利價</th>
@@ -362,15 +365,26 @@
         </div>
         <div id="boss-activation-box" class="grid-2"></div>
       </div>
+    </section>
 
-      <!-- Boss 15 US Holdings Live PnL & Risk Radar -->
-      <div class="card" id="boss-us-card" style="margin-top: 18px; border-color: rgba(56, 189, 248, 0.65); background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(14, 42, 71, 0.48));">
+    <!-- Tab 1.6: Boss 15 US Holdings Live PnL & Risk Radar -->
+    <section id="tab-boss-us" class="hidden">
+      <div class="card" id="boss-us-card" style="border-color: rgba(56, 189, 248, 0.65); background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(14, 42, 71, 0.48));">
         <div class="card-title">
           <span>🇺🇸 大 Boss 美股 15 檔即時損益 ＆ PRO 毒舌風控盯盤雷達</span>
           <span id="boss-us-sync-badge" class="tag tag-gold">載入美股 15 檔中...</span>
         </div>
         <div id="boss-us-xray-box" style="margin-bottom: 14px;"></div>
         <div id="boss-us-summary-pills" class="bench-pills" style="margin-bottom: 14px;"></div>
+
+        <!-- US Quadrant Filter Pills -->
+        <div id="boss-us-quad-filters" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <button class="tab-btn active" data-us-quad="ALL" style="padding:6px 12px; font-size:12px;">📋 全部 15 檔美股</button>
+          <button class="tab-btn" data-us-quad="Q1" style="padding:6px 12px; font-size:12px;">🟢 Q1 強勢領頭羊</button>
+          <button class="tab-btn" data-us-quad="Q2" style="padding:6px 12px; font-size:12px;">🛡️ Q2 核心壓艙倉</button>
+          <button class="tab-btn" data-us-quad="Q3" style="padding:6px 12px; font-size:12px;">🟡 Q3 反彈整合組</button>
+          <button class="tab-btn" data-us-quad="Q4" style="padding:6px 12px; font-size:12px;">🔴 Q4 高危汰弱組</button>
+        </div>
 
         <div style="overflow-x:auto;">
           <table>
@@ -1055,7 +1069,7 @@
     }
 
     function activateMainTab(target) {
-      const tabs = ["holdings", "boss", "daily", "research", "news", "traffic"];
+      const tabs = ["holdings", "boss", "boss-us", "daily", "research", "news", "traffic"];
       if (!tabs.includes(target)) return;
       document.querySelectorAll(".tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
       tabs.forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== target));
@@ -1071,12 +1085,21 @@
     let BOSS_CFG = null;
     let PULSE_DATA = null;
     let selectedQuad = "ALL";
+    let selectedUsQuad = "ALL";
 
     document.querySelectorAll("#boss-quad-filters button").forEach(btn => {
       btn.addEventListener("click", () => {
         selectedQuad = btn.dataset.quad || "ALL";
         document.querySelectorAll("#boss-quad-filters button").forEach(b => b.classList.toggle("active", b.dataset.quad === selectedQuad));
         renderBossRadar();
+      });
+    });
+
+    document.querySelectorAll("#boss-us-quad-filters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedUsQuad = btn.dataset.usQuad || "ALL";
+        document.querySelectorAll("#boss-us-quad-filters button").forEach(b => b.classList.toggle("active", b.dataset.usQuad === selectedUsQuad));
+        renderBossUsRadar();
       });
     });
 
@@ -1133,6 +1156,10 @@
         const ma20 = Number(it.ma20 ?? live.ma20 ?? 0);
         const ma200 = Number(it.ma200 ?? live.ma200 ?? 0);
         const vsMa20 = live.vsMa20Pct ?? (px && ma20 ? Number((((px - ma20) / ma20) * 100).toFixed(2)) : null);
+        const cost = it.cost != null ? Number(it.cost) : null;
+        const shares = it.shares != null ? Number(it.shares) : null;
+        const pnlTwd = (px !== null && cost !== null && shares !== null) ? (px - cost) * shares : null;
+        const pnlPct = (px !== null && cost !== null && cost > 0) ? ((px - cost) / cost) * 100 : null;
         return {
           symbol: it.symbol,
           code: it.code || live.code || String(it.symbol || "").split(".")[0],
@@ -1142,6 +1169,10 @@
           sector: it.sector || live.sector || "",
           price: px,
           dayChangePct: chg,
+          cost,
+          shares,
+          pnlTwd,
+          pnlPct,
           ma20,
           ma50: Number(it.ma50 ?? live.ma50 ?? 0),
           ma200,
@@ -1162,6 +1193,11 @@
       const alertCnt = merged.filter(x => x.priority <= 2).length;
       const upCnt = merged.filter(x => x.dayChangePct !== null && x.dayChangePct > 0).length;
       const bestMover = merged.slice().sort((a, b) => (b.dayChangePct ?? -999) - (a.dayChangePct ?? -999))[0];
+      const twWithCost = merged.filter(x => x.cost !== null && x.shares !== null && x.price !== null);
+      const twTotCost = twWithCost.reduce((s, x) => s + x.cost * x.shares, 0);
+      const twTotMv = twWithCost.reduce((s, x) => s + x.price * x.shares, 0);
+      const twTotPnl = twTotMv - twTotCost;
+      const twTotPnlPct = twTotCost > 0 ? (twTotPnl / twTotCost) * 100 : 0;
 
       if (badgeEl) {
         badgeEl.textContent = PULSE_DATA && PULSE_DATA.updatedAt
@@ -1169,39 +1205,66 @@
           : `處方簽核：${(BOSS_CFG && BOSS_CFG.updatedAt) || "--"}`;
       }
 
-      pillsEl.innerHTML = `
-        <div class="bench-pill">
-          <div class="bench-pill-label">🟢 站上 20MA 月線領頭羊</div>
-          <div class="bench-pill-val" style="color:#10b981;">${aboveMa20Cnt} / ${merged.length} 檔（8112 至上）</div>
-        </div>
-        <div class="bench-pill">
-          <div class="bench-pill-label">⚡ 貼近防守 / 減碼警戒區</div>
-          <div class="bench-pill-val" style="color:${alertCnt > 0 ? '#fbbf24' : '#34d399'};">${alertCnt} 檔重點盯盤</div>
-        </div>
-        <div class="bench-pill">
-          <div class="bench-pill-label">🔥 今日盤中紅盤強勢王</div>
-          <div class="bench-pill-val">${upCnt} 檔紅盤${bestMover && bestMover.dayChangePct !== null ? ` · ${escHtml(bestMover.code)} ${fmtPct(bestMover.dayChangePct)}` : ""}</div>
-        </div>
-        <div class="bench-pill">
-          <div class="bench-pill-label">🛡️ 最高操作鐵律</div>
-          <div class="bench-pill-val" style="color:var(--gold); font-size:13px;">不砍阿呆谷 · 破底止血 / 彈月線瘦身</div>
-        </div>
-      `;
+      pillsEl.innerHTML = twWithCost.length > 0
+        ? `
+          <div class="bench-pill">
+            <div class="bench-pill-label">💵 台股總投入成本</div>
+            <div class="bench-pill-val">NT$${Math.round(twTotCost).toLocaleString()}</div>
+          </div>
+          <div class="bench-pill">
+            <div class="bench-pill-label">📊 最新總市值 (TWD)</div>
+            <div class="bench-pill-val" style="color:#7dd3fc;">NT$${Math.round(twTotMv).toLocaleString()}</div>
+          </div>
+          <div class="bench-pill">
+            <div class="bench-pill-label">📈 即時帳面總損益</div>
+            <div class="bench-pill-val" style="color:${twTotPnl >= 0 ? '#10b981' : '#f87171'};">${twTotPnl >= 0 ? '+' : '-'}NT$${Math.round(Math.abs(twTotPnl)).toLocaleString()} (${fmtPct(twTotPnlPct)})</div>
+          </div>
+          <div class="bench-pill">
+            <div class="bench-pill-label">🟢 站上 20MA / 重點警戒</div>
+            <div class="bench-pill-val" style="color:#10b981;">${aboveMa20Cnt}/${merged.length} 檔站月線 · ${alertCnt} 檔警戒</div>
+          </div>
+        `
+        : `
+          <div class="bench-pill">
+            <div class="bench-pill-label">🟢 站上 20MA 月線領頭羊</div>
+            <div class="bench-pill-val" style="color:#10b981;">${aboveMa20Cnt} / ${merged.length} 檔（8112 至上）</div>
+          </div>
+          <div class="bench-pill">
+            <div class="bench-pill-label">⚡ 貼近防守 / 減碼警戒區</div>
+            <div class="bench-pill-val" style="color:${alertCnt > 0 ? '#fbbf24' : '#34d399'};">${alertCnt} 檔重點盯盤</div>
+          </div>
+          <div class="bench-pill">
+            <div class="bench-pill-label">🔥 今日盤中紅盤強勢王</div>
+            <div class="bench-pill-val">${upCnt} 檔紅盤${bestMover && bestMover.dayChangePct !== null ? ` · ${escHtml(bestMover.code)} ${fmtPct(bestMover.dayChangePct)}` : ""}</div>
+          </div>
+          <div class="bench-pill">
+            <div class="bench-pill-label">💵 台股成本損益</div>
+            <div class="bench-pill-val" style="color:var(--gold); font-size:13px;">待大 Boss 提供台股 10 檔成本即自動計算</div>
+          </div>
+        `;
 
       const filtered = selectedQuad === "ALL" ? merged : merged.filter(x => x.quadrant === selectedQuad);
 
       tbody.innerHTML = filtered.map(b => {
         const chgCls = b.dayChangePct === null ? "" : (b.dayChangePct >= 0 ? "pos" : "neg");
         const ma20Cls = b.vsMa20Pct === null ? "" : (b.vsMa20Pct >= 0 ? "pos" : "neg");
+        const pnlCls = b.pnlTwd === null ? "" : (b.pnlTwd >= 0 ? "pos" : "neg");
         const qCol = quadColor(b.quadrant);
         const span = Math.max(0.01, b.resistanceOrTrim - b.defenseStop);
         const posPct = b.price !== null ? Math.max(2, Math.min(98, ((b.price - b.defenseStop) / span) * 100)) : 50;
+        const costHtml = b.cost !== null
+          ? `<strong>${b.shares !== null ? `${b.shares.toLocaleString()} 股` : "--"}</strong><div style="font-size:11.5px; color:var(--muted);">均價 ${b.cost}</div>`
+          : `<span style="font-size:11.5px; color:var(--muted);">待補成本</span>`;
+        const pnlHtml = b.pnlTwd !== null
+          ? `<strong class="${pnlCls}">${b.pnlTwd >= 0 ? "+" : "-"}NT$${Math.round(Math.abs(b.pnlTwd)).toLocaleString()}</strong><div class="${pnlCls}" style="font-size:11.5px;">${fmtPct(b.pnlPct)}</div>`
+          : (b.pnlPct !== null ? `<strong class="${pnlCls}">${fmtPct(b.pnlPct)}</strong>` : `<span style="color:var(--muted);">--</span>`);
         return `
           <tr>
             <td style="min-width:140px;">
               <span class="tag" style="border:1px solid ${qCol}; color:${qCol}; font-weight:800; margin-bottom:3px;">${escHtml(b.quadrantLabel)}</span><br/>
               <strong>${escHtml(b.code)}</strong> · ${escHtml(b.name)}
             </td>
+            <td class="num" style="white-space:nowrap;">${costHtml}</td>
             <td class="num" style="white-space:nowrap;">
               <strong style="font-size:14px;">${b.price !== null ? b.price.toLocaleString() : "--"}</strong>
               <div class="${chgCls}" style="font-size:11.5px;">${b.dayChangePct !== null ? fmtPct(b.dayChangePct) : "--"}</div>
@@ -1209,6 +1272,7 @@
                 <div class="prog-bar" style="width:${posPct}%; background:linear-gradient(90deg, #ef4444, #f59e0b, #10b981);"></div>
               </div>
             </td>
+            <td class="num" style="white-space:nowrap;">${pnlHtml}</td>
             <td class="num" style="white-space:nowrap;">
               ${b.ma20 ? b.ma20.toLocaleString() : "--"}
               <div class="${ma20Cls}" style="font-size:11px;">${b.vsMa20Pct !== null ? fmtPct(b.vsMa20Pct) : "--"}</div>
@@ -1230,6 +1294,7 @@
       cardsEl.innerHTML = filtered.map(b => {
         const chgCls = b.dayChangePct === null ? "" : (b.dayChangePct >= 0 ? "pos" : "neg");
         const qCol = quadColor(b.quadrant);
+        const costTag = b.cost !== null ? ` ｜ 成本 <strong>${b.cost}</strong>` : "";
         return `
           <div class="card" style="margin-bottom:0; border-left: 3px solid ${qCol};">
             <div class="card-title">
@@ -1239,7 +1304,7 @@
             <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${escHtml(b.sector)}</div>
             <div style="font-family:ui-monospace, monospace; font-size:12.5px; margin-bottom:8px; background:#0b1220; padding:6px 10px; border-radius:6px;">
               現價 <strong>${b.price !== null ? b.price.toLocaleString() : "--"}</strong>
-              (<span class="${chgCls}">${b.dayChangePct !== null ? fmtPct(b.dayChangePct) : "--"}</span>) ｜
+              (<span class="${chgCls}">${b.dayChangePct !== null ? fmtPct(b.dayChangePct) : "--"}</span>)${costTag} ｜
               20MA ${b.ma20} ｜ 50MA ${b.ma50} ｜ 200MA ${b.ma200}
             </div>
             <div style="font-size:12px; color:#fca5a5; margin-bottom:5px;">
@@ -1364,7 +1429,9 @@
         </div>
       `;
 
-      tbody.innerHTML = merged.map(b => {
+      const filteredUs = selectedUsQuad === "ALL" ? merged : merged.filter(x => x.quadrant === selectedUsQuad);
+
+      tbody.innerHTML = filteredUs.map(b => {
         const chgCls = b.chg === null ? "" : (b.chg >= 0 ? "pos" : "neg");
         const pnlCls = b.pnlUsd >= 0 ? "pos" : "neg";
         const qCol = quadColor(b.quadrant);

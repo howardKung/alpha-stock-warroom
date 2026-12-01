@@ -201,7 +201,7 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
     lines.extend([
         "",
         f"<b>💼 模擬倉盤前基準</b>：NAV <code>NT${nav:,}</code> (<code>{fmt_pct(ret_pct)}</code>) ｜ Alpha <code>{fmt_pct(alpha)}</code> ｜ 現金 <code>NT${cash:,}</code>",
-        f'🔗 <a href="{WARROOM_URL}?tab=boss">開啟戰情網 ＆ 持股損益面板 ↗</a>',
+        f'🔗 <a href="{WARROOM_URL}?tab={"boss-us" if is_us else "boss"}">開啟戰情網 ＆ 持股損益面板 ↗</a>',
     ])
     return "\n".join(lines)
 
