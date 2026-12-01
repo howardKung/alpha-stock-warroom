@@ -73,14 +73,14 @@ run_audit() {
   date_tag="$(TZ='Asia/Taipei' date '+%Y-%m-%d_%H%M')"
   run_log="${LOG_DIR}/agy_reaudit_${date_tag}.log"
 
-  local cmd=("$AGY_BIN" "--print" "--print-timeout" "$AGY_TIMEOUT" "--mode" "auto" "--dangerously-skip-permissions" "--effort" "$AGY_EFFORT")
+  local cmd=("$AGY_BIN" "--print-timeout" "$AGY_TIMEOUT" "--mode" "auto" "--dangerously-skip-permissions" "--effort" "$AGY_EFFORT")
   if [[ "$AGY_USE_LOCAL" != "1" ]]; then
     cmd+=("--remote-agent")
   fi
   if [[ -n "$AGY_PROJECT" ]]; then
     cmd+=("--project" "$AGY_PROJECT")
   fi
-  cmd+=("$PROMPT")
+  cmd+=("--print=${PROMPT}")
 
   local attempt=1
   local max_attempts=2
