@@ -122,6 +122,11 @@ run_tick() {
   if [[ $is_tue_sat -eq 1 && "$hhmm" == "05:35" ]]; then
     dispatch "RPG Office US Close Sync (05:35 TWT)" "$OFFICE_REPO" "daily_office_sync.yml" '{"slot":"us","trigger_source":"external_cron"}'
   fi
+
+  # 5. 二部每週兩次（週三、週日 20:00 TWT）台美股 25 檔均線重算與深度體檢
+  if [[ ("$dow" == "Wed" || "$dow" == "Sun") && "$hhmm" == "20:00" ]]; then
+    dispatch "Semi-Weekly Boss 25-Stock Re-Audit (${dow} 20:00 TWT)" "$WARROOM_REPO" "boss_semiweekly_reaudit.yml" '{"trigger_source":"external_cron"}'
+  fi
 }
 
 check_pat() {

@@ -1,0 +1,45 @@
+name: Semi-Weekly Boss 25-Stock & Market Re-Audit (Wed & Sun)
+
+on:
+  schedule:
+    # Backup schedule: Wed & Sun 20:00 Taiwan Time (12:00 UTC)
+    - cron: '0 12 * * 0,3'
+  workflow_dispatch:
+    inputs:
+      trigger_source:
+        description: 'Trigger source (manual / external_cron)'
+        required: false
+        default: 'manual'
+
+permissions:
+  contents: write
+
+jobs:
+  semiweekly-reaudit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Semi-Weekly 25-Stock MA/RS Re-Audit & Send Telegram Brief
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TRIGGER_SOURCE: ${{ inputs.trigger_source }}
+        run: python3 scripts/semiweekly_boss_reaudit.py
+
+      - name: Commit refreshed boss_watchlist.json & semi-weekly report
+        run: |
+          git config user.name "Alpha Semi-Weekly Re-Audit Bot"
+          git config user.email "alpha-reaudit@project-lifeblood.local"
+          git add boss_watchlist.json daily-reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "📋 Semi-weekly Boss 25-stock MA/RS re-audit $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M TWT')"
+            git pull --rebase -X ours origin main
+            git push origin main
+          fi
