@@ -193,16 +193,73 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
                 "<b>💰 金流一部 6 座收銀台流量日報</b>",
                 f"• Apify 5 機呼叫 <code>{ap.get('totalRuns', 0)}</code> 次（<code>{ap.get('totalUsers', 0)}</code> 人）｜ GH 14d 瀏覽 <code>{gh.get('totalViews14d', 0)}</code> / Clone <code>{gh.get('totalClones14d', 0)}</code> ｜ n8n 上架 <code>{n8.get('approvedCount', 0)}</code> 支",
             ])
+    else:
+        us_lines = build_boss_us_summary_lines()
+        if us_lines:
+            lines.extend(["", *us_lines])
 
     lines.extend([
         "",
         f"<b>💼 模擬倉盤前基準</b>：NAV <code>NT${nav:,}</code> (<code>{fmt_pct(ret_pct)}</code>) ｜ Alpha <code>{fmt_pct(alpha)}</code> ｜ 現金 <code>NT${cash:,}</code>",
-        f'🔗 <a href="{WARROOM_URL}?tab=boss">開啟戰情網 ＆ 流量監控面板 ↗</a>',
+        f'🔗 <a href="{WARROOM_URL}?tab=boss">開啟戰情網 ＆ 持股損益面板 ↗</a>',
     ])
     return "\n".join(lines)
 
 
-def build_settle_message(pf: dict, news: dict, now_tw: datetime) -> str:
+def build_boss_us_summary_lines(title: str = "🇺🇸【大 Boss 美股 15 檔即時損益與重點價位】") -> list[str]:
+    boss_cfg = load_json(BOSS_WATCH_PATH)
+    us_items = boss_cfg.get("usItems") or []
+    if not us_items:
+        return []
+    pulse = load_json(INTRADAY_PULSE_PATH)
+    live_map = {x.get("symbol"): x for x in (pulse.get("bossUsWatchAdvices") or [])}
+
+    rows = []
+    tot_cost = 0.0
+    tot_mv = 0.0
+    for it in us_items:
+        sym = it.get("symbol", "")
+        cost = float(it.get("cost") or 0.0)
+        shares = float(it.get("shares") or 0.0)
+        live = live_map.get(sym) or {}
+        px = float(live.get("intradayPrice") or it.get("lastPrice") or 0.0)
+        chg = float(live.get("dayChangePct") or 0.0)
+        if cost > 0 and shares > 0 and px > 0:
+            tot_cost += cost * shares
+            tot_mv += px * shares
+            pnl_pct = ((px - cost) / cost) * 100.0
+        else:
+            pnl_pct = 0.0
+        rows.append({
+            "sym": sym,
+            "px": px,
+            "cost": cost,
+            "chg": chg,
+            "pnl_pct": pnl_pct,
+            "defense": it.get("defenseStop", "--"),
+            "trim": it.get("resistanceOrTrim", "--"),
+            "priority": int(live.get("priority") or 4),
+            "badge": live.get("badge") or it.get("quadrantLabel", ""),
+        })
+
+    tot_pnl = tot_mv - tot_cost
+    tot_pnl_pct = ((tot_pnl / tot_cost) * 100.0) if tot_cost > 0 else 0.0
+    out = [
+        f"<b>{html.escape(title)}</b>",
+        f"• 總市值 <code>${tot_mv:,.0f}</code> / 成本 <code>${tot_cost:,.0f}</code> ➔ 帳面 <code>${tot_pnl:+,.0f}</code> (<code>{tot_pnl_pct:+.1f}%</code>)",
+    ]
+    ranked = sorted(rows, key=lambda r: (r["priority"], -abs(r["chg"])))
+    for r in ranked[:5]:
+        out.append(
+            f"• <b>{html.escape(r['sym'])}</b> <code>{r['px']:.2f}</code> (日<code>{r['chg']:+.1f}%</code>｜本<code>{r['cost']}</code>/<code>{r['pnl_pct']:+.1f}%</code>) [守{r['defense']}/壓{r['trim']}]"
+        )
+    if len(ranked) > 5:
+        rest = "、".join(f"{r['sym']}({r['pnl_pct']:+.0f}%)" for r in ranked[5:])
+        out.append(f"• 其餘 10 檔：<code>{html.escape(rest)}</code>")
+    return out
+
+
+def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "post_tw") -> str:
     s = pf.get("summary", {})
     reports = pf.get("dailyReports", [])
     latest = reports[0] if reports else {}
@@ -271,34 +328,39 @@ def build_settle_message(pf: dict, news: dict, now_tw: datetime) -> str:
         )
         lines.extend(["", f"📰 <b>最新市場頭條</b>：{html.escape(str(top_headline))}{src_html}"])
 
-    pulse = load_json(INTRADAY_PULSE_PATH)
-    boss_advices = pulse.get("bossWatchAdvices") or []
-    if boss_advices:
-        sorted_boss = sorted(boss_advices, key=lambda x: (x.get("priority", 4), -abs(float(x.get("dayChangePct", 0.0)))))
-        lines.extend(["", "<b>👑【大 Boss 台股 10 檔收盤強弱快篩】</b>"])
-        for b in sorted_boss[:5]:
-            lines.append(
-                f"• <b>{html.escape(str(b.get('code', '')))} {html.escape(str(b.get('name', '')))}</b> "
-                f"<code>{b.get('intradayPrice', '--')}</code> (<code>{float(b.get('dayChangePct', 0.0)):+.2f}%</code>) ➔ "
-                f"{html.escape(str(b.get('badge', '')))}"
-            )
-        if len(sorted_boss) > 5:
-            rest = "、".join(
-                f"{b.get('code', '')}({float(b.get('dayChangePct', 0.0)):+.1f}%)"
-                for b in sorted_boss[5:]
-            )
-            lines.append(f"• 其餘追蹤：<code>{html.escape(rest)}</code>")
+    if mode == "post_us":
+        us_lines = build_boss_us_summary_lines("🇺🇸【大 Boss 美股 15 檔收盤損益快篩】")
+        if us_lines:
+            lines.extend(["", *us_lines])
     else:
-        boss_cfg = load_json(BOSS_WATCH_PATH)
-        boss_items = boss_cfg.get("items", [])
-        if boss_items:
-            summary_codes = "、".join(f"{x.get('code', '')}{x.get('name', '')}" for x in boss_items[:5])
-            lines.extend(["", f"<b>👑【大 Boss 台股 10 檔收盤強弱快篩】</b>", f"• 常態監測中：{html.escape(summary_codes)} 等 10 檔（詳見戰情網專屬頁籤）"])
+        pulse = load_json(INTRADAY_PULSE_PATH)
+        boss_advices = pulse.get("bossWatchAdvices") or []
+        if boss_advices:
+            sorted_boss = sorted(boss_advices, key=lambda x: (x.get("priority", 4), -abs(float(x.get("dayChangePct", 0.0)))))
+            lines.extend(["", "<b>👑【大 Boss 台股 10 檔收盤強弱快篩】</b>"])
+            for b in sorted_boss[:5]:
+                lines.append(
+                    f"• <b>{html.escape(str(b.get('code', '')))} {html.escape(str(b.get('name', '')))}</b> "
+                    f"<code>{b.get('intradayPrice', '--')}</code> (<code>{float(b.get('dayChangePct', 0.0)):+.2f}%</code>) ➔ "
+                    f"{html.escape(str(b.get('badge', '')))}"
+                )
+            if len(sorted_boss) > 5:
+                rest = "、".join(
+                    f"{b.get('code', '')}({float(b.get('dayChangePct', 0.0)):+.1f}%)"
+                    for b in sorted_boss[5:]
+                )
+                lines.append(f"• 其餘追蹤：<code>{html.escape(rest)}</code>")
+        else:
+            boss_cfg = load_json(BOSS_WATCH_PATH)
+            boss_items = boss_cfg.get("items", [])
+            if boss_items:
+                summary_codes = "、".join(f"{x.get('code', '')}{x.get('name', '')}" for x in boss_items[:5])
+                lines.extend(["", f"<b>👑【大 Boss 台股 10 檔收盤強弱快篩】</b>", f"• 常態監測中：{html.escape(summary_codes)} 等 10 檔（詳見戰情網專屬頁籤）"])
 
-    lines.extend(["", f'🔗 <a href="{WARROOM_URL}">查看完整持倉與 SVG 績效曲線 ↗</a>'])
+    lines.extend(["", f'🔗 <a href="{WARROOM_URL}?tab=boss">查看完整持倉損益與戰情網 ↗</a>'])
     msg = "\n".join(lines)
     if len(msg) > 3750:
-        msg = msg[:3700] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}">查看戰情網 ↗</a>'
+        msg = msg[:3700] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab=boss">查看戰情網 ↗</a>'
     return msg
 
 
@@ -374,7 +436,7 @@ def main() -> int:
     elif mode == "pre_us":
         msg = build_premarket_message(pf, news, now_tw, is_us=True)
     else:
-        msg = build_settle_message(pf, news, now_tw)
+        msg = build_settle_message(pf, news, now_tw, mode=mode)
         if mode == "post_tw":
             msg = msg.replace("【百萬模擬倉收盤戰報 ＆ 大盤對決】", "【台股盤後獨立結算專報 ＆ 大盤對決】", 1)
         elif mode == "post_us":

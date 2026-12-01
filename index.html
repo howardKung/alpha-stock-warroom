@@ -357,10 +357,45 @@
 
       <div class="card" style="border-color: rgba(56, 189, 248, 0.45);">
         <div class="card-title">
-          <span>🔄 資金活化三步曲（趁反彈抽回活水後之配置藍圖）</span>
+          <span>🔄 台股資金活化三步曲（趁反彈抽回活水後之配置藍圖）</span>
           <span class="tag">拒絕砍在恐慌地板 · 逢反彈分批汰弱換強</span>
         </div>
         <div id="boss-activation-box" class="grid-2"></div>
+      </div>
+
+      <!-- Boss 15 US Holdings Live PnL & Risk Radar -->
+      <div class="card" id="boss-us-card" style="margin-top: 18px; border-color: rgba(56, 189, 248, 0.65); background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(14, 42, 71, 0.48));">
+        <div class="card-title">
+          <span>🇺🇸 大 Boss 美股 15 檔即時損益 ＆ PRO 毒舌風控盯盤雷達</span>
+          <span id="boss-us-sync-badge" class="tag tag-gold">載入美股 15 檔中...</span>
+        </div>
+        <div id="boss-us-xray-box" style="margin-bottom: 14px;"></div>
+        <div id="boss-us-summary-pills" class="bench-pills" style="margin-bottom: 14px;"></div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>象限 / 美股代號</th>
+                <th class="num">股數 / 成本價</th>
+                <th class="num">最新市價 (今日%)</th>
+                <th class="num">即時帳面損益 (USD / %)</th>
+                <th class="num">20MA / 50MA</th>
+                <th>🛡️ 防守死線 / 🎯 反彈減碼區</th>
+                <th>⚡ PRO 風控官一句話處方</th>
+              </tr>
+            </thead>
+            <tbody id="boss-us-watch-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: rgba(16, 185, 129, 0.45);">
+        <div class="card-title">
+          <span>🔄 美股 15 檔瘦身聚焦三步曲（從 15 檔收斂至 5～7 檔核心龍頭）</span>
+          <span class="tag">先斬 2X 槓桿耗損 · 逢反彈季線汰弱換強</span>
+        </div>
+        <div id="boss-us-activation-box" class="grid-2"></div>
       </div>
     </section>
 
@@ -1218,6 +1253,152 @@
             </div>
             <div style="font-size:12.5px; font-weight:700; color:#ffffff;">⚡ PRO 處方箋：${escHtml(b.croOneLiner)}</div>
           </div>
+        `;
+      }).join("");
+
+      renderBossUsRadar();
+    }
+
+    function renderBossUsRadar() {
+      const tbody = document.getElementById("boss-us-watch-body");
+      const pillsEl = document.getElementById("boss-us-summary-pills");
+      const xrayEl = document.getElementById("boss-us-xray-box");
+      const actEl = document.getElementById("boss-us-activation-box");
+      const badgeEl = document.getElementById("boss-us-sync-badge");
+      if (!tbody || !pillsEl) return;
+
+      const usItems = (BOSS_CFG && BOSS_CFG.usItems) || [];
+      const usAdvices = (PULSE_DATA && PULSE_DATA.bossUsWatchAdvices) || [];
+      const advMap = new Map(usAdvices.map(a => [a.symbol, a]));
+
+      if (xrayEl && BOSS_CFG?.usPortfolioXray) {
+        const xr = BOSS_CFG.usPortfolioXray;
+        xrayEl.innerHTML = `
+          <div class="impact-box" style="border-left: 3px solid #38bdf8; background: rgba(14, 165, 233, 0.1);">
+            <div style="font-size:13.5px; font-weight:800; color:#7dd3fc; margin-bottom:6px;">${escHtml(xr.headline || "")}</div>
+            <ul style="margin:0; padding-left:18px; color:#e2e8f0; font-size:12.5px; display:grid; gap:4px;">
+              ${(xr.bullets || []).map(b => `<li>${escHtml(b)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (actEl && BOSS_CFG?.usPortfolioXray?.activationSteps) {
+        actEl.innerHTML = BOSS_CFG.usPortfolioXray.activationSteps.map(st => `
+          <div class="report-card" style="margin:0;">
+            <div style="font-weight:800; color:#34d399; font-size:13px; margin-bottom:4px;">${escHtml(st.step)}</div>
+            <div style="font-size:12px; color:#cbd5e1; line-height:1.5;">${escHtml(st.desc)}</div>
+          </div>
+        `).join("");
+      }
+
+      if (!usItems.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">尚無美股 15 檔資料</td></tr>`;
+        return;
+      }
+
+      let totCost = 0;
+      let totMv = 0;
+      const merged = usItems.map(it => {
+        const live = advMap.get(it.symbol) || {};
+        const px = Number(live.intradayPrice ?? it.lastPrice ?? 0);
+        const chg = live.dayChangePct ?? null;
+        const cost = Number(it.cost ?? 0);
+        const shares = Number(it.shares ?? 0);
+        const costVal = cost * shares;
+        const mktVal = px * shares;
+        const pnlUsd = mktVal - costVal;
+        const pnlPct = costVal > 0 ? ((pnlUsd / costVal) * 100) : 0;
+        if (costVal > 0) {
+          totCost += costVal;
+          totMv += mktVal;
+        }
+        return {
+          symbol: it.symbol,
+          name: it.name || "",
+          quadrant: it.quadrant || "Q3",
+          quadrantLabel: it.quadrantLabel || "",
+          sector: it.sector || "",
+          cost,
+          shares,
+          px,
+          chg,
+          pnlUsd,
+          pnlPct,
+          ma20: Number(it.ma20 ?? 0),
+          ma50: Number(it.ma50 ?? 0),
+          defenseStop: Number(it.defenseStop ?? 0),
+          resistanceOrTrim: Number(it.resistanceOrTrim ?? 0),
+          croOneLiner: it.croOneLiner || it.tacticalNote || "",
+          badge: live.badge || "📡 美股 20m 監控中",
+        };
+      });
+
+      const totPnl = totMv - totCost;
+      const totPnlPct = totCost > 0 ? ((totPnl / totCost) * 100) : 0;
+      const aboveMa20Cnt = merged.filter(x => x.px > 0 && x.ma20 > 0 && x.px >= x.ma20).length;
+
+      if (badgeEl) {
+        badgeEl.textContent = usAdvices.length && PULSE_DATA?.updatedAt
+          ? `即時報價對照：${PULSE_DATA.updatedAt}`
+          : `建檔基準：${(BOSS_CFG && BOSS_CFG.usUpdatedAt) || "--"}`;
+      }
+
+      const pnlColor = totPnl >= 0 ? "#10b981" : "#f87171";
+      pillsEl.innerHTML = `
+        <div class="bench-pill">
+          <div class="bench-pill-label">💵 美股總投入成本</div>
+          <div class="bench-pill-val">$${totCost.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+        </div>
+        <div class="bench-pill">
+          <div class="bench-pill-label">📊 最新總市值 (USD)</div>
+          <div class="bench-pill-val" style="color:#7dd3fc;">$${totMv.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+        </div>
+        <div class="bench-pill">
+          <div class="bench-pill-label">📈 即時帳面總損益</div>
+          <div class="bench-pill-val" style="color:${pnlColor};">${totPnl >= 0 ? "+" : "-"}$${Math.abs(totPnl).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${fmtPct(totPnlPct)})</div>
+        </div>
+        <div class="bench-pill">
+          <div class="bench-pill-label">🟢 站上 20MA 月線檔數</div>
+          <div class="bench-pill-val" style="color:#10b981;">${aboveMa20Cnt} / ${merged.length} 檔</div>
+        </div>
+      `;
+
+      tbody.innerHTML = merged.map(b => {
+        const chgCls = b.chg === null ? "" : (b.chg >= 0 ? "pos" : "neg");
+        const pnlCls = b.pnlUsd >= 0 ? "pos" : "neg";
+        const qCol = quadColor(b.quadrant);
+        return `
+          <tr>
+            <td style="min-width:130px;">
+              <span class="tag" style="border:1px solid ${qCol}; color:${qCol}; font-weight:800; margin-bottom:3px;">${escHtml(b.quadrantLabel)}</span><br/>
+              <strong>${escHtml(b.symbol)}</strong> · <span style="font-size:11.5px; color:var(--muted);">${escHtml(b.name)}</span>
+            </td>
+            <td class="num" style="white-space:nowrap;">
+              <strong>${b.shares} 股</strong>
+              <div style="font-size:11.5px; color:var(--muted);">均價 $${b.cost}</div>
+            </td>
+            <td class="num" style="white-space:nowrap;">
+              <strong style="font-size:14px;">$${b.px ? b.px.toFixed(2) : "--"}</strong>
+              <div class="${chgCls}" style="font-size:11.5px;">${b.chg !== null ? fmtPct(b.chg) : "--"}</div>
+            </td>
+            <td class="num" style="white-space:nowrap;">
+              <strong class="${pnlCls}">${b.pnlUsd >= 0 ? "+" : "-"}$${Math.abs(b.pnlUsd).toFixed(1)}</strong>
+              <div class="${pnlCls}" style="font-size:11.5px;">${fmtPct(b.pnlPct)}</div>
+            </td>
+            <td class="num" style="white-space:nowrap; font-size:12px;">
+              <div>20MA: ${b.ma20}</div>
+              <div style="color:var(--muted);">50MA: ${b.ma50}</div>
+            </td>
+            <td style="min-width:140px; font-size:12px;">
+              <div style="color:#fca5a5;">🛡️ 守 $${b.defenseStop}</div>
+              <div style="color:#fde68a;">🎯 壓 $${b.resistanceOrTrim}</div>
+            </td>
+            <td style="min-width:230px;">
+              <div style="font-weight:700; color:#f8fafc; font-size:12px;">${escHtml(b.croOneLiner)}</div>
+              <div style="font-size:11px; color:var(--primary); margin-top:3px;">即時狀態：${escHtml(b.badge)}</div>
+            </td>
+          </tr>
         `;
       }).join("");
     }

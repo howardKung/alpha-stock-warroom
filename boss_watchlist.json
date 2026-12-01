@@ -226,7 +226,7 @@
       "tacticalNote": "20 日均量僅 261 張務必用限價單。下檔死守 26.00，反彈至 28.5~29.2 月線區果斷全退換強勢股。"
     }
   ],
-  "usUpdatedAt": "2026-12-02 (PRO 風控官美股 15 檔去識別化建檔)",
+  "usUpdatedAt": "2026-12-01 (含成本股數即時損益版)",
   "usPortfolioXray": {
     "headline": "🇺🇸 美股 15 檔總體病灶：核心選股具爆發力，但犯了「記憶體三胞胎＋2X 槓桿耗損＋太空小盤重疊」三大分散失焦病灶！",
     "bullets": [
@@ -264,7 +264,10 @@
       "defenseStop": 195.0,
       "resistanceOrTrim": 230.0,
       "croOneLiner": "全倉 RS 最強領頭羊！守 195 續抱，放量突破 225~230 季年線可挑戰解套翻紅。",
-      "tacticalNote": "站穩 20MA (181.27) 且近 1 月逆勢 +9.5%，正挑戰 50MA (223.02) 與 200MA (224.76) 雙重關卡。"
+      "tacticalNote": "站穩 20MA (181.27) 且近 1 月逆勢 +9.5%，正挑戰 50MA (223.02) 與 200MA (224.76) 雙重關卡。",
+      "cost": 268.268,
+      "shares": 5,
+      "lastPrice": 222.53
     },
     {
       "symbol": "SPCX",
@@ -280,7 +283,10 @@
       "defenseStop": 132.0,
       "resistanceOrTrim": 148.0,
       "croOneLiner": "全倉回撤最淺（僅 -6.9%）且站穩月線！守 132 續抱，過 146 季線即重返多頭。",
-      "tacticalNote": "近 1 月 +3.7% 抗跌，距成本僅一步之遙；與 NASA/PL 同屬太空賽道，優先保留此核心龍頭。"
+      "tacticalNote": "近 1 月 +3.7% 抗跌，距成本僅一步之遙；與 NASA/PL 同屬太空賽道，優先保留此核心龍頭。",
+      "cost": 150.0,
+      "shares": 3,
+      "lastPrice": 139.68
     },
     {
       "symbol": "QCOM",
@@ -296,7 +302,10 @@
       "defenseStop": 158.0,
       "resistanceOrTrim": 176.0,
       "croOneLiner": "低估值現金流晶片龍頭，已站上月線並緊貼年線 171.5，守 158 續抱觀察突破。",
-      "tacticalNote": "近 1 月 +2.4% 結構穩健，若帶量站上 175.4 季線即確立右側翻多。"
+      "tacticalNote": "近 1 月 +2.4% 結構穩健，若帶量站上 175.4 季線即確立右側翻多。",
+      "cost": 221.0,
+      "shares": 2,
+      "lastPrice": 168.71
     },
     {
       "symbol": "NVDA",
@@ -312,7 +321,10 @@
       "defenseStop": 142.0,
       "resistanceOrTrim": 180.0,
       "croOneLiner": "全倉第一大核心（成本離現價僅 -10.6%），基本面護城河最強，不砍地板、等收復月線 165 轉強。",
-      "tacticalNote": "目前略壓在 20MA (164.56) 下方，142 設中線防守、反彈回 180~200 區間觀察籌碼換手。"
+      "tacticalNote": "目前略壓在 20MA (164.56) 下方，142 設中線防守、反彈回 180~200 區間觀察籌碼換手。",
+      "cost": 177.9,
+      "shares": 15,
+      "lastPrice": 159.02
     },
     {
       "symbol": "NASA",
@@ -328,7 +340,10 @@
       "defenseStop": 18.2,
       "resistanceOrTrim": 22.0,
       "croOneLiner": "已站回月線且分散單股風險；建議與 PL 二擇一集中，反彈 21.5~22.3 季線區可視整體太空權重微調。",
-      "tacticalNote": "太空三檔（NASA/PL/SPCX）合計佔比達 22.6%，保留 SPCX + NASA 即可，不需過度分散。"
+      "tacticalNote": "太空三檔（NASA/PL/SPCX）合計佔比達 22.6%，保留 SPCX + NASA 即可，不需過度分散。",
+      "cost": 30.38,
+      "shares": 40,
+      "lastPrice": 20.45
     },
     {
       "symbol": "LITE",
@@ -344,7 +359,10 @@
       "defenseStop": 510.0,
       "resistanceOrTrim": 680.0,
       "croOneLiner": "剛收復 20MA 月線 (560.4)，但距季年線反壓仍遠；先守 510 觀望反彈至 680~720 區間減壓。",
-      "tacticalNote": "高 Beta 光通訊股，短線築底反彈中，嚴禁跌深攤平。"
+      "tacticalNote": "高 Beta 光通訊股，短線築底反彈中，嚴禁跌深攤平。",
+      "cost": 974.0,
+      "shares": 1,
+      "lastPrice": 575.51
     },
     {
       "symbol": "MRVL",
@@ -360,7 +378,10 @@
       "defenseStop": 135.0,
       "resistanceOrTrim": 178.0,
       "croOneLiner": "腰斬後剛站回月線 147.6，上檔 177~190 壓力重重；趁反彈 175~190 減碼換回 NVDA 等真龍頭。",
-      "tacticalNote": "短線守 135 防線，反彈至 200MA (190.4) 附近易遇解套賣壓。"
+      "tacticalNote": "短線守 135 防線，反彈至 200MA (190.4) 附近易遇解套賣壓。",
+      "cost": 308.3,
+      "shares": 3,
+      "lastPrice": 152.4
     },
     {
       "symbol": "DRAM",
@@ -376,7 +397,10 @@
       "defenseStop": 37.5,
       "resistanceOrTrim": 48.5,
       "croOneLiner": "記憶體三胞胎中相對穩健的原型 ETF，但整體記憶體曝險過重；彈至 48.5 季線先砍 KMEM/MUU，只留此檔觀察。",
-      "tacticalNote": "已收復月線 40.12，先守 37.5，反彈 48.5~50.0 季線區檢視減碼。"
+      "tacticalNote": "已收復月線 40.12，先守 37.5，反彈 48.5~50.0 季線區檢視減碼。",
+      "cost": 73.4,
+      "shares": 15,
+      "lastPrice": 42.05
     },
     {
       "symbol": "KMEM",
@@ -392,7 +416,10 @@
       "defenseStop": 12.2,
       "resistanceOrTrim": 15.8,
       "croOneLiner": "與 DRAM 完全重疊之重複部位！反彈觸及 15.5~16.1 季線反壓區優先全出收回現金。",
-      "tacticalNote": "流動性與規模遜於主流標的，不宜與 DRAM 同時持有。"
+      "tacticalNote": "流動性與規模遜於主流標的，不宜與 DRAM 同時持有。",
+      "cost": 23.5,
+      "shares": 15,
+      "lastPrice": 13.65
     },
     {
       "symbol": "NOK",
@@ -408,7 +435,10 @@
       "defenseStop": 7.3,
       "resistanceOrTrim": 8.9,
       "croOneLiner": "電信股爆發力偏弱、資金效率低；反彈至 8.8~9.0 季線壓力區分批撤退換強勢股。",
-      "tacticalNote": "已站回月線 7.80，下檔守 7.30，反彈 8.90 優先調節。"
+      "tacticalNote": "已站回月線 7.80，下檔守 7.30，反彈 8.90 優先調節。",
+      "cost": 13.6,
+      "shares": 50,
+      "lastPrice": 8.07
     },
     {
       "symbol": "AXTI",
@@ -424,7 +454,10 @@
       "defenseStop": 34.0,
       "resistanceOrTrim": 52.0,
       "croOneLiner": "受中國出口管制與小盤高波動雙重風險影響；趁反彈 50~55 季線區優先抽資降風險。",
-      "tacticalNote": "剛勉強站回月線 39.03，波動劇烈，嚴守 34.0 防線。"
+      "tacticalNote": "剛勉強站回月線 39.03，波動劇烈，嚴守 34.0 防線。",
+      "cost": 76.6,
+      "shares": 5,
+      "lastPrice": 39.73
     },
     {
       "symbol": "MUU",
@@ -440,7 +473,10 @@
       "defenseStop": 10.8,
       "resistanceOrTrim": 14.5,
       "croOneLiner": "【頭號危險病灶】2X 槓桿 ETF 震盪盤每日波動耗損極大且仍壓在月線下，反彈 14.3~15.5 堅決清倉！",
-      "tacticalNote": "嚴禁對 2 倍槓桿 ETF 向下攤平或長期套牢死抱；抽回資金整併至核心龍頭。"
+      "tacticalNote": "嚴禁對 2 倍槓桿 ETF 向下攤平或長期套牢死抱；抽回資金整併至核心龍頭。",
+      "cost": 40.0,
+      "shares": 10,
+      "lastPrice": 13.08
     },
     {
       "symbol": "PL",
@@ -456,7 +492,10 @@
       "defenseStop": 10.5,
       "resistanceOrTrim": 14.0,
       "croOneLiner": "全倉單檔最大金額虧損源，且仍壓在 20MA (12.38) 下方並與 NASA/SPCX 重疊；彈至 13.8~14.5 優先減半以上！",
-      "tacticalNote": "破 10.5 必止血；太空賽道留 SPCX/NASA 即可，別把重兵押在弱勢小盤衛星股。"
+      "tacticalNote": "破 10.5 必止血；太空賽道留 SPCX/NASA 即可，別把重兵押在弱勢小盤衛星股。",
+      "cost": 26.8,
+      "shares": 60,
+      "lastPrice": 12.01
     },
     {
       "symbol": "OKLO",
@@ -472,7 +511,10 @@
       "defenseStop": 19.5,
       "resistanceOrTrim": 27.5,
       "croOneLiner": "純題材無營收高估值夢幻股，已腰斬再腰斬（-68%）；AI 電力留真有營收的 BE，OKLO 彈至 27~28 季線果斷撤退。",
-      "tacticalNote": "破 19.5 執行紀律停損，嚴禁補倉攤平。"
+      "tacticalNote": "破 19.5 執行紀律停損，嚴禁補倉攤平。",
+      "cost": 71.4,
+      "shares": 5,
+      "lastPrice": 22.79
     },
     {
       "symbol": "APLD",
@@ -488,7 +530,10 @@
       "defenseStop": 13.0,
       "resistanceOrTrim": 19.0,
       "croOneLiner": "高資本開支高負債題材股（-67.4%），波動遠大於基本面；彈至 18.5~19.3 季線壓力區優先清倉收回活水。",
-      "tacticalNote": "下檔 13.0 防線破了即止血，反彈 18.5~19.3 逢高撤退。"
+      "tacticalNote": "下檔 13.0 防線破了即止血，反彈 18.5~19.3 逢高撤退。",
+      "cost": 47.147,
+      "shares": 10,
+      "lastPrice": 15.39
     }
   ]
 }
