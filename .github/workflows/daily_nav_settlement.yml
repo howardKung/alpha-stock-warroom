@@ -2,6 +2,7 @@ name: Pre-Market & Post-Market Dedicated Briefs & Settlement
 
 on:
   schedule:
+    # 備援排程（主力已由外部準點觸發器呼叫 workflow_dispatch，腳本內建防重複推播與逾時保護）
     # 1. 台股盤前獨立專報：週一至週五 08:15 台灣時間 (00:15 UTC)
     - cron: '15 0 * * 1-5'
     # 2. 台股盤後獨立結算專報：週一至週五 13:50 台灣時間 (05:50 UTC)
@@ -11,6 +12,22 @@ on:
     # 4. 美股盤後全日總結算專報：週二至週六 05:30 台灣時間 (週一至週五 21:30 UTC)
     - cron: '30 21 * * 1-5'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Report mode (auto / pre_tw / post_tw / pre_us / post_us)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - pre_tw
+          - post_tw
+          - pre_us
+          - post_us
+      trigger_source:
+        description: 'Trigger source (manual / external_cron)'
+        required: false
+        default: 'manual'
 
 permissions:
   contents: write
@@ -48,4 +65,20 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/send_telegram_alert.py --mode auto
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+          TRIGGER_SOURCE: ${{ inputs.trigger_source }}
+        run: python3 scripts/send_telegram_alert.py --mode "${{ inputs.mode || 'auto' }}"
+
+      - name: Commit Telegram dispatch dedup state
+        run: |
+          git config user.name "Alpha Paper Fund Bot"
+          git config user.email "alpha-bot@project-lifeblood.local"
+          if [ -f tg_dispatch_state.json ]; then
+            git add tg_dispatch_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "📌 Record TG dispatch state (${{ inputs.mode || 'auto' }}) $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M TWT')"
+              git pull --rebase -X ours origin main
+              git push origin main
+            fi
+          fi

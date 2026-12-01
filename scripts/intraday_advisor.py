@@ -557,11 +557,15 @@ def extract_boss_actionable_signals(watch_advices: list[dict], boss_advices: lis
     signals: list[dict] = []
     tw_open, _ = is_market_open_for("TW", now_tw)
     us_open, _ = is_market_open_for("US", now_tw)
+    is_manual_override = (
+        os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+        and os.environ.get("TRIGGER_SOURCE", "").strip() != "auto_20m"
+    )
 
     # 1. New Buy Opportunities for Đại Boss (from CRO-approved Stage 2 & Right-Side Watchlist)
     for w in watch_advices:
         mkt_active = tw_open if w["market"].startswith("TW") else us_open
-        if not mkt_active and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
+        if not mkt_active and not is_manual_override:
             continue
         if w["priority"] == 1:
             signals.append({
@@ -579,7 +583,7 @@ def extract_boss_actionable_signals(watch_advices: list[dict], boss_advices: lis
             })
 
     # 2. Đại Boss's 10 TW Holdings: Intraday Add-on-Pullback, Trim-at-Resistance, or Defense-Stop Alerts
-    if tw_open or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+    if tw_open or is_manual_override:
         for b in boss_advices:
             px = b["intradayPrice"]
             ma20 = b["ma20"]

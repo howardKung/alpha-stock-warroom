@@ -26,14 +26,86 @@ PORTFOLIO_PATH = ROOT / "portfolio.json"
 NEWS_FEED_PATH = ROOT / "news_feed.json"
 INTRADAY_PULSE_PATH = ROOT / "intraday_pulse.json"
 BOSS_WATCH_PATH = ROOT / "boss_watchlist.json"
+DISPATCH_STATE_PATH = ROOT / "tg_dispatch_state.json"
 WARROOM_URL = "https://howardkung.github.io/alpha-stock-warroom/"
 TZ_TW = timezone(timedelta(hours=8))
+
+# Exact mapping from GitHub Actions `on.schedule` cron expressions to intended report modes
+SCHEDULE_TO_MODE = {
+    "15 0 * * 1-5": "pre_tw",
+    "50 5 * * 1-5": "post_tw",
+    "0 13 * * 1-5": "pre_us",
+    "30 21 * * 1-5": "post_us",
+}
+
+# Expected Taiwan Time (minutes from midnight) and max acceptable delay (minutes) for backup GitHub schedule runs
+MODE_FRESHNESS_WINDOWS = {
+    "pre_tw": (8 * 60 + 15, 60),    # 08:15 TWT, skip if delayed past 09:15
+    "post_tw": (13 * 60 + 50, 150), # 13:50 TWT, skip if delayed past 16:20
+    "pre_us": (21 * 60 + 0, 90),    # 21:00 TWT, skip if delayed past 22:30
+    "post_us": (5 * 60 + 30, 150),  # 05:30 TWT, skip if delayed past 08:00
+}
 
 
 def load_json(path: Path) -> dict:
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_dispatch_state(mode: str, now_tw: datetime, source: str) -> None:
+    state = load_json(DISPATCH_STATE_PATH)
+    last_sent = state.setdefault("lastSent", {})
+    last_sent[mode] = {
+        "date": now_tw.strftime("%Y-%m-%d"),
+        "sentAt": now_tw.strftime("%Y-%m-%d %H:%M:%S (台灣時間)"),
+        "source": source or "unknown",
+    }
+    state["updatedAt"] = now_tw.strftime("%Y-%m-%d %H:%M:%S (台灣時間)")
+    DISPATCH_STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def resolve_mode(requested_mode: str, now_tw: datetime, gh_schedule: str) -> str:
+    if requested_mode == "morning":
+        return "pre_tw"
+    if requested_mode == "settle":
+        return "post_tw"
+    if requested_mode in ("pre_tw", "post_tw", "pre_us", "post_us"):
+        return requested_mode
+
+    # Auto mode: trust GitHub's exact cron string first so delayed schedule runs never misclassify the session
+    sched_key = gh_schedule.strip()
+    if sched_key in SCHEDULE_TO_MODE:
+        return SCHEDULE_TO_MODE[sched_key]
+
+    hhmm = now_tw.hour * 60 + now_tw.minute
+    if 390 <= hhmm <= 545:        # 06:30 ~ 09:05 TWT -> TW Pre-Market
+        return "pre_tw"
+    if 810 <= hhmm <= 1080:       # 13:30 ~ 18:00 TWT -> TW Post-Market
+        return "post_tw"
+    if 1170 <= hhmm <= 1350:      # 19:30 ~ 22:30 TWT -> US Pre-Market
+        return "pre_us"
+    if 270 <= hhmm < 390:         # 04:30 ~ 06:29 TWT -> US Post-Market
+        return "post_us"
+    return "post_tw"
+
+
+def check_freshness_for_schedule(mode: str, now_tw: datetime) -> tuple[bool, str]:
+    """Ensure a severely delayed GitHub `on: schedule` run does not fire hours late."""
+    if mode not in MODE_FRESHNESS_WINDOWS:
+        return True, ""
+    target_min, max_delay_min = MODE_FRESHNESS_WINDOWS[mode]
+    now_min = now_tw.hour * 60 + now_tw.minute
+    delay = now_min - target_min
+    if delay < -720:
+        delay += 1440
+    elif delay > 720:
+        delay -= 1440
+    if delay > max_delay_min:
+        return False, f"delayed by {delay}m (limit {max_delay_min}m)"
+    if delay < -30:
+        return False, f"triggered {-delay}m too early"
+    return True, ""
 
 
 def fmt_pct(val: float | int | None) -> str:
@@ -253,31 +325,51 @@ def send_telegram_message(token: str, chat_id: str, text: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Send dedicated Pre/Post-Market Telegram report")
     parser.add_argument("--mode", choices=["auto", "morning", "settle", "pre_tw", "post_tw", "pre_us", "post_us"], default="auto")
+    parser.add_argument("--force", action="store_true", help="Bypass dedup and freshness guards")
+    parser.add_argument("--dry-run", action="store_true", help="Render message and run guards without calling Telegram API")
     args = parser.parse_args()
+
+    now_tw = datetime.now(TZ_TW)
+    today_str = now_tw.strftime("%Y-%m-%d")
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    gh_schedule = os.environ.get("GITHUB_EVENT_SCHEDULE", "").strip()
+    trigger_source = os.environ.get("TRIGGER_SOURCE", "").strip()
+
+    mode = resolve_mode(args.mode, now_tw, gh_schedule)
+    is_automated = (event_name == "schedule") or (trigger_source == "external_cron")
+    source_tag = trigger_source or event_name or "local"
+
+    # Guard 1: Prevent duplicate sends on the same Taiwan date for automated runs (external cron + backup GH schedule)
+    if is_automated and not args.force:
+        dispatch_state = load_json(DISPATCH_STATE_PATH)
+        prev = (dispatch_state.get("lastSent") or {}).get(mode) or {}
+        if prev.get("date") == today_str:
+            print(
+                f"[TG] Skip duplicate {mode} for {today_str} "
+                f"(already sent at {prev.get('sentAt')} via {prev.get('source')})."
+            )
+            return 0
+
+    # Guard 2: Prevent severely delayed GitHub `on: schedule` runs from firing hours late into the wrong session
+    if event_name == "schedule" and not args.force:
+        is_fresh, reason = check_freshness_for_schedule(mode, now_tw)
+        if not is_fresh:
+            print(
+                f"[TG] Skip stale GitHub schedule run for {mode} "
+                f"(now={now_tw.strftime('%H:%M')} TWT, cron='{gh_schedule}', {reason})."
+            )
+            return 0
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
+    if not args.dry_run and (not token or not chat_id):
         print("[TG] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured yet — skipping push gracefully.")
         return 0
-
-    now_tw = datetime.now(TZ_TW)
-    mode = args.mode
-    if mode == "auto":
-        hhmm = now_tw.hour * 60 + now_tw.minute
-        if 420 <= hhmm <= 540:        # 07:00 ~ 09:00 TWT -> TW Pre-Market
-            mode = "pre_tw"
-        elif 1200 <= hhmm <= 1320:    # 20:00 ~ 22:00 TWT -> US Pre-Market
-            mode = "pre_us"
-        elif 810 <= hhmm <= 1080:     # 13:30 ~ 18:00 TWT -> TW Post-Market
-            mode = "post_tw"
-        else:                         # Early morning ~05:30 TWT -> US Post-Market
-            mode = "post_us"
 
     pf = load_json(PORTFOLIO_PATH)
     news = load_json(NEWS_FEED_PATH)
 
-    if mode in ("morning", "pre_tw"):
+    if mode == "pre_tw":
         msg = build_premarket_message(pf, news, now_tw, is_us=False)
     elif mode == "pre_us":
         msg = build_premarket_message(pf, news, now_tw, is_us=True)
@@ -288,9 +380,18 @@ def main() -> int:
         elif mode == "post_us":
             msg = msg.replace("【百萬模擬倉收盤戰報 ＆ 大盤對決】", "【美股盤後暨全日總結算專報】", 1)
 
+    if trigger_source == "external_cron":
+        msg = msg.replace("(台灣時間", "(台灣時間 · ⚡準點觸發", 1)
+
+    if args.dry_run:
+        print(f"[TG-DRY-RUN] mode={mode} source={source_tag} len={len(msg)}")
+        print(msg[:220].replace("\n", " | "))
+        return 0
+
     try:
         send_telegram_message(token, chat_id, msg)
-        print(f"[TG] Sent {mode} notification successfully ({len(msg)} chars).")
+        save_dispatch_state(mode, now_tw, source_tag)
+        print(f"[TG] Sent {mode} notification successfully ({len(msg)} chars, source={source_tag}).")
         return 0
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="ignore")
