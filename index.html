@@ -394,15 +394,19 @@
                 <th class="num">股數 / 成本價</th>
                 <th class="num">最新市價 (今日%)</th>
                 <th class="num">即時帳面損益 (USD / %)</th>
-                <th class="num">20MA / 50MA</th>
-                <th>🛡️ 防守死線 / 🎯 反彈減碼區</th>
-                <th>⚡ PRO 風控官一句話處方</th>
+                <th class="num">20MA 月線</th>
+                <th>🛡️ 軌道 ①：下檔鐵血防守死線</th>
+                <th>🎯 軌道 ②：上檔反彈減碼／停利價</th>
+                <th>⚡ PRO 風控官一句話實戰處方箋</th>
               </tr>
             </thead>
             <tbody id="boss-us-watch-body"></tbody>
           </table>
         </div>
       </div>
+
+      <div style="font-size:14px; font-weight:800; color:#7dd3fc; margin: 4px 0 10px;">🔎 逐檔美股基本面＆結構 X 光診斷卡（財報體質 × 均線乖離 × 雙軌風控處方）</div>
+      <div id="boss-us-cards-grid" class="grid-2" style="margin-bottom: 16px;"></div>
 
       <div class="card" style="border-color: rgba(16, 185, 129, 0.45);">
         <div class="card-title">
@@ -1326,6 +1330,7 @@
 
     function renderBossUsRadar() {
       const tbody = document.getElementById("boss-us-watch-body");
+      const cardsEl = document.getElementById("boss-us-cards-grid");
       const pillsEl = document.getElementById("boss-us-summary-pills");
       const xrayEl = document.getElementById("boss-us-xray-box");
       const actEl = document.getElementById("boss-us-activation-box");
@@ -1358,7 +1363,7 @@
       }
 
       if (!usItems.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">尚無美股 15 檔資料</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">尚無美股 15 檔資料</td></tr>`;
         return;
       }
 
@@ -1370,6 +1375,8 @@
         const chg = live.dayChangePct ?? null;
         const cost = Number(it.cost ?? 0);
         const shares = Number(it.shares ?? 0);
+        const ma20 = Number(it.ma20 ?? live.ma20 ?? 0);
+        const vsMa20Pct = px > 0 && ma20 > 0 ? Number((((px - ma20) / ma20) * 100).toFixed(2)) : null;
         const costVal = cost * shares;
         const mktVal = px * shares;
         const pnlUsd = mktVal - costVal;
@@ -1390,10 +1397,15 @@
           chg,
           pnlUsd,
           pnlPct,
-          ma20: Number(it.ma20 ?? 0),
-          ma50: Number(it.ma50 ?? 0),
+          ma20,
+          ma50: Number(it.ma50 ?? live.ma50 ?? 0),
+          ma200: Number(it.ma200 ?? live.ma200 ?? 0),
+          vsMa20Pct,
           defenseStop: Number(it.defenseStop ?? 0),
+          defenseDetail: it.defenseDetail || `防守 $${it.defenseStop ?? "--"}`,
           resistanceOrTrim: Number(it.resistanceOrTrim ?? 0),
+          trimDetail: it.trimDetail || `減碼/觀察 $${it.resistanceOrTrim ?? "--"}`,
+          fundamentalXray: it.fundamentalXray || it.tacticalNote || "",
           croOneLiner: it.croOneLiner || it.tacticalNote || "",
           badge: live.badge || "📡 美股 20m 監控中",
         };
@@ -1433,8 +1445,11 @@
 
       tbody.innerHTML = filteredUs.map(b => {
         const chgCls = b.chg === null ? "" : (b.chg >= 0 ? "pos" : "neg");
+        const ma20Cls = b.vsMa20Pct === null ? "" : (b.vsMa20Pct >= 0 ? "pos" : "neg");
         const pnlCls = b.pnlUsd >= 0 ? "pos" : "neg";
         const qCol = quadColor(b.quadrant);
+        const span = Math.max(0.01, b.resistanceOrTrim - b.defenseStop);
+        const posPct = b.px > 0 ? Math.max(2, Math.min(98, ((b.px - b.defenseStop) / span) * 100)) : 50;
         return `
           <tr>
             <td style="min-width:130px;">
@@ -1448,26 +1463,63 @@
             <td class="num" style="white-space:nowrap;">
               <strong style="font-size:14px;">$${b.px ? b.px.toFixed(2) : "--"}</strong>
               <div class="${chgCls}" style="font-size:11.5px;">${b.chg !== null ? fmtPct(b.chg) : "--"}</div>
+              <div class="prog-wrap" title="左端防守死線 ➔ 右端減碼/停利觀察價" style="margin-top:4px; background:#1e293b;">
+                <div class="prog-bar" style="width:${posPct}%; background:linear-gradient(90deg, #ef4444, #f59e0b, #10b981);"></div>
+              </div>
             </td>
             <td class="num" style="white-space:nowrap;">
               <strong class="${pnlCls}">${b.pnlUsd >= 0 ? "+" : "-"}$${Math.abs(b.pnlUsd).toFixed(1)}</strong>
               <div class="${pnlCls}" style="font-size:11.5px;">${fmtPct(b.pnlPct)}</div>
             </td>
-            <td class="num" style="white-space:nowrap; font-size:12px;">
-              <div>20MA: ${b.ma20}</div>
-              <div style="color:var(--muted);">50MA: ${b.ma50}</div>
+            <td class="num" style="white-space:nowrap;">
+              ${b.ma20 ? b.ma20.toFixed(2) : "--"}
+              <div class="${ma20Cls}" style="font-size:11px;">${b.vsMa20Pct !== null ? fmtPct(b.vsMa20Pct) : "--"}</div>
             </td>
-            <td style="min-width:140px; font-size:12px;">
-              <div style="color:#fca5a5;">🛡️ 守 $${b.defenseStop}</div>
-              <div style="color:#fde68a;">🎯 壓 $${b.resistanceOrTrim}</div>
+            <td style="min-width:185px; font-size:12px; color:#fca5a5;">
+              ${escHtml(b.defenseDetail)}
+            </td>
+            <td style="min-width:205px; font-size:12px; color:#fde68a;">
+              ${escHtml(b.trimDetail)}
             </td>
             <td style="min-width:230px;">
-              <div style="font-weight:700; color:#f8fafc; font-size:12px;">${escHtml(b.croOneLiner)}</div>
-              <div style="font-size:11px; color:var(--primary); margin-top:3px;">即時狀態：${escHtml(b.badge)}</div>
+              <div style="font-weight:800; color:#f8fafc; font-size:12px;">${escHtml(b.croOneLiner)}</div>
+              <div style="font-size:11px; color:var(--primary); margin-top:3px;">即時訊號：${escHtml(b.badge)}</div>
             </td>
           </tr>
         `;
       }).join("");
+
+      if (cardsEl) {
+        cardsEl.innerHTML = filteredUs.map(b => {
+          const chgCls = b.chg === null ? "" : (b.chg >= 0 ? "pos" : "neg");
+          const pnlCls = b.pnlUsd >= 0 ? "pos" : "neg";
+          const qCol = quadColor(b.quadrant);
+          return `
+            <div class="card" style="margin-bottom:0; border-left: 3px solid ${qCol};">
+              <div class="card-title">
+                <span><strong>${escHtml(b.symbol)} ${escHtml(b.name)}</strong> <span class="tag" style="color:${qCol}; border:1px solid ${qCol};">${escHtml(b.quadrantLabel)}</span></span>
+                <span style="font-size:12px; font-weight:800; color:var(--gold);">${escHtml(b.badge)}</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${escHtml(b.sector)}</div>
+              <div style="font-family:ui-monospace, monospace; font-size:12px; margin-bottom:8px; background:#0b1220; padding:6px 10px; border-radius:6px;">
+                現價 <strong>$${b.px ? b.px.toFixed(2) : "--"}</strong> (<span class="${chgCls}">${b.chg !== null ? fmtPct(b.chg) : "--"}</span>) ｜
+                成本 <strong>$${b.cost}</strong> × ${b.shares}股 (<span class="${pnlCls}">${b.pnlUsd >= 0 ? "+" : "-"}$${Math.abs(b.pnlUsd).toFixed(0)} / ${fmtPct(b.pnlPct)}</span>)<br/>
+                20MA ${b.ma20} ｜ 50MA ${b.ma50} ｜ 200MA ${b.ma200 || "--"}
+              </div>
+              <div style="font-size:12px; color:#fca5a5; margin-bottom:5px;">
+                <strong>🛡️ 下檔鐵血死線：</strong>${escHtml(b.defenseDetail)}
+              </div>
+              <div style="font-size:12px; color:#fde68a; margin-bottom:8px;">
+                <strong>🎯 上檔減碼／停利：</strong>${escHtml(b.trimDetail)}
+              </div>
+              <div class="impact-box" style="margin-bottom:8px; font-size:12px;">
+                <strong>🔬 基本面＆結構 X 光：</strong>${escHtml(b.fundamentalXray)}
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:#ffffff;">⚡ PRO 處方箋：${escHtml(b.croOneLiner)}</div>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     async function loadBossWatchlist() {
