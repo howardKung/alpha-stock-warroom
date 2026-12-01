@@ -1,11 +1,38 @@
 # 外部準點觸發器（$0 零成本根治 GitHub Actions 排程延遲）
 
 GitHub Actions 免費版 `on: schedule` 在高峰時段常延遲 2.5～6 小時，且盤中 20 分鐘排程容易丟包。  
-本方案透過**單一 Cloudflare Worker（免費額度 100,000 次/日，完全免信用卡）**每秒級準點呼叫 GitHub `workflow_dispatch` API，徹底根治延遲與誤判。
+以下提供三種 **$0 零額外成本** 方案，皆可秒級準點呼叫 GitHub `workflow_dispatch` API：
+
+1. **現有 Contabo / Linux VPS（最推薦，2 分鐘完成、免註冊任何第三方）**
+2. **Cloudflare Workers 免費版（無 VPS 時首選，3 分鐘完成）**
+3. **cron-job.org（純網頁 GUI 備選）**
 
 ---
 
-## 🚀 推薦方案：Cloudflare Workers（3 分鐘完成、最省事）
+## 🖥️ 方案 1：現有 Contabo / Linux VPS（2 分鐘搞定，零第三方依賴）
+
+腳本內建強制以 `TZ=Asia/Taipei` 計算台灣時間，**無論你的 Contabo VPS 預設時區是 UTC 還是德國 CET，都能 100% 準點不跑偏**，且只佔用 `crontab` 一行。
+
+### Step 1：取得最小權限 GitHub PAT（同下方 Step 1，只開 `Actions: Read and write`）
+
+### Step 2：SSH 進 Contabo VPS 貼上這 4 行指令即可上線
+```bash
+mkdir -p ~/alpha-cron && curl -fsSL https://raw.githubusercontent.com/howardKung/alpha-stock-warroom/main/external-cron/vps-cron/alpha_cron.sh -o ~/alpha-cron/alpha_cron.sh && chmod +x ~/alpha-cron/alpha_cron.sh
+
+# 寫入 GitHub PAT（請把 YOUR_GITHUB_PAT 換成你的 github_pat_...，權限自動鎖 600）
+printf 'GH_PAT=%s\n' 'YOUR_GITHUB_PAT' > ~/.alpha_cron.env && chmod 600 ~/.alpha_cron.env
+
+# 測試 Token 與 GitHub API 連線（不會洗版 Telegram）
+~/alpha-cron/alpha_cron.sh check
+
+# 寫入每 5 分鐘精準計時器（保留你原有的 crontab 不覆蓋）
+(crontab -l 2>/dev/null | grep -v 'alpha_cron.sh'; echo '*/5 * * * * $HOME/alpha-cron/alpha_cron.sh tick >> $HOME/alpha-cron/cron.log 2>&1') | crontab -
+```
+完成後可隨時用 `tail -f ~/alpha-cron/cron.log` 查看準點觸發紀錄！
+
+---
+
+## 🚀 方案 2：Cloudflare Workers（3 分鐘完成、無 VPS 首選）
 
 ### Step 1：建立最小權限 GitHub Fine-Grained PAT（1 分鐘）
 1. 前往 GitHub：**Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
