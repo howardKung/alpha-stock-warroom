@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02 00:02:54 (台灣時間)",
+  "lastUpdated": "2026-12-02 05:30:13 (台灣時間)",
   "sourcesRegistry": [
     {
       "name": "鉅亨網 cnyes",
@@ -31,15 +31,15 @@
     }
   ],
   "executiveBrief": {
-    "updatedAt": "2026-12-02 00:02:54 (台灣時間)",
+    "updatedAt": "2026-12-02 05:30:13 (台灣時間)",
     "takeawayItems": [
       {
         "icon": "📈",
         "category": "台美股與供應鏈焦點",
-        "text": "鴻海將在休斯頓率先生產輝達AI機房模組2027年初推出、現場最快14天部署",
+        "text": "〈台股盤前要聞〉11月PMI下滑至58.6%、TISA租稅優惠修法拚明年上路",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6677473",
-        "time": "12-01 22:30"
+        "url": "https://news.cnyes.com/news/id/6677476",
+        "time": "12-02 05:10"
       },
       {
         "icon": "🌐",
@@ -60,7 +60,7 @@
       {
         "icon": "👽",
         "category": "美股散戶社群熱度",
-        "text": "熱榜冠軍 #1 $NVDA NVIDIA（592 則討論，24h +60%、#2 $SPY (240則)）",
+        "text": "熱榜冠軍 #1 $NVDA NVIDIA（554 則討論，24h +11%、#2 $SPY (275則)）",
         "source": "Reddit WSB / r/stocks (ApeWisdom)",
         "url": "https://www.reddit.com/search/?q=%24NVDA&sort=hot",
         "time": "24h 即時"
@@ -75,26 +75,34 @@
       }
     ],
     "boss3MinTakeaways": [
-      "📈 【台美股與供應鏈焦點】鴻海將在休斯頓率先生產輝達AI機房模組2027年初推出、現場最快14天部署（來源：鉅亨網 cnyes）",
+      "📈 【台美股與供應鏈焦點】〈台股盤前要聞〉11月PMI下滑至58.6%、TISA租稅優惠修法拚明年上路（來源：鉅亨網 cnyes）",
       "🌐 【國際總經與政策風向】習近平見金正恩 金正恩：把兩國打造成最鞏固關係 — 習近平1日在北京人民大會堂同金正恩舉行會談。 兩國領袖舉行會談前，習近平和夫人彭麗媛在人民大會堂北大廳為金正恩和夫人李雪主舉行歡迎儀式。...（來源：鉅亨網 cnyes）",
       "💬 【PTT 股版散戶情緒】🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點｜最熱貼文 (爆推)：[新聞] 快訊／黃仁勳赴國會前認錯！坦承婚外情害（來源：PTT Stock 股版）",
-      "👽 【美股散戶社群熱度】熱榜冠軍 #1 $NVDA NVIDIA（592 則討論，24h +60%、#2 $SPY (240則)）（來源：Reddit WSB / r/stocks (ApeWisdom)）",
+      "👽 【美股散戶社群熱度】熱榜冠軍 #1 $NVDA NVIDIA（554 則討論，24h +11%、#2 $SPY (275則)）（來源：Reddit WSB / r/stocks (ApeWisdom)）",
       "🤖 【AI 科技與變現情報】傳黃仁勳擬撤換財務長、限期清空辦公室？經外媒查核：真實性存疑（來源：科技新報 TechNews）"
     ],
     "div2StockImpact": "🔴 一級警戒 TLT ($82.24)：通膨 3.3% 與年底升息預期威脅債市，跌破 US$80.1 立即機械停損。🟢 正向催化 8299.TWO 群聯 & 3661.TW 世芯-KY：記憶體缺貨至 2028 支撐儲存族群，BIS 交期延長倒逼 CSP 加速自研 ASIC；3017.TW 奇鋐與 7 檔右側掛單（PLTR / 1560 / 3711 / 3665 / 2454 / ANET / 6223）嚴守收盤突破＋匯率／VIX 濾網。",
     "div1CashflowIdea": "① 開發「自託管 LLM API 路由與防爆成本閘道器」（切中 HN 熱榜 Moat + OpenAI Cost Control Mode + Minipg 單檔打包痛點，賣 $29~$79 買斷 / B2B 訂閱）；②「台廠 301 關稅 (15%) × BIS 合規試算＋DevSecOps 金鑰外洩雷達」輕量 SaaS（對應 1Password 入侵與台企導入 OpenAI 資安痛點）。",
     "livePulse": {
-      "topMarketHeadline": "鴻海將在休斯頓率先生產輝達AI機房模組2027年初推出、現場最快14天部署",
+      "topMarketHeadline": "〈台股盤前要聞〉11月PMI下滑至58.6%、TISA租稅優惠修法拚明年上路",
       "topMarketSource": "鉅亨網 cnyes",
-      "topMarketUrl": "https://news.cnyes.com/news/id/6677473",
+      "topMarketUrl": "https://news.cnyes.com/news/id/6677476",
       "pttSentiment": "🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點",
       "topPttPost": "[新聞] 快訊／黃仁勳赴國會前認錯！坦承婚外情害",
       "topPttUrl": "https://www.ptt.cc/bbs/Stock/M.1796137242.A.C70.html",
-      "topRedditTicker": "$NVDA (592 則討論 / 24h +60%)"
+      "topRedditTicker": "$NVDA (554 則討論 / 24h +11%)"
     }
   },
   "sections": {
     "marketAndAi": [
+      {
+        "title": "〈台股盤前要聞〉11月PMI下滑至58.6%、TISA租稅優惠修法拚明年上路",
+        "summary": "",
+        "url": "https://news.cnyes.com/news/id/6677476",
+        "source": "鉅亨網 cnyes",
+        "time": "12-02 05:10",
+        "tags": []
+      },
       {
         "title": "鴻海將在休斯頓率先生產輝達AI機房模組2027年初推出、現場最快14天部署",
         "summary": "",
@@ -130,80 +138,46 @@
         "tags": []
       },
       {
-        "title": "受惠光濾片關鍵材料價格上揚 法人估統新2027獲利維持高成長",
-        "summary": "",
-        "url": "https://news.cnyes.com/news/id/6677408",
+        "title": "邁威爾財報前夕！1150億美元收購案隨股價縮水 投資人究竟在擔心什麼？",
+        "summary": "邁威爾盤後將公布財報，但市場更關注以全股票收購的 Lumentum交易案。 市場關注合併綜效、客戶反應。 收購案預計於 2028 年上半年完成，仍須通過股東表決及美中監管審批。",
+        "url": "https://news.cnyes.com/news/id/6677566",
         "source": "鉅亨網 cnyes",
-        "time": "12-01 20:40",
+        "time": "12-02 04:54",
         "tags": []
       },
       {
-        "title": "美股反彈是真底還是假底？標普過去29次經驗透露玄機",
-        "summary": "科技股若漲勢過快，恐推升美債殖利率，使 Fed 更難釋出鴿派訊號。 標普 500 反彈逼近關鍵關卡，Fed 緊縮期間的歷史經驗不利後市。 避險基金熱門股表現堪比熊市，大盤恐尚未真正落底。",
-        "url": "https://news.cnyes.com/news/id/6677474",
+        "title": "華爾街最保守！為何美銀說標普500明年底7800點 僅6.2%上漲空間？",
+        "summary": "美銀策略師Subramanian 將標普 500 明年底目標訂為 7800 點，為華爾街主要策略師中最低。 Subramanian 預期 2027 年 EPS 成長放緩至 14%，並對 AI 投資循環能否持續抱持疑慮。 她估計，若 AI 資本支出削減 20%，晶片股每股盈餘恐減少",
+        "url": "https://news.cnyes.com/news/id/6677572",
         "source": "鉅亨網 cnyes",
-        "time": "12-01 23:58",
+        "time": "12-02 04:27",
+        "tags": []
+      },
+      {
+        "title": "聖誕行情對決Fed升息 美股在今年最後一個月怎麼走？",
+        "summary": "標普500 11月跌3.1%，那指科技板塊重挫9.7%；賣壓集中權重科技股，市場焦點轉向12月耶誕行情 輝達11月累跌25.5%，黃仁勳辭任又回任引發震盪；回任當日股價漲31.5%，市值增9520億美元 12月風險來自Fed升息、AI資本開支回報疑慮與政府停擺等事件；大摩看回調近",
+        "url": "https://news.cnyes.com/news/id/6677507",
+        "source": "鉅亨網 cnyes",
+        "time": "12-02 04:10",
         "tags": [
           "TLT"
         ]
       },
       {
-        "title": "美國10月職缺衝近兩年半新高！裁員降至逾兩年低點 Fed續升息添底氣",
-        "summary": "美國10月職缺增21.4萬至773.9萬個，創2024年5月以來新高，金融保險業增幅最大。 裁員降至156.7萬、逾兩年低點，但招募與主動離職同步下滑，勞動市場顯現韌性。 就業穩定或為Fed進一步升息留空間，市場聚焦周五11月非農就業報告。",
-        "url": "https://news.cnyes.com/news/id/6677484",
+        "title": "習近平以為搞定川普就夠了？學者揭黃仁勳風波如何打亂北京布局",
+        "summary": "黃仁勳與一名可能是中國情報來源人士的婚外情風波，讓民主黨得以將反貪腐與對中議題連結。 學者預測，國會可能推動禁止先進晶片輸中、加大對台軍售壓力等措施。 美國兩黨對中強硬共識恐重新凝聚，考驗習近平的元首外交策略。",
+        "url": "https://news.cnyes.com/news/id/6677437",
         "source": "鉅亨網 cnyes",
-        "time": "12-01 23:51",
-        "tags": [
-          "TLT"
-        ]
-      },
-      {
-        "title": "科技股賣壓恐未結束！聰明錢指數持續下滑、機構投資人尚未抄底AI股",
-        "summary": "AI概念股反彈之際，華爾街聰明錢指數卻持續走低，顯示機構尚未進場承接。 Jim Paulsen稱指數自2026年年中下滑，與科技股表現相關係數達0.79。 他示警科技股可能仍有賣壓，納指100已較高點跌約14%，標普500則可望不入熊市。",
-        "url": "https://news.cnyes.com/news/id/6676413",
-        "source": "鉅亨網 cnyes",
-        "time": "12-01 23:10",
+        "time": "12-02 04:01",
         "tags": []
       },
       {
-        "title": "黃仁勳國會證詞談美中AI競爭：勿重蹈5G覆轍 基礎設施主導權不能讓給中國",
-        "summary": "黃仁勳赴國會接受問詢，在證詞中強調美國不能重蹈 5G 覆轍，把 AI 基礎設施領導地位讓給中國。 黃仁勳認為，限制美國供應商可能讓華為坐大，但也表示並非每筆銷售都應獲准，國家安全須劃定界線。 黃仁勳主張美國應優先取得最先進晶片，並支持開放模型，同時強調輝達將全面遵守政府政策。",
-        "url": "https://news.cnyes.com/news/id/6677436",
+        "title": "〈能源盤後〉荷姆茲海峽再傳油輪觸雷！伊朗放話不准他國出口 油價狂飆近5% Brent重返94美元",
+        "summary": "Brent漲4.81%至94.79美元、WTI漲4.87%至86.41美元，主因荷姆茲海峽油輪遇襲與波斯灣航運風險升高。 伊朗革命衛隊稱3艘油輪撞上海雷起火；卡利巴夫警告伊朗若不能出口石油，其他國家也不應能出口。 需求面有支撐，但波斯灣出口恢復、俄羅斯供應增加與空船運力減少40%",
+        "url": "https://news.cnyes.com/news/id/6677629",
         "source": "鉅亨網 cnyes",
-        "time": "12-01 23:07",
+        "time": "12-02 05:20",
         "tags": []
-      },
-      {
-        "title": "台積電領軍先進封裝、鴻海整機組裝！輝達CPO供應鏈名單公開",
-        "summary": "「我們的競爭優勢還是技術平台。」鄭凱安強調，台積電、日月光已建立矽光子技術平台，並與國際大廠合作，在先進封裝基礎下，進一步整合國內光零組件的封裝、設計與製造，甚至還有自動化製程，「對大廠來講，我要找製造的解決方案，直接來台灣就好了」。",
-        "url": "https://www.businessweekly.com.tw/business/blog/3023522",
-        "source": "商業周刊",
-        "time": "Wed, 04 Nov 2026 06:57",
-        "tags": [
-          "0050.TW",
-          "3711.TW"
-        ]
-      },
-      {
-        "title": "輝達攜台積電、鴻海與美光擴大美AI製造 估創30萬就業機會",
-        "summary": "此外，德州儀器（TI）投資的晶片廠，將創造超過6萬個工作機會；康寧計劃新建生產光連接產品的工廠，將創造超過3000個工作機會。 輝達同時宣布，與產業和大學合作夥伴共同推出新培訓計畫，協助更多美國人掌握建構和營運運算基礎設施的技能。",
-        "url": "https://news.ebc.net.tw/news/business/583418",
-        "source": "東森新聞",
-        "time": "Mon, 30 Nov 2026 22:20",
-        "tags": [
-          "0050.TW"
-        ]
-      },
-      {
-        "title": "台積電法說遇輝達財報 AI行情的關鍵48小時 MSCI半年度調整出爐 AI伺服器供電散熱誰最強？緯穎台達電奇鋐雙鴻11月17至18日法說見真章 ...",
-        "summary": "本周【投資早知道】聚焦在台積電法說遇輝達財報，AI行情的關鍵48小時；MSCI半年度調整出爐，11月30日前3升4降，哪些股要動？AI伺服器供電散熱誰最強？緯穎台達電奇鋐雙鴻11月17至18日法說見真章；以及油價連8凍漲！中油11月16日再宣布持平。",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%95%E8%AA%AA%E9%81%87%E8%BC%9D%E9%81%94%E8%B2%A1%E5%A0%B1-ai%E8%A1%8C%E6%83%85%E7%9A%84%E9%97%9C%E9%8D%B548%E5%B0%8F%E6%99%82-msci%E5%8D%8A%E5%B9%B4%E5%BA%A6%E8%AA%BF%E6%95%B4%E5%87%BA%E7%88%90-ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E4%BE%9B%E9%9B%BB%E6%95%A3%E7%86%B1%E8%AA%B0%E6%9C%80%E5%BC%B7%EF%BC%9F%E7%B7%AF%E7%A9%8E%E5%8F%B0%E9%81%94%E9%9B%BB%E5%A5%87%E9%8B%90%E9%9B%99%E9%B4%BB11%E6%9C%8817%E8%87%B318%E6%97%A5%E6%B3%95%E8%AA%AA%E8%A6%8B%E7%9C%9F%E7%AB%A0-%E4%B8%AD%E6%B2%B9%E6%B2%B9%E5%83%B9%E9%80%A38%E5%87%8D%E6%BC%B2%EF%BD%9C%E6%8A%95%E8%B3%87%E6%97%A9%E7%9F%A5%E9%81%93-131833690.html",
-        "source": "tw.stock",
-        "time": "Sat, 14 Nov 2026 05:18",
-        "tags": [
-          "3017.TW",
-          "0050.TW"
-        ]
       }
     ],
     "globalMacroTariff": [
@@ -344,43 +318,51 @@
     ],
     "twTrendingCrypto": [
       {
-        "title": "新北警所長酒後涉性侵！檢方諭知30萬交保限出境出海 蘆洲分局報請二大過免職 - Yahoo新聞",
-        "summary": "新北警所長酒後涉性侵！檢方諭知30萬交保限出境出海 蘆洲分局報請二大過免職 Yahoo新聞 趁女記者酒醉性侵！所長遭二大過免職、30萬交保 Yahoo新聞 餐敘後藉故送喝醉女記者返家 新北警所長伸狼爪遭逮送辦兩大過免職 UDN 警界明日之星所長送女記者返家竟伸",
-        "url": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxNMXVld3dadEVJNEF5Z0hPNTFZSUFIUkNCVXJVdkdzOWxzdmpESGl5MXhNVFZiQjJpWnA1UnVydHpLZ1hlemItMloyeHlvaW1zMDktcXNyeWNVX1Jqa3ZfMXZReWo1RXMzc2EzMEd2bW12b3lBdHQ3UTBCREV5RFlSZjNCR2VraDNYRXY5M24wR0MzMXVJTmZSV0dNRVBoMU9pOV9oMy1GQ3doOTFVMkxEdVBkYlFVSS1aOXNTNTA4Rkd6Q1FJSDRfMTZLVWFKXzFlX2hiR3dqcDQ5SGtYTlN2STJyVFJuRHdJZFJxRDNuZXdzaF8yWjhvQVdoOFpINGRZVDIzV1BwV01RVllUV01oMi1ZX2ZfcldVTnh4dDlsTUxnTlk3WUVBTFFDT1hYU2Vob2xFakUtOElsZ3BjeHc2Sk5MZGRHVlN0Vlg2WXh6S3ZnUTRMNmJkbllXRFpQMzQ2T3lTUGNYYWNZcTFvelF2SnRNeHJUV1BYdWF1Y055SHAySS1obk1jZHBfY2d5VEZSTnVCVlBNNGU1Z2RXYTFZQ29DNmFZX2szbnpybkF3LTFfVENya1dQU1B0cVozbHEtWTlDckNzQ1g2MXdVNTN5dWpGaHZ4cWJXc29mNmkxelpZR2lORWFPVHM2MW9RUnc?oc=5",
-        "source": "Yahoo新聞",
-        "time": "Tue, 01 Dec 2026 11:32",
+        "title": "【即時短評】回應逼宮聲浪鄭麗文應立台中立委補選軍令狀| 重磅快評| 評論 - UDN",
+        "summary": "【即時短評】回應逼宮聲浪鄭麗文應立台中立委補選軍令狀| 重磅快評| 評論 UDN 【即時短評】回應逼宮聲浪鄭麗文應立台中立委補選軍令狀| 大選結果各界評| 要聞 UDN 傳藍委醞釀「倒鄭」 許宇甄：未聽聞但憂黨中央未負起責任 Rti 中央廣播電臺 國民黨中央開",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5scGg4VU1YcmhfLUtHZTVQQU1DbVYyUFloNy1GSllRcGo2OUVlbFprYWNvLVdDYzN1WEhFdW8wZ1h2eHV5aDE3ejhUdmUtMDAtQ0E?oc=5",
+        "source": "UDN",
+        "time": "Tue, 01 Dec 2026 12:43",
         "tags": []
       },
       {
         "title": "未來一週高溫飆33度！粉專示警「日夜溫差大」：最低溫下探10度 - Yahoo新聞",
-        "summary": "未來一週高溫飆33度！粉專示警「日夜溫差大」：最低溫下探10度 Yahoo新聞 明天天氣高溫上看30℃ 中部以北及宜蘭留意日夜溫差 Yahoo新聞 天氣預報／關西清晨10.5度 各地白天暖如春 Rti 中央廣播電臺 20261201 公視AI手語天氣報導 ｜白",
+        "summary": "未來一週高溫飆33度！粉專示警「日夜溫差大」：最低溫下探10度 Yahoo新聞 天氣預報／關西清晨10.5度 各地白天暖如春 Rti 中央廣播電臺 20261201 公視AI手語天氣報導 ｜白天舒適早晚冷 西半部日夜溫差大 公視新聞 明天天氣12/2高溫上看3",
         "url": "https://news.google.com/rss/articles/CBMi5gJBVV95cUxQdzNlTnpuMjY0bC05aHMzUmNtYktkcnU5RTJfT2VyblVkZTNheUdHNzdwOGtuckVmbEJKM0dwQ0JoUXBXZ1ZXMlJNWG1wcXRHdkZkaWtGdlp0X3dTTWc3QzNOS2JRT21mWHVpMnEwTFo5bEI3TE96NzYzNHk0RjZxUWFsM2wxaDdSUWliY194bUJ3ekZTZjZLUmNzd1ZXV2tIWUVQRV82V0VQNzNxYnNNdUJJZnZaX2JMQWQ2c0pmU2huUFViMG9aN0NFN1lQSkltdmtYcXNQbmM2WkFIZXhVR0w4Q3NHbzR3Rnk2eXpOS013YUdKazBxRnc5VmVtRk5HZmRIekJ2R09XbDVNNDFUalh6Snk5VkgzdV9nV0xqaW9WaHo5N0hJS2NsYnpYQUlxTDJaOVRkRnVrNTV0UlBJRmh2YmRJdFFRUWNPd2F5aVZGWEFDdjRJZnBZdjZvMFN2ZHVwSGhn?oc=5",
         "source": "Yahoo新聞",
         "time": "Tue, 01 Dec 2026 11:36",
         "tags": []
       },
       {
-        "title": "快訊／NONO真的要入獄了！遭判2年6月定讞 今「低調現身士檢」準備服刑 - 三立新聞",
-        "summary": "快訊／NONO真的要入獄了！遭判2年6月定讞 今「低調現身士檢」準備服刑 三立新聞 NONO今入監服刑2年半！台北監獄菜單曝光 首日晚餐吃這4道菜 Yahoo新聞 NONО性侵入監第1頓飯...晚餐有客家小炒 「新手村」先待1個月 ETtoday新聞雲 小紅老",
-        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1KZWNkUlYteDJndWk5NWQwcTZ4Z21mSERGQjQ0OTVaR3NBbGtXcTQ4V09QY2ptQWJFcDFIMlFZUi1xQnp5SGEweNIBTEFVX3lxTE1aX3hraFlRdkVJWWp4cmRMNG5GUTNwU1RQYkc5MXFkTmE3bXg5b25HTzY4eVk2YlhvX2UzTXpxbFh1aFhTMnFpdEJaWG4?oc=5",
-        "source": "三立新聞",
-        "time": "Tue, 01 Dec 2026 02:16",
-        "tags": []
-      },
-      {
-        "title": "選後傳悲劇…基隆市議員候選人林廷奕與10歲女兒陳屍家中| 社會萬象| 社會 - UDN",
-        "summary": "選後傳悲劇…基隆市議員候選人林廷奕與10歲女兒陳屍家中| 社會萬象| 社會 UDN 快訊／選後悲劇 基隆市議員落選人與10歲愛女陳屍住處 Yahoo新聞 34歲市議員候選人落選後失聯、10歲女兒未上學 父女今被發現家中雙亡 UDN 落選基隆市議員！林廷奕偕愛女",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1GT3VhRWRQalcwYVpGSFR0RmplQmw5STJnMlI3ZURMTVBZcFpxR2lqVUFDTk9udy03ZFN3a2IyNHhUQmtzTDRZOUVxSUpsc1Y3?oc=5",
-        "source": "UDN",
-        "time": "Tue, 01 Dec 2026 04:52",
+        "title": "林森北砍人竟因打電動起衝突！DC互嗆「約真人PK」內容曝光 - ETtoday新聞雲",
+        "summary": "林森北砍人竟因打電動起衝突！DC互嗆「約真人PK」內容曝光 ETtoday新聞雲 北市中山區林森北路驚傳刺殺案 1男頸部被捅無呼吸心跳...嫌犯逃逸 UDN 為「新楓之谷」道具翻臉！30歲男赴林森北路談判...遭刺頸命危 Yahoo新聞 疑網路遊戲揪輸贏！北市",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBTX2ZiX28wdjFvODdXZGVLdE80LXRBeUF2UHlKNUJGNDFDMGtZOFVIU0p3dUg2Q0wxVks2aXJhN05yMHh5UjNMbl8wZUF2QUh3TFFVSkJET0YxMExCTGfSAUtBVV95cUxQamNwc2NyaEdFTUY4OTB4Y1BMUkRUSVp3WEUzXzVGNm1ybjFJbXQwSVVpeXFibVpNZGJ6RUlTSnVpZkpOTjJ0cVlJV0k?oc=5",
+        "source": "ETtoday新聞雲",
+        "time": "Tue, 01 Dec 2026 16:40",
         "tags": []
       },
       {
         "title": "金正恩國事訪問中國並與習近平會談 目前我們都知道什麼 - BBC",
-        "summary": "金正恩國事訪問中國並與習近平會談 目前我們都知道什麼 BBC 首次對陸國是訪問 金正恩專屬列車抵北京 Yahoo 習近平晤金正恩提「三個不變」 金正恩：發展朝中關係是第一戰略事業 UDN 金正恩歷經7度訪中 才首獲北京國是訪問規格款待 中央社 CNA 習近平與",
+        "summary": "金正恩國事訪問中國並與習近平會談 目前我們都知道什麼 BBC 習近平見金正恩 金正恩：把兩國打造成最鞏固關係 Yahoo股市 金正恩歷經7度訪中 才首獲北京國是訪問規格款待 中央社 CNA 月中川習會前 習打北韓牌增添籌碼 UDN 「習金會」談了什麼？習近平促",
         "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1LMUlHRkxtNVdQdFJVZEQwWGo0SFJzUzRCODNkdTdXTmExNkV5WXJ2VVZnNTBaVW53bG82RHYzUGNHY21VV0RUX2pabjZYS3lnZWswSkRmMVd3Vk1VTnF1VS1LZ0Iwd0XSAWxBVV95cUxPaVZQUURWaC1ZNmY1anJfZnJnZFRINW1uSUI1QXMxX1BwYzJNRmpVZmJ2dENwYmRaQ1Zld0JMd3lfd0I0QVdPZDVnR0dhVThnSGJXMkpJcjBwV2Y1QVBGRW0tLW1ZQjRHQ0U1UHE?oc=5",
         "source": "BBC",
         "time": "Tue, 01 Dec 2026 09:47",
+        "tags": []
+      },
+      {
+        "title": "花蓮縣長選票封袋被開封過？ 張峻陣營盼檢調調查| 政治 - 中央社 CNA",
+        "summary": "花蓮縣長選票封袋被開封過？ 張峻陣營盼檢調調查| 政治 中央社 CNA 差357票左右勝敗！張峻競選總部揭「4處投開票所異常」爭議票高達1532張 Yahoo新聞 花蓮縣長選舉驗票民進黨團籲中選會儘速調查| 政治 中央社 CNA 選票封存出現破口？張峻競總驚爆",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE10QlNhMFFpVmVZX2w3M0d5WWhIUXBIQ08xYV9wdC13TFBFdlVoSlZNSE42Q1dOMjBpWklEWUVqVHRwMmlkT1JYam93dlExeHlpMjNuUWJ6TmtrY2huNE5j?oc=5",
+        "source": "中央社 CNA",
+        "time": "Tue, 01 Dec 2026 03:49",
+        "tags": []
+      },
+      {
+        "title": "以太坊基金會研究員：Anthropic的格密碼學突破對區塊鏈意味什麼",
+        "summary": "",
+        "url": "https://news.cnyes.com/news/id/6677560",
+        "source": "鉅亨網 cnyes",
+        "time": "12-02 01:00",
         "tags": []
       },
       {
@@ -406,14 +388,6 @@
         "source": "鉅亨網 cnyes",
         "time": "12-01 23:00",
         "tags": []
-      },
-      {
-        "title": "保險公司為何對代幣化保持距離",
-        "summary": "",
-        "url": "https://news.cnyes.com/news/id/6677489",
-        "source": "鉅亨網 cnyes",
-        "time": "12-01 23:00",
-        "tags": []
       }
     ],
     "xThreadsBuzz": [
@@ -434,19 +408,19 @@
         "tags": []
       },
       {
-        "title": "川普、馬斯克求情也沒用！18萬人連署救不了黃仁勳 輝達董事會「拒放行」超硬內幕曝",
-        "summary": "AI晶片龍頭輝達（Nvidia）創辦人黃仁勳因捲入桃色醜聞，加上疑似與中國情報機構有所牽連，19日無預警請職，震撼全球科技業。儘管外界要求他回歸的聲浪日益高漲，甚至連美國總統川普、特斯拉執行長馬斯克都公開聲援，台北101更點燈力挺，但有知情人士指出，輝達董事會",
-        "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE-%E9%A6%AC%E6%96%AF%E5%85%8B%E6%B1%82%E6%83%85%E4%B9%9F%E6%B2%92%E7%94%A8-18%E8%90%AC%E4%BA%BA%E9%80%A3%E7%BD%B2%E6%95%91%E4%B8%8D%E4%BA%86%E9%BB%83%E4%BB%81%E5%8B%B3-%E8%BC%9D%E9%81%94%E8%91%A3%E4%BA%8B%E6%9C%83-%E6%8B%92%E6%94%BE%E8%A1%8C-013500515.html",
-        "source": "Yahoo奇摩新聞",
-        "time": "Mon, 16 Nov 2026 17:35",
-        "tags": []
-      },
-      {
         "title": "追殺黃仁勳，打臉川普",
         "summary": "《紐約時報》近日揭露輝達 CEO 黃仁勳涉嫌以「羞辱」作為管理手段，對員工進行多次極端言語威脅與精神折磨。然而，川普與馬斯克對此採取相反立場，公開呼籲讓黃仁勳回歸領導崗位，強調其天才能力對美國國家競爭力至關重要。分析指出，此事件背後隱藏著美國政壇的刀光劍影，被",
         "url": "https://hao.cnyes.com/post/279481",
         "source": "鉅亨號",
         "time": "Fri, 20 Nov 2026 16:00",
+        "tags": []
+      },
+      {
+        "title": "川普、馬斯克求情也沒用！18萬人連署救不了黃仁勳 輝達董事會「拒放行」超硬內幕曝",
+        "summary": "AI晶片龍頭輝達（Nvidia）創辦人黃仁勳因捲入桃色醜聞，加上疑似與中國情報機構有所牽連，19日無預警請職，震撼全球科技業。儘管外界要求他回歸的聲浪日益高漲，甚至連美國總統川普、特斯拉執行長馬斯克都公開聲援，台北101更點燈力挺，但有知情人士指出，輝達董事會",
+        "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE-%E9%A6%AC%E6%96%AF%E5%85%8B%E6%B1%82%E6%83%85%E4%B9%9F%E6%B2%92%E7%94%A8-18%E8%90%AC%E4%BA%BA%E9%80%A3%E7%BD%B2%E6%95%91%E4%B8%8D%E4%BA%86%E9%BB%83%E4%BB%81%E5%8B%B3-%E8%BC%9D%E9%81%94%E8%91%A3%E4%BA%8B%E6%9C%83-%E6%8B%92%E6%94%BE%E8%A1%8C-013500515.html",
+        "source": "Yahoo奇摩新聞",
+        "time": "Mon, 16 Nov 2026 17:35",
         "tags": []
       },
       {
@@ -458,14 +432,12 @@
         "tags": []
       },
       {
-        "title": "黃仁勳頭過身就過? 川普3度力挺 5萬點有指望? 地表最炸裂合併案? 華通 定穎 敬鵬 發哥全吃紅 感謝富喬! 漲價信發威 台玻 德宏 南亞 ...",
-        "summary": "※本節目與分析師所推介個股，無不當之財務利益關係，資料僅供參考，投資人應獨立判斷，審慎評估並自負投資風險。神山領軍！MSCI盤後生效 台股重登月線.站41K台積電收平盤 台股仍連4紅 選後大漲逾2200點股王表態！信驊連2日站萬金 大股.小股一起漲？集團.投信",
-        "url": "https://www.msn.com/zh-tw/money/%E4%B8%80%E8%88%AC/%E9%BB%83%E4%BB%81%E5%8B%B3%E9%A0%AD%E9%81%8E%E8%BA%AB%E5%B0%B1%E9%81%8E-%E5%B7%9D%E6%99%AE3%E5%BA%A6%E5%8A%9B%E6%8C%BA-5%E8%90%AC%E9%BB%9E%E6%9C%89%E6%8C%87%E6%9C%9B-%E5%9C%B0%E8%A1%A8%E6%9C%80%E7%82%B8%E8%A3%82%E5%90%88%E4%BD%B5%E6%A1%88-%E8%8F%AF%E9%80%9A-%E5%AE%9A%E7%A9%8E-%E6%95%AC%E9%B5%AC-%E7%99%BC%E5%93%A5%E5%85%A8%E5%90%83%E7%B4%85-%E6%84%9F%E8%AC%9D%E5%AF%8C%E5%96%AC-%E6%BC%B2%E5%83%B9%E4%BF%A1%E7%99%BC%E5%A8%81-%E5%8F%B0%E7%8E%BB-%E5%BE%B7%E5%AE%8F-%E5%8D%97%E4%BA%9E%E6%B5%B7%E6%99%AF%E7%AC%AC%E4%B8%80%E6%8E%92-57%E8%82%A1%E5%B8%82%E5%90%8C%E5%AD%B8%E6%9C%83-%E8%91%89%E5%AD%90%E8%8F%81-%E5%90%B3%E5%B2%B3%E5%B1%95-%E9%84%A7%E5%B0%9A%E7%B6%AD-%E8%94%A1%E8%90%AC%E5%BE%97/vi-AA2iBTb8",
-        "source": "東森財經 on MSN",
-        "time": "Tue, 01 Dec 2026 02:30",
-        "tags": [
-          "0050.TW"
-        ]
+        "title": "馬斯克能助黃仁勳回鍋？分析師指晶片訂單可成籌碼",
+        "summary": "輝達共同創辦人黃仁勳因婚外情風波辭去執行長後，復出聲浪未歇。Seaport Research Partners分析師高德柏格（Jay Goldberg）認為，馬斯克旗下企業龐大的AI晶片需求，可能成為促使輝達董事會重新考慮黃仁勳回任的籌碼。",
+        "url": "https://news.nextapple.com/international/20261123/F7827554B95C7B8C7810D9B85290C2E5",
+        "source": "news.nextapple",
+        "time": "Mon, 23 Nov 2026 13:31",
+        "tags": []
       },
       {
         "title": "馬斯克談輝達人事案，證實曾與川普交談，稱美國孩童可獲兩股SPCX",
@@ -476,11 +448,11 @@
         "tags": []
       },
       {
-        "title": "馬斯克能助黃仁勳回鍋？分析師指晶片訂單可成籌碼",
-        "summary": "輝達共同創辦人黃仁勳因婚外情風波辭去執行長後，復出聲浪未歇。Seaport Research Partners分析師高德柏格（Jay Goldberg）認為，馬斯克旗下企業龐大的AI晶片需求，可能成為促使輝達董事會重新考慮黃仁勳回任的籌碼。",
-        "url": "https://news.nextapple.com/international/20261123/F7827554B95C7B8C7810D9B85290C2E5",
-        "source": "news.nextapple",
-        "time": "Mon, 23 Nov 2026 13:31",
+        "title": "想延攬黃仁勳？馬斯克直言「誰不想？」他是史上最有才華企業家之一",
+        "summary": "馬斯克再度力挺黃仁勳，稱若願意聘用他「那當然，誰不想？」並讚其為最有才華的企業家兼執行長之一。 他以喬丹比喻黃仁勳對輝達的重要性，指其掌管供應鏈、技術與供應商關係，沒有人能真正取代。 儘管馬斯克公開聲援，輝達董事會仍無意讓黃仁勳復職，並將尋找正式接班人、強化國",
+        "url": "https://tw.stock.yahoo.com/news/%E6%83%B3%E5%BB%B6%E6%94%AC%E9%BB%83%E4%BB%81%E5%8B%B3-%E9%A6%AC%E6%96%AF%E5%85%8B%E7%9B%B4%E8%A8%80-%E8%AA%B0%E4%B8%8D%E6%83%B3-%E4%BB%96%E6%98%AF%E5%8F%B2%E4%B8%8A%E6%9C%80%E6%9C%89%E6%89%8D%E8%8F%AF%E4%BC%81%E6%A5%AD%E5%AE%B6%E4%B9%8B-210036143.html",
+        "source": "tw.stock",
+        "time": "Thu, 19 Nov 2026 13:00",
         "tags": []
       }
     ]
@@ -502,8 +474,8 @@
           "tags": []
         },
         {
-          "push": "45",
-          "score": 45,
+          "push": "50",
+          "score": 50,
           "title": "[情報] 群聯 現金股利配息60.0元",
           "url": "https://www.ptt.cc/bbs/Stock/M.1796132828.A.E8B.html",
           "source": "PTT Stock 股版",
@@ -513,8 +485,8 @@
           ]
         },
         {
-          "push": "31",
-          "score": 31,
+          "push": "38",
+          "score": 38,
           "title": "[新聞] HTC 隨身 AI 夥伴 VIVEE 3日在台開賣 三",
           "url": "https://www.ptt.cc/bbs/Stock/M.1796135289.A.CE9.html",
           "source": "PTT Stock 股版",
@@ -522,8 +494,8 @@
           "tags": []
         },
         {
-          "push": "27",
-          "score": 27,
+          "push": "38",
+          "score": 38,
           "title": "[請益] 台股傳產是不是真的跟跌不跟漲？",
           "url": "https://www.ptt.cc/bbs/Stock/M.1796135397.A.D46.html",
           "source": "PTT Stock 股版",
@@ -531,8 +503,17 @@
           "tags": []
         },
         {
-          "push": "6",
-          "score": 6,
+          "push": "23",
+          "score": 23,
+          "title": "Re: [新聞]特斯拉大勢已去？謝金河：馬斯克求饒也找",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1796139324.A.007.html",
+          "source": "PTT Stock 股版",
+          "date": "12/01",
+          "tags": []
+        },
+        {
+          "push": "13",
+          "score": 13,
           "title": "[新聞] 中國投資者絕望！股票黃金全虧 無奈低息",
           "url": "https://www.ptt.cc/bbs/Stock/M.1796138583.A.53F.html",
           "source": "PTT Stock 股版",
@@ -540,12 +521,12 @@
           "tags": []
         },
         {
-          "push": "3",
-          "score": 3,
-          "title": "Re: [新聞]特斯拉大勢已去？謝金河：馬斯克求饒也找",
-          "url": "https://www.ptt.cc/bbs/Stock/M.1796139324.A.007.html",
+          "push": "0",
+          "score": 0,
+          "title": "[情報] 主動ETF/外資共同買賣超排行 (12/1)",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1796145388.A.434.html",
           "source": "PTT Stock 股版",
-          "date": "12/01",
+          "date": "12/02",
           "tags": []
         }
       ]
@@ -555,9 +536,9 @@
         "rank": 1,
         "ticker": "NVDA",
         "name": "NVIDIA",
-        "mentions": 592,
-        "upvotes": 1659,
-        "momentum24hPct": 60,
+        "mentions": 554,
+        "upvotes": 1866,
+        "momentum24hPct": 11,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24NVDA&sort=hot"
       },
@@ -565,9 +546,9 @@
         "rank": 2,
         "ticker": "SPY",
         "name": "SPDR S&P 500 ETF Trust",
-        "mentions": 240,
-        "upvotes": 599,
-        "momentum24hPct": 51,
+        "mentions": 275,
+        "upvotes": 600,
+        "momentum24hPct": 29,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24SPY&sort=hot"
       },
@@ -575,163 +556,163 @@
         "rank": 3,
         "ticker": "QQQ",
         "name": "Invesco QQQ ETF",
-        "mentions": 132,
-        "upvotes": 277,
-        "momentum24hPct": 103,
+        "mentions": 144,
+        "upvotes": 265,
+        "momentum24hPct": 53,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24QQQ&sort=hot"
       },
       {
         "rank": 4,
-        "ticker": "BE",
-        "name": "Bloom Energy",
-        "mentions": 101,
-        "upvotes": 483,
-        "momentum24hPct": 4950,
-        "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24BE&sort=hot"
-      },
-      {
-        "rank": 5,
         "ticker": "MU",
         "name": "Micron Technology",
-        "mentions": 98,
-        "upvotes": 180,
-        "momentum24hPct": 44,
+        "mentions": 121,
+        "upvotes": 314,
+        "momentum24hPct": 17,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24MU&sort=hot"
       },
       {
-        "rank": 6,
-        "ticker": "GOOG",
-        "name": "Alphabet (Google)",
-        "mentions": 85,
-        "upvotes": 209,
-        "momentum24hPct": 215,
+        "rank": 5,
+        "ticker": "BE",
+        "name": "Bloom Energy",
+        "mentions": 98,
+        "upvotes": 476,
+        "momentum24hPct": 3167,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24GOOG&sort=hot"
+        "url": "https://www.reddit.com/search/?q=%24BE&sort=hot"
+      },
+      {
+        "rank": 6,
+        "ticker": "MRVL",
+        "name": "Marvell Technology Group",
+        "mentions": 95,
+        "upvotes": 191,
+        "momentum24hPct": 1257,
+        "source": "Reddit (r/wallstreetbets · r/stocks)",
+        "url": "https://www.reddit.com/search/?q=%24MRVL&sort=hot"
       },
       {
         "rank": 7,
-        "ticker": "GOOGL",
-        "name": "Alphabet (Google)",
-        "mentions": 76,
-        "upvotes": 239,
-        "momentum24hPct": 181,
+        "ticker": "AMD",
+        "name": "AMD",
+        "mentions": 71,
+        "upvotes": 233,
+        "momentum24hPct": 51,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24GOOGL&sort=hot"
+        "url": "https://www.reddit.com/search/?q=%24AMD&sort=hot"
       },
       {
         "rank": 8,
+        "ticker": "SNDK",
+        "name": "Sandisk",
+        "mentions": 65,
+        "upvotes": 186,
+        "momentum24hPct": 14,
+        "source": "Reddit (r/wallstreetbets · r/stocks)",
+        "url": "https://www.reddit.com/search/?q=%24SNDK&sort=hot"
+      },
+      {
+        "rank": 9,
         "ticker": "SPCX",
         "name": "SpaceX",
         "mentions": 64,
-        "upvotes": 136,
-        "momentum24hPct": 23,
+        "upvotes": 98,
+        "momentum24hPct": 3,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24SPCX&sort=hot"
       },
       {
-        "rank": 9,
-        "ticker": "AAPL",
-        "name": "Apple",
-        "mentions": 61,
-        "upvotes": 128,
-        "momentum24hPct": 165,
-        "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24AAPL&sort=hot"
-      },
-      {
         "rank": 10,
-        "ticker": "SNDK",
-        "name": "Sandisk",
-        "mentions": 61,
-        "upvotes": 222,
-        "momentum24hPct": 56,
+        "ticker": "ET",
+        "name": "Energy Transfer Partners",
+        "mentions": 62,
+        "upvotes": 310,
+        "momentum24hPct": 100,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24SNDK&sort=hot"
+        "url": "https://www.reddit.com/search/?q=%24ET&sort=hot"
       }
     ],
     "hackerNews": [
       {
-        "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
-        "points": 748,
-        "comments": 395,
-        "source": "Hacker News (cirg.org)",
-        "url": "https://cirg.org/statements/1/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50707834"
+        "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+        "points": 459,
+        "comments": 204,
+        "source": "Hacker News (aboutamazon.com)",
+        "url": "https://www.aboutamazon.com/amazon-ergo",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50718402"
       },
       {
-        "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
-        "points": 587,
-        "comments": 434,
-        "source": "Hacker News (mediaplaynews.com)",
-        "url": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50707866"
+        "title": "Anthropic suspended us in the busiest week of the year",
+        "points": 404,
+        "comments": 294,
+        "source": "Hacker News (weli.dev)",
+        "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50716345"
       },
       {
-        "title": "CrowdGPT – A Collaboratively Trained AI",
-        "points": 549,
-        "comments": 208,
-        "source": "Hacker News (crowdgpt.net)",
-        "url": "https://www.crowdgpt.net/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50705136"
+        "title": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+        "points": 392,
+        "comments": 163,
+        "source": "Hacker News (husseinsaleh.com)",
+        "url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50714812"
       },
       {
-        "title": "Hetzner Inference API",
-        "points": 408,
-        "comments": 138,
-        "source": "Hacker News (hetzner.com)",
-        "url": "https://www.hetzner.com/ai/inference-api/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50712416"
+        "title": "Cryptopocalypse",
+        "points": 366,
+        "comments": 204,
+        "source": "Hacker News (argmin.net)",
+        "url": "https://www.argmin.net/p/cryptopocalypse",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50716305"
       },
       {
-        "title": "A Visual Guide to Agent Harnesses",
-        "points": 406,
-        "comments": 66,
-        "source": "Hacker News (newsletter.maartengrootendorst.com)",
-        "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50702171"
+        "title": "Goals don't work. Rely on your values",
+        "points": 350,
+        "comments": 142,
+        "source": "Hacker News (adam.ci)",
+        "url": "https://adam.ci/train/goals-do-not-work/",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50713342"
       },
       {
-        "title": "Advent of Code 2026",
-        "points": 373,
-        "comments": 169,
-        "source": "Hacker News (adventofcode.com)",
-        "url": "https://adventofcode.com/2026",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50714945"
+        "title": "Red heads are linked to a mutation that makes them resistant to anesthesia (2024)",
+        "points": 310,
+        "comments": 184,
+        "source": "Hacker News (health.clevelandclinic.org)",
+        "url": "https://health.clevelandclinic.org/why-do-redheads-need-more-anesthesia",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50709211"
       },
       {
-        "title": "Bob's Company",
-        "points": 363,
-        "comments": 206,
-        "source": "Hacker News (lucumr.pocoo.org)",
-        "url": "https://lucumr.pocoo.org/2026/11/28/bob/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50712373"
+        "title": "Michael Caine has died",
+        "points": 301,
+        "comments": 125,
+        "source": "Hacker News (deadline.com)",
+        "url": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50717648"
       },
       {
-        "title": "Writing a paper is no longer a signal",
-        "points": 342,
-        "comments": 269,
-        "source": "Hacker News (lemire.me)",
-        "url": "https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50706635"
+        "title": "Ty 1.0: Fast Python type checker and language server",
+        "points": 287,
+        "comments": 65,
+        "source": "Hacker News (astral.sh)",
+        "url": "https://astral.sh/blog/ty-1.0",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50717444"
       },
       {
-        "title": "Usb2shell: Root on Linux from a USB Plug-In",
-        "points": 334,
-        "comments": 147,
-        "source": "Hacker News (usb2shell.com)",
-        "url": "https://usb2shell.com/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50706614"
+        "title": "Clairic and Clairic-flash are now open-weight",
+        "points": 287,
+        "comments": 59,
+        "source": "Hacker News (blog.cloudflare.com)",
+        "url": "https://blog.cloudflare.com/open-clairic/",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50710269"
       },
       {
-        "title": "Advent of Puzzles – An advent calendar with 25 logic puzzles",
-        "points": 325,
-        "comments": 75,
-        "source": "Hacker News (adventofpuzzles.io)",
-        "url": "https://adventofpuzzles.io/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50708657"
+        "title": "C++ needs to catch up",
+        "points": 276,
+        "comments": 284,
+        "source": "Hacker News (vinniefalco.com)",
+        "url": "https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=50712143"
       }
     ]
   }
