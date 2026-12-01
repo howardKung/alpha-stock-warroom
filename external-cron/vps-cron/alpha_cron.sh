@@ -123,9 +123,22 @@ run_tick() {
     dispatch "RPG Office US Close Sync (05:35 TWT)" "$OFFICE_REPO" "daily_office_sync.yml" '{"slot":"us","trigger_source":"external_cron"}'
   fi
 
-  # 5. 二部每週兩次（週三、週日 20:00 TWT）台美股 25 檔均線重算與深度體檢
+  # 5. 二部每週兩次（週三、週日 20:00 TWT）台美股 25 檔均線重算（0 AI 額度）
   if [[ ("$dow" == "Wed" || "$dow" == "Sun") && "$hhmm" == "20:00" ]]; then
     dispatch "Semi-Weekly Boss 25-Stock Re-Audit (${dow} 20:00 TWT)" "$WARROOM_REPO" "boss_semiweekly_reaudit.yml" '{"trigger_source":"external_cron"}'
+  fi
+
+  # 6. 二部每週兩次（週三、週日 20:05 TWT）喚醒 agy CLI 執行深度 AI 財報／籌碼／選股重審（背景非阻塞執行）
+  if [[ ("$dow" == "Wed" || "$dow" == "Sun") && "$hhmm" == "20:05" ]]; then
+    local agy_runner="${HOME}/alpha-cron/vps_agy_reaudit.sh"
+    if [[ "$DRY_RUN" == "1" ]]; then
+      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [DRY-RUN] agy AI Deep Re-Audit (${dow} 20:05 TWT) -> ${agy_runner} run"
+    elif [[ -x "$agy_runner" ]]; then
+      nohup "$agy_runner" run >> "${HOME}/alpha-cron/cron.log" 2>&1 &
+      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [OK] Launched background agy AI Deep Re-Audit (${dow} 20:05 TWT)"
+    else
+      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [WARN] ${agy_runner} not found or not executable; skipped agy AI re-audit."
+    fi
   fi
 }
 
