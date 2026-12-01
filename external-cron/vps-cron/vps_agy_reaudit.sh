@@ -97,7 +97,7 @@ run_audit() {
 
   while [[ $attempt -le $max_attempts ]]; do
     echo "=== [$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] Starting agy Deep Re-Audit (attempt ${attempt}/${max_attempts}) ===" | tee -a "$run_log"
-    if "${cmd[@]}" >> "$run_log" 2>&1; then
+    if "${cmd[@]}" </dev/null >> "$run_log" 2>&1; then
       exit_code=0
       echo "=== [$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] SUCCESS ===" | tee -a "$run_log"
       break
