@@ -549,7 +549,12 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
     return out
 
 
-def extract_boss_actionable_signals(watch_advices: list[dict], boss_advices: list[dict], now_tw: datetime) -> list[dict]:
+def extract_boss_actionable_signals(
+    watch_advices: list[dict],
+    boss_advices: list[dict],
+    now_tw: datetime,
+    boss_us_advices: list[dict] | None = None,
+) -> list[dict]:
     """
     Identifies concrete intraday BUY / ADD / TRIM / DEFENSE-STOP recommendations for Đại Boss
     during active TW or US market hours so any new opportunity pushes within 20 minutes!
@@ -616,6 +621,27 @@ def extract_boss_actionable_signals(watch_advices: list[dict], boss_advices: lis
                     "key": f"BOSS:{b['code']}:NEAR_DEFENSE",
                     "type": "🟠 持股貼近防守底線",
                     "title": f"{b['code']} {b['name']} 現價 {px}（逼近防守死線 {defense}）",
+                    "detail": b["advice"],
+                })
+
+    # 3. Đại Boss's 15 US Holdings: Intraday Defense-Stop or Trim-at-Resistance Alerts during US market hours
+    if (us_open or is_manual_override) and boss_us_advices:
+        for b in boss_us_advices:
+            px = b["intradayPrice"]
+            resist = b["resistanceOrTrim"]
+            defense = b["defenseStop"]
+            if defense and px <= defense:
+                signals.append({
+                    "key": f"BOSS_US:{b['code']}:STOP_BREACH",
+                    "type": "🚨 美股跌破防守線建議",
+                    "title": f"{b['code']} ({b['name']}) 現價 {px} <= 防守價 {defense}",
+                    "detail": b["advice"],
+                })
+            elif resist and px >= round(resist * 0.985, 2):
+                signals.append({
+                    "key": f"BOSS_US:{b['code']}:TRIM_ZONE",
+                    "type": "💰 美股達反彈減碼／觀察區",
+                    "title": f"{b['code']} ({b['name']}) 現價 {px} 觸及目標/壓力區 {resist}",
                     "detail": b["advice"],
                 })
 
@@ -735,11 +761,13 @@ def main() -> None:
 
     boss_cfg = json.loads(BOSS_WATCH_PATH.read_text(encoding="utf-8")) if BOSS_WATCH_PATH.exists() else {}
     boss_items = boss_cfg.get("items", [])
+    boss_us_items = boss_cfg.get("usItems", [])
 
     symbols = ["^TWII", "0050.TW", "TWD=X", "^VIX"]
     symbols += [p["symbol"] for p in pf.get("positions", [])]
     symbols += [o["symbol"] for o in pf.get("pendingOrders", [])]
     symbols += [b["symbol"] for b in boss_items]
+    symbols += [b["symbol"] for b in boss_us_items]
 
     quotes = {}
     for sym in dict.fromkeys(symbols):
@@ -763,8 +791,9 @@ def main() -> None:
     pos_advices = evaluate_positions(pf.get("positions", []), quotes, twii_chg, session_code)
     watch_advices = evaluate_pending_orders(pf.get("pendingOrders", []), quotes, fx, vix, twii_px, session_code)
     boss_advices = evaluate_boss_watchlist(boss_items, quotes, session_code)
+    boss_us_advices = evaluate_boss_watchlist(boss_us_items, quotes, session_code)
 
-    all_boss_signals = extract_boss_actionable_signals(watch_advices, boss_advices, now_tw)
+    all_boss_signals = extract_boss_actionable_signals(watch_advices, boss_advices, now_tw, boss_us_advices=boss_us_advices)
     trigger_src = os.environ.get("TRIGGER_SOURCE", "").strip()
     is_manual_override = (os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch") and (trigger_src != "auto_20m")
     has_tg_secrets = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
@@ -828,6 +857,7 @@ def main() -> None:
         "positionAdvices": pos_advices,
         "watchlistAdvices": watch_advices,
         "bossWatchAdvices": boss_advices,
+        "bossUsWatchAdvices": boss_us_advices,
     }
 
     tg_sent = send_telegram_intraday(pulse, new_boss_signals, is_manual_override=is_manual_override)
