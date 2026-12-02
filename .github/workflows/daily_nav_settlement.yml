@@ -1,16 +1,7 @@
 name: Pre-Market & Post-Market Dedicated Briefs & Settlement
 
 on:
-  schedule:
-    # 備援排程（主力已由外部準點觸發器呼叫 workflow_dispatch，腳本內建防重複推播與逾時保護）
-    # 1. 台股盤前獨立專報：週一至週五 08:15 台灣時間 (00:15 UTC)
-    - cron: '15 0 * * 1-5'
-    # 2. 台股盤後獨立結算專報：週一至週五 13:50 台灣時間 (05:50 UTC)
-    - cron: '50 5 * * 1-5'
-    # 3. 美股盤前獨立專報：週一至週五 21:00 台灣時間 (13:00 UTC)
-    - cron: '0 13 * * 1-5'
-    # 4. 美股盤後全日總結算專報：週二至週六 05:30 台灣時間 (週一至週五 21:30 UTC)
-    - cron: '30 21 * * 1-5'
+  # 已全面改由 Contabo VPS (alpha_cron.sh) 準點呼叫 workflow_dispatch（08:15 / 13:50 / 21:00 / 05:30 TWT）
   workflow_dispatch:
     inputs:
       mode:

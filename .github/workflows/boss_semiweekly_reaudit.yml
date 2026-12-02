@@ -1,9 +1,7 @@
 name: Semi-Weekly Boss 25-Stock & Market Re-Audit (Wed & Sun)
 
 on:
-  schedule:
-    # Backup schedule: Wed & Sun 20:00 Taiwan Time (12:00 UTC)
-    - cron: '0 12 * * 0,3'
+  # 已由 Contabo VPS (alpha_cron.sh) 於週三、週日 20:00 TWT 準點呼叫 workflow_dispatch
   workflow_dispatch:
     inputs:
       trigger_source:

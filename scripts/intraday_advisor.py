@@ -656,11 +656,12 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
         return False
 
     trades = pulse.get("executedTrades") or []
-    is_quiet_shift = "QUIET" in pulse.get("sessionCode", "")
+    session_code = pulse.get("sessionCode", "")
+    is_quiet_shift = ("QUIET" in session_code) or (session_code == "OFF_HOURS")
 
     # Push immediately on ANY 20-min tick if simulated trades executed OR new Boss buy/sell signals emerged!
     if is_quiet_shift and not trades and not new_boss_signals and not is_manual_override:
-        print("[TG-INTRADAY] 20m scan: 0 new trades & 0 new Boss signals — updated web silently without spamming TG.")
+        print(f"[TG-INTRADAY] {session_code}: 0 new trades & 0 new Boss signals — updated web silently without spamming TG.")
         return False
 
     m = pulse["marketPulse"]

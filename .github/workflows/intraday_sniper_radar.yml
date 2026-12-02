@@ -1,14 +1,7 @@
 name: Intraday 20-Min Live Trading & Actionable Buy/Sell Radar
 
 on:
-  schedule:
-    # === 台股開市每 20 分鐘備援排程（避開整點擁塞，週一至週五 09:02 ~ 13:22 台灣時間）===
-    - cron: '2,22,42 1-4 * * 1-5'
-    - cron: '2,22 5 * * 1-5'
-
-    # === 美股開市每 20 分鐘備援排程（避開整點擁塞，台灣時間深夜 21:42 ~ 清晨 04:42）===
-    - cron: '42 13 * * 1-5'
-    - cron: '2,22,42 14-20 * * 1-5'
+  # 已全面改由 Contabo VPS (alpha_cron.sh) 每 20 分鐘秒級準點呼叫 workflow_dispatch，關閉 GitHub 免費 schedule 避免延遲數小時於休市誤發
   workflow_dispatch:
     inputs:
       trigger_source:
