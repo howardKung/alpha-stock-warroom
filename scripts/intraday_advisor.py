@@ -738,6 +738,23 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
                     lines.append(
                         f"• <b>{html.escape(b['code'])}</b> <code>${b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守${b['defenseStop']} / 壓${b['resistanceOrTrim']}]"
                     )
+            # Cross-market spillover note (US -> Tomorrow TW supply chain)
+            spillovers = []
+            sox_chg = float(m.get("soxChangePct") or 0.0)
+            if abs(sox_chg) >= 1.5:
+                spillovers.append(f"費半 <code>{sox_chg:+.2f}%</code> ➔ 留意明日台股 AI/半導體鏈（2449/3037/8112）開盤連動")
+            us_map = {x.get("code"): x for x in us_watch}
+            nvda_chg = float((us_map.get("NVDA") or {}).get("dayChangePct") or 0.0)
+            if abs(nvda_chg) >= 2.5:
+                spillovers.append(f"NVDA <code>{nvda_chg:+.2f}%</code> ➔ 影響明日台股 2449 京元電／AI 伺服器情緒")
+            dram_chg = float((us_map.get("DRAM") or {}).get("dayChangePct") or 0.0)
+            if abs(dram_chg) >= 2.5:
+                spillovers.append(f"DRAM ETF <code>{dram_chg:+.2f}%</code> ➔ 連動明日台股 8112 至上／8110／2329")
+            if spillovers:
+                lines.append("")
+                lines.append("<b>🔗 跨市場連動提醒（美股 ➔ 明日台股）</b>")
+                for sp in spillovers[:2]:
+                    lines.append(f"• {sp}")
         else:
             boss_watch = pulse.get("bossWatchAdvices") or []
             if boss_watch:
@@ -748,6 +765,19 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
                     lines.append(
                         f"• <b>{html.escape(b['code'])} {html.escape(b['name'])}</b> <code>{b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守{b['defenseStop']} / 壓{b['resistanceOrTrim']}]"
                     )
+            # Cross-market spillover note (Overnight US / VIX -> Today TW)
+            sox_chg = float(m.get("soxChangePct") or 0.0)
+            vix_val = float(m.get("vix") or 0.0)
+            tw_spills = []
+            if abs(sox_chg) >= 1.5:
+                tw_spills.append(f"昨夜費半 <code>{sox_chg:+.2f}%</code>，留意今日台股半導體／記憶體開盤延續度")
+            if vix_val >= 24.0:
+                tw_spills.append(f"VIX <code>{vix_val}</code> 偏高，台股盤中切忌追高")
+            if tw_spills:
+                lines.append("")
+                lines.append("<b>🔗 跨市場連動提醒（美股夜盤 ➔ 今日台股）</b>")
+                for sp in tw_spills[:2]:
+                    lines.append(f"• {sp}")
 
     tab_slug = "boss-us" if is_us_session else "boss"
     lines.extend(["", f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">開啟戰情網（{"美股 15 檔" if is_us_session else "台股 10 檔"}）↗</a>'])
