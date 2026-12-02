@@ -283,7 +283,7 @@ def main() -> None:
         "| 代號 | 名稱 | 股數 | 進場價 | 最新價 | 預期目標價 | 強制停損價 | 市值 (TWD) | 未實現損益 |",
         "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         *[
-            f"| `{p['symbol']}` | {p['name']} | {p['shares']} | {p['entryPrice']} | **{p['currentPrice']}** | {p['targetPrice']} (+{p['expectedReturnPct']}%) | {p['stopLoss']} | NT${p['marketValueTwd']:,} | NT${p['unrealizedPnlTwd']:+,} ({p['unrealizedPnlPct']:+.2f}%) |"
+            f"| `{p['symbol']}` | {p['name']} | {p['shares']} | {p['entryPrice']} | **{p['currentPrice']}** | {p['targetPrice']} (+{p.get('expectedReturnPct', round((float(p['targetPrice']) - float(p['entryPrice'])) / float(p['entryPrice']) * 100, 1) if float(p.get('entryPrice') or 0) else 0)}%) | {p['stopLoss']} | NT${p['marketValueTwd']:,} | NT${p['unrealizedPnlTwd']:+,} ({p['unrealizedPnlPct']:+.2f}%) |"
             for p in pf["positions"]
         ],
     ]
