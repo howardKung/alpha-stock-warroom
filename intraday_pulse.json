@@ -1,17 +1,19 @@
 {
-  "updatedAt": "2026-12-02 09:00:20 (台灣時間)",
-  "updatedEpochMs": 1796173220173,
+  "updatedAt": "2026-12-02 09:20:10 (台灣時間)",
+  "updatedEpochMs": 1796174410197,
   "intervalMinutes": 20,
-  "sessionCode": "TW_QUIET_SCAN",
-  "checkpointLabel": "🔎 台股盤中 20m 巡檢撮合 (09:00)",
-  "overallStrategy": "🎯 盤中浮現 6 檔大 Boss 可執行買賣／防守訊號，請查看建議明細！",
-  "executedTrades": [],
+  "sessionCode": "TW_OPEN",
+  "checkpointLabel": "🔔 台股早盤 20m 盯盤＆買賣建議哨",
+  "overallStrategy": "🚨 盤中已即時撮合成交 1 筆指令！（🎯【盤中限價達標停利成交】賣出 2454.TW 聯發科 16股 @ 4275.0（已實現獲利 NT$+4,086））",
+  "executedTrades": [
+    "🎯【盤中限價達標停利成交】賣出 2454.TW 聯發科 16股 @ 4275.0（已實現獲利 NT$+4,086）"
+  ],
   "bossActionableSignals": [
     {
       "key": "NEWBUY:3711.TW:TRIGGER",
       "type": "🎯 新買進觸價建議",
-      "title": "3711.TW 日月光投控 現價 571.0 (+1.42%)",
-      "detail": "現價 571.0 已越過 565.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 565.0 再進場（⚠️ 注意台幣目前 32.94 尚未升破 <32.90 濾網）。"
+      "title": "3711.TW 日月光投控 現價 590.0 (+3.33%)",
+      "detail": "現價 590.0 已越過 565.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 565.0 再進場（⚠️ 注意台幣目前 32.92 尚未升破 <32.90 濾網）。"
     },
     {
       "key": "NEWBUY:6223.TWO:TRIGGER",
@@ -26,28 +28,42 @@
       "detail": "現價 781.0（+10.00%）逼近／觸及壓力觀察價 780.0，若量縮留上影線可逢彈分批減碼降風險。"
     },
     {
+      "key": "BOSS:2420:TRIM_ZONE",
+      "type": "💰 持股達減碼／停利區",
+      "title": "2420 新巨 現價 48.9 觸及觀察區 49.4",
+      "detail": "現價 48.9（+1.14%）逼近／觸及壓力觀察價 49.4，若量縮留上影線可逢彈分批減碼降風險。"
+    },
+    {
       "key": "BOSS:2329:TRIM_ZONE",
       "type": "💰 持股達減碼／停利區",
       "title": "2329 華泰 現價 34.3 觸及觀察區 34.2",
       "detail": "現價 34.3 強勢站上月線 34.07（+0.68%），結構領先群組；上檔觀察 34.2、防守 31.5。"
     },
     {
-      "key": "BOSS:8110:TRIM_ZONE",
+      "key": "BOSS:2428:TRIM_ZONE",
       "type": "💰 持股達減碼／停利區",
-      "title": "8110 華東 現價 34.4 觸及觀察區 33.8",
-      "detail": "現價 34.4 強勢站上月線 34.08（+0.94%），結構領先群組；上檔觀察 33.8、防守 31.5。"
+      "title": "2428 興勤 現價 172.0 觸及觀察區 173.0",
+      "detail": "現價 172.0 強勢站上月線 171.9（+0.06%），結構領先群組；上檔觀察 173.0、防守 150.0。"
     },
     {
       "key": "BOSS:2449:TRIM_ZONE",
       "type": "💰 持股達減碼／停利區",
-      "title": "2449 京元電子 現價 200.0 觸及觀察區 200.0",
-      "detail": "現價 200.0 強勢站上月線 199.82（+0.09%），結構領先群組；上檔觀察 200.0、防守 182.0。"
+      "title": "2449 京元電子 現價 207.0 觸及觀察區 200.0",
+      "detail": "現價 207.0 強勢站上月線 199.82（+3.59%），結構領先群組；上檔觀察 200.0、防守 182.0。"
+    },
+    {
+      "key": "BOSS:8110:TRIM_ZONE",
+      "type": "💰 持股達減碼／停利區",
+      "title": "8110 華東 現價 35.4 觸及觀察區 33.8",
+      "detail": "現價 35.4 強勢站上月線 34.08（+3.87%），結構領先群組；上檔觀察 33.8、防守 31.5。"
     }
   ],
   "alertedToday": {
     "date": "2026-12-02",
     "keys": [
       "BOSS:2329:TRIM_ZONE",
+      "BOSS:2420:TRIM_ZONE",
+      "BOSS:2428:TRIM_ZONE",
       "BOSS:2449:TRIM_ZONE",
       "BOSS:3037:TRIM_ZONE",
       "BOSS:8110:TRIM_ZONE",
@@ -58,17 +74,17 @@
     ]
   },
   "fundLiveSummary": {
-    "navTwd": 1055042,
-    "totalReturnPct": 5.5,
-    "alphaVs0050Pct": 0.21,
-    "cashTwd": 177768
+    "navTwd": 1056443,
+    "totalReturnPct": 5.64,
+    "alphaVs0050Pct": 0.35,
+    "cashTwd": 245865
   },
   "marketPulse": {
-    "twiiPrice": 41540.04,
-    "twiiChangePct": 1.02,
+    "twiiPrice": 42262.38,
+    "twiiChangePct": 1.74,
     "tw0050Price": 97.9,
     "tw0050ChangePct": 1.03,
-    "usdTwd": 32.94,
+    "usdTwd": 32.92,
     "vix": 19.26
   },
   "positionAdvices": [
@@ -143,8 +159,8 @@
       "stopLoss": 88.8,
       "targetPrice": 104.5,
       "distToStopPct": 9.3,
-      "badge": "🟢 強於大盤・安心續抱",
-      "advice": "盤中 +1.03% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 88.8）。",
+      "badge": "🔵 正常震盪・紀律續抱",
+      "advice": "盤中 +1.03% 溫和整理，距停損 88.8 尚有 9.3% 安全緩衝，維持原計畫續抱。",
       "priority": 4
     },
     {
@@ -178,21 +194,6 @@
       "priority": 4
     },
     {
-      "symbol": "2454.TW",
-      "name": "聯發科",
-      "market": "TW",
-      "entryPrice": 3995.0,
-      "intradayPrice": 4160.0,
-      "dayChangePct": 4.13,
-      "pnlFromEntryPct": 4.13,
-      "stopLoss": 3580.0,
-      "targetPrice": 4250.0,
-      "distToStopPct": 13.94,
-      "badge": "🟢 強於大盤・安心續抱",
-      "advice": "盤中 +4.13% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 3580.0）。",
-      "priority": 4
-    },
-    {
       "symbol": "ANET",
       "name": "Arista Networks",
       "market": "US",
@@ -213,8 +214,8 @@
       "symbol": "3711.TW",
       "name": "日月光投控",
       "market": "TW",
-      "intradayPrice": 571.0,
-      "dayChangePct": 1.42,
+      "intradayPrice": 590.0,
+      "dayChangePct": 3.33,
       "breakoutBuyAbove": 565.0,
       "pullbackBuyBelow": null,
       "gapToTriggerPct": 0.0,
@@ -222,7 +223,7 @@
       "stopLoss": 538.0,
       "targetPrice": 655.0,
       "badge": "⚡ 盤中越過觸發價（等尾盤確認）",
-      "advice": "現價 571.0 已越過 565.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 565.0 再進場（⚠️ 注意台幣目前 32.94 尚未升破 <32.90 濾網）。",
+      "advice": "現價 590.0 已越過 565.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 565.0 再進場（⚠️ 注意台幣目前 32.92 尚未升破 <32.90 濾網）。",
       "priority": 1
     },
     {
@@ -245,17 +246,17 @@
       "symbol": "3665.TW",
       "name": "貿聯-KY",
       "market": "TW",
-      "intradayPrice": 1825.0,
-      "dayChangePct": 0.0,
+      "intradayPrice": 1865.0,
+      "dayChangePct": 2.19,
       "breakoutBuyAbove": 1905.0,
       "pullbackBuyBelow": 1650.0,
-      "gapToTriggerPct": 4.38,
+      "gapToTriggerPct": 2.14,
       "shares": 32,
       "stopLoss": 1515.0,
       "targetPrice": 2300.0,
-      "badge": "⏳ 尚未進射程・觀望",
-      "advice": "現價 1825.0（+0.00%）距突破門檻 1905.0 尚差 4.38%，靜待右側轉強，盤中不摸底。",
-      "priority": 4
+      "badge": "👀 兵臨城下・重點盯盤",
+      "advice": "現價 1865.0（+2.19%）距右側突破價 1905.0 僅差 2.14%！隨時可能點火攻關，列入今日頭號觀察名單。",
+      "priority": 2
     }
   ],
   "bossWatchAdvices": [
@@ -282,17 +283,17 @@
       "code": "2420",
       "name": "新巨",
       "sector": "高毛利微動開關＋網通／AI 伺服器冗餘電源（高殖利率現金牛）",
-      "intradayPrice": 48.35,
-      "dayChangePct": 0.42,
+      "intradayPrice": 48.9,
+      "dayChangePct": 1.14,
       "ma20": 49.25,
       "ma50": 52.41,
       "ma200": 55.2,
-      "vsMa20Pct": -1.83,
-      "vsMa200Pct": -12.41,
+      "vsMa20Pct": -0.71,
+      "vsMa200Pct": -11.41,
       "defenseStop": 45.8,
       "resistanceOrTrim": 49.4,
       "badge": "⚡ 強彈攻抵月線減碼觀察區",
-      "advice": "現價 48.35（+0.42%）逼近／觸及壓力觀察價 49.4，若量縮留上影線可逢彈分批減碼降風險。",
+      "advice": "現價 48.9（+1.14%）逼近／觸及壓力觀察價 49.4，若量縮留上影線可逢彈分批減碼降風險。",
       "priority": 1
     },
     {
@@ -314,21 +315,21 @@
       "priority": 2
     },
     {
-      "symbol": "8110.TW",
-      "code": "8110",
-      "name": "華東",
-      "sector": "華新集團・二線標準型記憶體封測廠（頭號重疊瘦身對象）",
-      "intradayPrice": 34.4,
+      "symbol": "2428.TW",
+      "code": "2428",
+      "name": "興勤",
+      "sector": "熱敏／壓敏保護元件龍頭（績優股高估值修正・投信結帳重災）",
+      "intradayPrice": 172.0,
       "dayChangePct": 3.61,
-      "ma20": 34.08,
-      "ma50": 41.86,
-      "ma200": 48.98,
-      "vsMa20Pct": 0.94,
-      "vsMa200Pct": -29.77,
-      "defenseStop": 31.5,
-      "resistanceOrTrim": 33.8,
+      "ma20": 171.9,
+      "ma50": 222.45,
+      "ma200": 224.66,
+      "vsMa20Pct": 0.06,
+      "vsMa200Pct": -23.44,
+      "defenseStop": 150.0,
+      "resistanceOrTrim": 173.0,
       "badge": "🟢 站上月線強勢續抱",
-      "advice": "現價 34.4 強勢站上月線 34.08（+0.94%），結構領先群組；上檔觀察 33.8、防守 31.5。",
+      "advice": "現價 172.0 強勢站上月線 171.9（+0.06%），結構領先群組；上檔觀察 173.0、防守 150.0。",
       "priority": 2
     },
     {
@@ -336,17 +337,35 @@
       "code": "2449",
       "name": "京元電子",
       "sector": "NVIDIA / AI GPU 成品測試（FT/Burn-in）全球龍頭",
-      "intradayPrice": 200.0,
-      "dayChangePct": 2.83,
+      "intradayPrice": 207.0,
+      "dayChangePct": 3.5,
       "ma20": 199.82,
       "ma50": 250.63,
       "ma200": 270.04,
-      "vsMa20Pct": 0.09,
-      "vsMa200Pct": -25.94,
+      "vsMa20Pct": 3.59,
+      "vsMa200Pct": -23.34,
       "defenseStop": 182.0,
       "resistanceOrTrim": 200.0,
       "badge": "🟢 站上月線強勢續抱",
-      "advice": "現價 200.0 強勢站上月線 199.82（+0.09%），結構領先群組；上檔觀察 200.0、防守 182.0。",
+      "advice": "現價 207.0 強勢站上月線 199.82（+3.59%），結構領先群組；上檔觀察 200.0、防守 182.0。",
+      "priority": 2
+    },
+    {
+      "symbol": "8110.TW",
+      "code": "8110",
+      "name": "華東",
+      "sector": "華新集團・二線標準型記憶體封測廠（頭號重疊瘦身對象）",
+      "intradayPrice": 35.4,
+      "dayChangePct": 2.91,
+      "ma20": 34.08,
+      "ma50": 41.86,
+      "ma200": 48.98,
+      "vsMa20Pct": 3.87,
+      "vsMa200Pct": -27.73,
+      "defenseStop": 31.5,
+      "resistanceOrTrim": 33.8,
+      "badge": "🟢 站上月線強勢續抱",
+      "advice": "現價 35.4 強勢站上月線 34.08（+3.87%），結構領先群組；上檔觀察 33.8、防守 31.5。",
       "priority": 2
     },
     {
@@ -390,36 +409,18 @@
       "code": "1527",
       "name": "鑽全",
       "sector": "氣動釘槍／車用工具（私募稀釋＋北美房市關稅雙逆風）",
-      "intradayPrice": 26.7,
-      "dayChangePct": -0.19,
+      "intradayPrice": 26.8,
+      "dayChangePct": 0.37,
       "ma20": 28.68,
       "ma50": 30.9,
       "ma200": 32.49,
-      "vsMa20Pct": -6.9,
-      "vsMa200Pct": -17.82,
+      "vsMa20Pct": -6.56,
+      "vsMa200Pct": -17.51,
       "defenseStop": 26.0,
       "resistanceOrTrim": 28.5,
       "badge": "🟠 貼近前低支撐・嚴禁攤平",
-      "advice": "現價 26.7 距防守價 26.0 僅 2.62%，暫以觀望為主、切勿提前接刀。",
+      "advice": "現價 26.8 距防守價 26.0 僅 2.99%，暫以觀望為主、切勿提前接刀。",
       "priority": 2
-    },
-    {
-      "symbol": "2428.TW",
-      "code": "2428",
-      "name": "興勤",
-      "sector": "熱敏／壓敏保護元件龍頭（績優股高估值修正・投信結帳重災）",
-      "intradayPrice": 166.0,
-      "dayChangePct": 4.08,
-      "ma20": 171.9,
-      "ma50": 222.45,
-      "ma200": 224.66,
-      "vsMa20Pct": -3.43,
-      "vsMa200Pct": -26.11,
-      "defenseStop": 150.0,
-      "resistanceOrTrim": 173.0,
-      "badge": "📈 跌深強彈・看月線反壓",
-      "advice": "盤中強彈 +4.08% 至 166.0，但距月線 171.9 仍有距離（-3.43%），反彈先看 173.0 壓力反應。",
-      "priority": 3
     },
     {
       "symbol": "8422.TW",
@@ -714,8 +715,22 @@
   ],
   "scanHistoryToday": {
     "date": "2026-12-02",
-    "totalRuns": 19,
+    "totalRuns": 20,
     "runs": [
+      {
+        "time": "09:20:10",
+        "label": "🔔 台股早盤 20m 盯盤＆買賣建議哨",
+        "twiiPrice": 42262.38,
+        "twiiChangePct": 1.74,
+        "navTwd": 1056443,
+        "alphaPct": 0.35,
+        "quotesChecked": 40,
+        "tradesCount": 1,
+        "activeBossSignals": 8,
+        "newBossSignals": 2,
+        "tgPushed": true,
+        "note": "⚡ 即時成交 1 筆（🎯【盤中限價達標停利成交】賣出 2454.TW 聯發科 16股 @ 4275.0（已實現獲利 NT$+4,086））"
+      },
       {
         "time": "09:00:20",
         "label": "🔎 台股盤中 20m 巡檢撮合 (09:00)",
