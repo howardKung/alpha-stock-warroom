@@ -666,6 +666,7 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
 
     m = pulse["marketPulse"]
     f_nav = pulse.get("fundLiveSummary", {})
+    is_us_session = session_code.startswith("US_")
     lines: list[str] = []
 
     if trades:
@@ -675,7 +676,7 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
         lines.append("")
 
     if new_boss_signals:
-        lines.append("🎯 <b>【大 Boss 盤中即時買賣操作建議！】</b>")
+        lines.append(f"🎯 <b>【大 Boss {'美股' if is_us_session else '台股'}盤中即時買賣操作建議！】</b>")
         for sig in new_boss_signals[:6]:
             lines.append(
                 f"• <b>{html.escape(sig['type'])}｜{html.escape(sig['title'])}</b>\n"
@@ -683,43 +684,76 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
             )
         lines.append("")
 
+    if is_us_session:
+        spx_px = m.get("spxPrice")
+        spx_chg = m.get("spxChangePct", 0.0)
+        sox_px = m.get("soxPrice")
+        sox_chg = m.get("soxChangePct", 0.0)
+        idx_line = (
+            f"📊 <b>美股盤中指數</b>：S&amp;P 500 <code>{spx_px:,.0f}</code> (<code>{spx_chg:+.2f}%</code>) ｜ "
+            f"費半 <code>{sox_px:,.0f}</code> (<code>{sox_chg:+.2f}%</code>) ｜ VIX <code>{m['vix']}</code> ｜ 台幣 <code>{m['usdTwd']}</code>"
+            if spx_px and sox_px
+            else f"📊 <b>美股盤中指標</b>：VIX <code>{m['vix']}</code> ｜ USD/TWD <code>{m['usdTwd']}</code>"
+        )
+    else:
+        idx_line = (
+            f"📊 <b>台股盤中指數</b>：加權 <code>{m['twiiPrice']:,.0f}</code> (<code>{m['twiiChangePct']:+.2f}%</code>) ｜ "
+            f"0050 <code>{m['tw0050Price']}</code> (<code>{m['tw0050ChangePct']:+.2f}%</code>) ｜ 台幣 <code>{m['usdTwd']}</code>"
+        )
+
     lines.extend([
-        f"⚡ <b>【盤中 20m 實戰盯盤戰況】</b> {html.escape(pulse['checkpointLabel'])}",
+        f"⚡ <b>【{'美股' if is_us_session else '台股'}盤中 20m 實戰盯盤戰況】</b> {html.escape(pulse['checkpointLabel'])}",
         f"🕒 <code>{pulse['updatedAt']}</code>",
         f"💼 <b>模擬倉即時淨值</b>：<code>NT${int(f_nav.get('navTwd', 0)):,}</code> (<code>{float(f_nav.get('totalReturnPct', 0)):+.2f}%</code> ｜ 🏆 Alpha <code>{float(f_nav.get('alphaVs0050Pct', 0)):+.2f}%</code>)",
-        f"📊 <b>盤中指數</b>：加權 <code>{m['twiiPrice']:,.0f}</code> (<code>{m['twiiChangePct']:+.2f}%</code>) ｜ 0050 <code>{m['tw0050Price']}</code> (<code>{m['tw0050ChangePct']:+.2f}%</code>) ｜ 台幣 <code>{m['usdTwd']}</code> ｜ VIX <code>{m['vix']}</code>",
+        idx_line,
         f"🧭 <b>盤中策略</b>：{html.escape(pulse['overallStrategy'])}",
     ])
 
-    # On scheduled milestone checks (or manual override), show concise summary
+    # On scheduled milestone checks (or manual override), show ONLY the active market's watchlist & Boss holdings
     if not is_quiet_shift or is_manual_override:
-        hot_watch = [w for w in pulse["watchlistAdvices"] if w["priority"] <= 2]
-        lines.append("")
-        lines.append("<b>🎯 盤中新買進候選雷達（好球帶監測）</b>")
-        if hot_watch:
-            for w in hot_watch[:3]:
-                lines.append(f"• <b>{html.escape(w['symbol'])} {html.escape(w['name'])}</b> <code>{w['intradayPrice']}</code> ➔ {html.escape(w['badge'])}")
-        else:
-            closest = pulse["watchlistAdvices"][0] if pulse["watchlistAdvices"] else None
-            if closest:
+        mkt_watch = [
+            w for w in pulse.get("watchlistAdvices", [])
+            if (str(w.get("market", "")).startswith("US") if is_us_session else str(w.get("market", "")).startswith("TW"))
+        ]
+        if mkt_watch:
+            hot_watch = [w for w in mkt_watch if w["priority"] <= 2]
+            lines.append("")
+            lines.append(f"<b>🎯 {'美股' if is_us_session else '台股'}盤中新買進候選雷達（好球帶監測）</b>")
+            if hot_watch:
+                for w in hot_watch[:3]:
+                    lines.append(f"• <b>{html.escape(w['symbol'])} {html.escape(w['name'])}</b> <code>{w['intradayPrice']}</code> ➔ {html.escape(w['badge'])}")
+            else:
+                closest = mkt_watch[0]
                 lines.append(
                     f"• 最接近買點：<b>{html.escape(closest['symbol'])} {html.escape(closest['name'])}</b> 現價 <code>{closest['intradayPrice']}</code>（距突破門檻 <code>{closest['breakoutBuyAbove']}</code> 差 <code>{closest['gapToTriggerPct']}%</code>）"
                 )
 
-        boss_watch = pulse.get("bossWatchAdvices") or []
-        if boss_watch:
-            top_boss = sorted(boss_watch, key=lambda x: (x.get("priority", 4), -abs(float(x.get("dayChangePct", 0.0)))))[:5]
-            lines.append("")
-            lines.append("<b>👑 大 Boss 台股 10 檔盤中動態（Top 5）</b>")
-            for b in top_boss:
-                lines.append(
-                    f"• <b>{html.escape(b['code'])} {html.escape(b['name'])}</b> <code>{b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守{b['defenseStop']} / 壓{b['resistanceOrTrim']}]"
-                )
+        if is_us_session:
+            us_watch = pulse.get("bossUsWatchAdvices") or []
+            if us_watch:
+                top_us = sorted(us_watch, key=lambda x: (x.get("priority", 4), -abs(float(x.get("dayChangePct", 0.0)))))[:5]
+                lines.append("")
+                lines.append("<b>🇺🇸 大 Boss 美股 15 檔盤中動態（Top 5）</b>")
+                for b in top_us:
+                    lines.append(
+                        f"• <b>{html.escape(b['code'])}</b> <code>${b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守${b['defenseStop']} / 壓${b['resistanceOrTrim']}]"
+                    )
+        else:
+            boss_watch = pulse.get("bossWatchAdvices") or []
+            if boss_watch:
+                top_boss = sorted(boss_watch, key=lambda x: (x.get("priority", 4), -abs(float(x.get("dayChangePct", 0.0)))))[:5]
+                lines.append("")
+                lines.append("<b>🇹🇼 大 Boss 台股 10 檔盤中動態（Top 5）</b>")
+                for b in top_boss:
+                    lines.append(
+                        f"• <b>{html.escape(b['code'])} {html.escape(b['name'])}</b> <code>{b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守{b['defenseStop']} / 壓{b['resistanceOrTrim']}]"
+                    )
 
-    lines.extend(["", f'🔗 <a href="{WARROOM_URL}?tab=boss">開啟戰情網 ＆ 20m 巡檢流水帳 ↗</a>'])
+    tab_slug = "boss-us" if is_us_session else "boss"
+    lines.extend(["", f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">開啟戰情網（{"美股 15 檔" if is_us_session else "台股 10 檔"}）↗</a>'])
     text = "\n".join(lines)
     if len(text) > 3900:
-        text = text[:3840] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab=boss">開啟戰情網 ↗</a>'
+        text = text[:3840] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">開啟戰情網 ↗</a>'
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = json.dumps({
@@ -764,7 +798,7 @@ def main() -> None:
     boss_items = boss_cfg.get("items", [])
     boss_us_items = boss_cfg.get("usItems", [])
 
-    symbols = ["^TWII", "0050.TW", "TWD=X", "^VIX"]
+    symbols = ["^TWII", "0050.TW", "^GSPC", "^SOX", "TWD=X", "^VIX"]
     symbols += [p["symbol"] for p in pf.get("positions", [])]
     symbols += [o["symbol"] for o in pf.get("pendingOrders", [])]
     symbols += [b["symbol"] for b in boss_items]
@@ -780,6 +814,10 @@ def main() -> None:
     twii_chg = quotes.get("^TWII", {}).get("dayChangePct", 0.0)
     tw0050_px = quotes.get("0050.TW", {}).get("price", 92.85)
     tw0050_chg = quotes.get("0050.TW", {}).get("dayChangePct", 0.0)
+    spx_px = quotes.get("^GSPC", {}).get("price", 0.0)
+    spx_chg = quotes.get("^GSPC", {}).get("dayChangePct", 0.0)
+    sox_px = quotes.get("^SOX", {}).get("price", 0.0)
+    sox_chg = quotes.get("^SOX", {}).get("dayChangePct", 0.0)
     fx = quotes.get("TWD=X", {}).get("price", pf.get("fxUsdTwd", 32.94))
     vix = quotes.get("^VIX", {}).get("price", 27.5)
 
@@ -818,15 +856,22 @@ def main() -> None:
     elif all_boss_signals:
         overall = f"🟢 盤中持續追蹤 {len(all_boss_signals)} 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。"
     elif urgent_stops > 0:
-        overall = f"🚨 盤中有 {urgent_stops} 檔持股觸及停損警戒區！嚴禁攤平，鎖定 13:20 尾盤確認是否執行停損。"
+        overall = f"🚨 盤中有 {urgent_stops} 檔持股觸及停損警戒區！嚴禁攤平，鎖定尾盤確認是否執行停損。"
     elif hot_triggers > 0:
         overall = f"⚡ 盤中有 {hot_triggers} 檔新買進候選股進入狙擊區！切忌早盤亂追，尾盤站穩再出手。"
+    elif session_code.startswith("US_"):
+        if spx_chg <= -1.0:
+            overall = f"🛡️ 美股盤中偏弱 (S&P {spx_chg:+.2f}%)，緊盯防守死線不接刀！"
+        elif spx_chg >= 0.8:
+            overall = f"🔥 美股盤中強勢 (S&P {spx_chg:+.2f}%)，強勢股續抱、留意反彈減碼區！"
+        else:
+            overall = f"⚖️ 美股盤中震盪 (S&P {spx_chg:+.2f}%)，每 20 分鐘自動巡檢美股 15 檔防守與減碼位。"
     elif twii_chg <= -1.2:
-        overall = f"🛡️ 大盤盤中偏弱 ({twii_chg:+.2f}%)，手握 32% 現金＋美債 TLT 抗跌保護中，多看少動不接刀！"
+        overall = f"🛡️ 台股盤中偏弱 ({twii_chg:+.2f}%)，多看少動不接刀！"
     elif twii_chg >= 1.0:
-        overall = f"🔥 大盤盤中強勢 ({twii_chg:+.2f}%)，強勢股續抱讓獲利奔跑，留意突破好球帶買點！"
+        overall = f"🔥 台股盤中強勢 ({twii_chg:+.2f}%)，強勢股續抱讓獲利奔跑，留意突破好球帶買點！"
     else:
-        overall = f"⚖️ 大盤盤中震盪 ({twii_chg:+.2f}%)，每 20 分鐘自動巡檢買點與減碼位，沒進好球帶前安心觀望。"
+        overall = f"⚖️ 台股盤中震盪 ({twii_chg:+.2f}%)，每 20 分鐘自動巡檢買點與減碼位，沒進好球帶前安心觀望。"
 
     pulse = {
         "updatedAt": ts_str,
@@ -852,6 +897,10 @@ def main() -> None:
             "twiiChangePct": twii_chg,
             "tw0050Price": tw0050_px,
             "tw0050ChangePct": tw0050_chg,
+            "spxPrice": spx_px,
+            "spxChangePct": spx_chg,
+            "soxPrice": sox_px,
+            "soxChangePct": sox_chg,
             "usdTwd": fx,
             "vix": vix,
         },

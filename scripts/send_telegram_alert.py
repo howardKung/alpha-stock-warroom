@@ -149,11 +149,11 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
         lines.append("• 暫無重點摘要，請開啟戰情網檢視即時雷達。")
 
     lines.append("")
-    ptt_label = html.escape(str(ptt.get("sentimentLabel", "情緒監測中")))
-    ptt_url = html.escape(str(ptt.get("sourceUrl", "https://www.ptt.cc/bbs/Stock/index.html")))
-    lines.append(f'<b>💬 PTT 股版散戶溫度計</b>：{ptt_label} ［來源：<a href="{ptt_url}">PTT Stock 股版 ↗</a>］')
-
-    if reddit:
+    if not is_us:
+        ptt_label = html.escape(str(ptt.get("sentimentLabel", "情緒監測中")))
+        ptt_url = html.escape(str(ptt.get("sourceUrl", "https://www.ptt.cc/bbs/Stock/index.html")))
+        lines.append(f'<b>💬 PTT 股版散戶溫度計</b>：{ptt_label} ［來源：<a href="{ptt_url}">PTT Stock 股版 ↗</a>］')
+    elif reddit:
         top3 = " ｜ ".join(
             f'<a href="{html.escape(str(r.get("url", "")))}"><b>${html.escape(str(r.get("ticker", "")))}</b></a> ({r.get("mentions", 0)}則, {float(r.get("momentum24hPct", 0)):+.0f}%)'
             for r in reddit[:3]
