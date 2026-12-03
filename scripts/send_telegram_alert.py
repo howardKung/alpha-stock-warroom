@@ -259,6 +259,62 @@ def build_boss_us_summary_lines(title: str = "🇺🇸【大 Boss 美股 15 檔�
     return out
 
 
+def build_paper_trades_ledger(pf: dict, now_tw: datetime, mode: str) -> list[str]:
+    """Always summarize today's paper-fund BUYS and SELLS (including intraday 20m fills) for the closing market."""
+    is_us = mode == "post_us"
+    today_str = now_tw.strftime("%Y-%m-%d")
+    # US session spans Taiwan evening (yesterday_str 22:30~23:59) + early morning (today_str 00:00~05:30)
+    valid_dates = {today_str, (now_tw - timedelta(days=1)).strftime("%Y-%m-%d")} if is_us else {today_str}
+
+    def mkt_match(m: str) -> bool:
+        return str(m or "").startswith("US") if is_us else str(m or "").startswith("TW")
+
+    reason_map = {
+        "INTRADAY_TARGET_HIT": "盤中達標停利",
+        "TARGET_HIT": "達標停利",
+        "STOP_LOSS": "觸發停損",
+        "INTRADAY_STOP_LOSS": "盤中觸發停損",
+        "FLASH_CRASH_STOP": "閃崩硬停損",
+    }
+
+    buys: list[str] = []
+    for p in pf.get("positions", []):
+        if p.get("entryDate") in valid_dates and mkt_match(p.get("market", "")):
+            cur = "$" if p.get("currency") == "USD" else ""
+            buys.append(
+                f"• 🟢 <b>買進 {html.escape(str(p['symbol']))} {html.escape(str(p['name']))}</b>｜"
+                f"<code>{p['shares']}</code> 股 @ <code>{cur}{p['entryPrice']}</code>（投入 <code>NT${int(p.get('costBasisTwd', 0)):,}</code>）"
+            )
+
+    sells: list[str] = []
+    for c in pf.get("closedTrades", []):
+        if c.get("exitDate") in valid_dates and mkt_match(c.get("market", "")):
+            cur = "$" if c.get("currency") == "USD" else ""
+            pnl = int(c.get("realizedPnlTwd", 0))
+            reason = reason_map.get(str(c.get("exitReason", "")), str(c.get("exitReason", "收盤賣出")))
+            sells.append(
+                f"• 🔴 <b>賣出 {html.escape(str(c['symbol']))} {html.escape(str(c['name']))}</b>｜"
+                f"<code>{c['shares']}</code> 股 @ <code>{cur}{c.get('exitPrice', '--')}</code>"
+                f"（已實現 <code>NT${pnl:+,}</code>｜{html.escape(reason)}）"
+            )
+            if c.get("entryDate") in valid_dates:
+                buys.append(
+                    f"• 🟢 <b>買進 {html.escape(str(c['symbol']))} {html.escape(str(c['name']))}</b>｜"
+                    f"<code>{c['shares']}</code> 股 @ <code>{cur}{c.get('entryPrice', '--')}</code>（當日已出場）"
+                )
+
+    mkt_label = "美股" if is_us else "台股"
+    out = [f"<b>🧾【模擬倉今日{mkt_label}買賣成交明細】</b>"]
+    if buys or sells:
+        out.extend(buys)
+        out.extend(sells)
+    else:
+        pos_cnt = sum(1 for p in pf.get("positions", []) if mkt_match(p.get("market", "")))
+        pend_cnt = sum(1 for o in pf.get("pendingOrders", []) if mkt_match(o.get("market", "")))
+        out.append(f"• 今日無買進／賣出成交（目前持有 {mkt_label} <code>{pos_cnt}</code> 檔續抱、待命條件單 <code>{pend_cnt}</code> 檔）")
+    return out
+
+
 def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "post_tw") -> str:
     s = pf.get("summary", {})
     reports = pf.get("dailyReports", [])
@@ -304,10 +360,8 @@ def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "po
         f"💵 <b>機動現金水位</b>：<code>NT${cash:,}</code> (<code>{cash_pct:.1f}%</code>)",
     ])
 
-    if actions and not alert_triggers:
-        lines.extend(["", "<b>📝 今日操盤紀律</b>"])
-        for act in actions[:3]:
-            lines.append(f"• {html.escape(str(act))}")
+    lines.append("")
+    lines.extend(build_paper_trades_ledger(pf, now_tw, mode))
 
     brief = news.get("executiveBrief", {})
     live_pulse = brief.get("livePulse", {})
