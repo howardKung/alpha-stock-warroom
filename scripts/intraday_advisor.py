@@ -795,8 +795,15 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
         text = text[:3840] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">開啟戰情網 ↗</a>'
 
     if has_discord:
-        send_discord_message(discord_channel, text, is_html=True)
-        print(f"[DISCORD-INTRADAY] Sent intraday push to {discord_channel} ({len(text)} chars).")
+        has_stop_breach = any("STOP_BREACH" in str(s.get("key", "")) for s in new_boss_signals)
+        if trades:
+            persona = "paper_trader"
+        elif has_stop_breach:
+            persona = "cro_guard"
+        else:
+            persona = "intraday_sniper"
+        send_discord_message(discord_channel, text, is_html=True, persona=persona)
+        print(f"[DISCORD-INTRADAY] Sent intraday push to {discord_channel} as {persona} ({len(text)} chars).")
         return True
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"

@@ -274,8 +274,8 @@ def main() -> int:
         from notify_discord import get_webhook_url, send_discord_message
 
     if get_webhook_url("div2"):
-        send_discord_message("div2", tg_msg, is_html=True)
-        print(f"[REAUDIT] Sent Discord (div2) {shift_name} report ({len(tg_msg)} chars).")
+        send_discord_message("div2", tg_msg, is_html=True, persona="cro_guard")
+        print(f"[REAUDIT] Sent Discord (div2/cro_guard) {shift_name} report ({len(tg_msg)} chars).")
         return 0
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()

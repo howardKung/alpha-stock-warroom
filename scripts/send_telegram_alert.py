@@ -515,9 +515,10 @@ def main() -> int:
 
     try:
         if has_discord:
-            send_discord_message(discord_channel, msg, is_html=True)
-            save_dispatch_state(mode, now_tw, f"{source_tag}:discord:{discord_channel}")
-            print(f"[DISCORD] Sent {mode} to {discord_channel} successfully ({len(msg)} chars, source={source_tag}).")
+            persona = "news_radar" if mode in ("pre_tw", "pre_us") else "paper_trader"
+            send_discord_message(discord_channel, msg, is_html=True, persona=persona)
+            save_dispatch_state(mode, now_tw, f"{source_tag}:discord:{discord_channel}:{persona}")
+            print(f"[DISCORD] Sent {mode} to {discord_channel} as {persona} ({len(msg)} chars, source={source_tag}).")
             return 0
         send_telegram_message(token, chat_id, msg)
         save_dispatch_state(mode, now_tw, source_tag)

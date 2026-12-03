@@ -363,7 +363,7 @@ def send_telegram_traffic_alert(curr: dict, events: list[str], force_summary: bo
 
     msg_text = "\n".join(lines)
     if has_discord:
-        return send_discord_message("div1", msg_text, is_html=True)
+        return send_discord_message("div1", msg_text, is_html=True, persona="div1_cashflow")
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = json.dumps({
