@@ -649,24 +649,33 @@ def extract_boss_actionable_signals(
 
 
 def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_override: bool = False) -> bool:
+    session_code = pulse.get("sessionCode", "")
+    is_us_session = session_code.startswith("US_")
+    discord_channel = "div2_us" if is_us_session else "div2_tw"
+    try:
+        from notify_discord import get_webhook_url, send_discord_message
+    except ImportError:
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from notify_discord import get_webhook_url, send_discord_message
+
+    has_discord = bool(get_webhook_url(discord_channel))
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        print("[TG-INTRADAY] Secrets not configured — skipping push.")
+    if not has_discord and (not token or not chat_id):
+        print("[NOTIFY-INTRADAY] Secrets not configured — skipping push.")
         return False
 
     trades = pulse.get("executedTrades") or []
-    session_code = pulse.get("sessionCode", "")
     is_quiet_shift = ("QUIET" in session_code) or (session_code == "OFF_HOURS")
 
     # Push immediately on ANY 20-min tick if simulated trades executed OR new Boss buy/sell signals emerged!
     if is_quiet_shift and not trades and not new_boss_signals and not is_manual_override:
-        print(f"[TG-INTRADAY] {session_code}: 0 new trades & 0 new Boss signals — updated web silently without spamming TG.")
+        print(f"[NOTIFY-INTRADAY] {session_code}: 0 new trades & 0 new Boss signals — updated web silently.")
         return False
 
     m = pulse["marketPulse"]
     f_nav = pulse.get("fundLiveSummary", {})
-    is_us_session = session_code.startswith("US_")
     lines: list[str] = []
 
     if trades:
@@ -785,6 +794,11 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
     if len(text) > 3900:
         text = text[:3840] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">開啟戰情網 ↗</a>'
 
+    if has_discord:
+        send_discord_message(discord_channel, text, is_html=True)
+        print(f"[DISCORD-INTRADAY] Sent intraday push to {discord_channel} ({len(text)} chars).")
+        return True
+
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = json.dumps({
         "chat_id": chat_id,
@@ -865,7 +879,12 @@ def main() -> None:
     all_boss_signals = extract_boss_actionable_signals(watch_advices, boss_advices, now_tw, boss_us_advices=boss_us_advices)
     trigger_src = os.environ.get("TRIGGER_SOURCE", "").strip()
     is_manual_override = (os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch") and (trigger_src != "auto_20m")
-    has_tg_secrets = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+    has_tg_secrets = bool(
+        os.environ.get("DISCORD_WEBHOOK_DIV2_TW", "").strip()
+        or os.environ.get("DISCORD_WEBHOOK_DIV2_US", "").strip()
+        or os.environ.get("DISCORD_WEBHOOK_DIV2", "").strip()
+        or (os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+    )
 
     new_boss_signals = [s for s in all_boss_signals if s["key"] not in prev_alerted_keys]
     if is_manual_override and not new_boss_signals:

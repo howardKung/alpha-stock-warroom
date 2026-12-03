@@ -476,10 +476,18 @@ def main() -> int:
             )
             return 0
 
+    discord_channel = "div2_us" if mode in ("pre_us", "post_us") else "div2_tw"
+    try:
+        from notify_discord import get_webhook_url, send_discord_message
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from notify_discord import get_webhook_url, send_discord_message
+
+    has_discord = bool(get_webhook_url(discord_channel))
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not args.dry_run and (not token or not chat_id):
-        print("[TG] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured yet — skipping push gracefully.")
+    if not args.dry_run and not has_discord and (not token or not chat_id):
+        print("[NOTIFY] Neither Discord Webhook nor Telegram configured — skipping push gracefully.")
         return 0
 
     pf = load_json(PORTFOLIO_PATH)
@@ -500,21 +508,27 @@ def main() -> int:
         msg = msg.replace("(台灣時間", "(台灣時間 · ⚡準點觸發", 1)
 
     if args.dry_run:
-        print(f"[TG-DRY-RUN] mode={mode} source={source_tag} len={len(msg)}")
+        target = f"discord:{discord_channel}" if has_discord else "telegram"
+        print(f"[NOTIFY-DRY-RUN] mode={mode} target={target} source={source_tag} len={len(msg)}")
         print(msg[:220].replace("\n", " | "))
         return 0
 
     try:
+        if has_discord:
+            send_discord_message(discord_channel, msg, is_html=True)
+            save_dispatch_state(mode, now_tw, f"{source_tag}:discord:{discord_channel}")
+            print(f"[DISCORD] Sent {mode} to {discord_channel} successfully ({len(msg)} chars, source={source_tag}).")
+            return 0
         send_telegram_message(token, chat_id, msg)
         save_dispatch_state(mode, now_tw, source_tag)
         print(f"[TG] Sent {mode} notification successfully ({len(msg)} chars, source={source_tag}).")
         return 0
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="ignore")
-        print(f"[TG] HTTP {e.code} error sending Telegram notification: {err_body}", file=sys.stderr)
+        print(f"[NOTIFY] HTTP {e.code} error sending notification: {err_body}", file=sys.stderr)
         return 1
     except Exception as e:
-        print(f"[TG] Failed to send Telegram notification: {e}", file=sys.stderr)
+        print(f"[NOTIFY] Failed to send notification: {e}", file=sys.stderr)
         return 1
 
 

@@ -26,6 +26,9 @@ jobs:
 
       - name: Run 20-min live trading & actionable Boss buy/sell advisor
         env:
+          DISCORD_WEBHOOK_DIV2: ${{ secrets.DISCORD_WEBHOOK_DIV2 }}
+          DISCORD_WEBHOOK_DIV2_TW: ${{ secrets.DISCORD_WEBHOOK_DIV2_TW }}
+          DISCORD_WEBHOOK_DIV2_US: ${{ secrets.DISCORD_WEBHOOK_DIV2_US }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}

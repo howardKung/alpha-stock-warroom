@@ -323,9 +323,17 @@ def detect_deltas(prev: dict, curr: dict) -> list[str]:
 
 
 def send_telegram_traffic_alert(curr: dict, events: list[str], force_summary: bool = False) -> bool:
+    try:
+        from notify_discord import get_webhook_url, send_discord_message
+    except ImportError:
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from notify_discord import get_webhook_url, send_discord_message
+
+    has_discord = bool(get_webhook_url("div1"))
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
+    if not has_discord and (not token or not chat_id):
         return False
     if not events and not force_summary:
         return False
@@ -353,10 +361,14 @@ def send_telegram_traffic_alert(curr: dict, events: list[str], force_summary: bo
         f'🔗 <a href="{WARROOM_TRAFFIC_URL}">開啟金流一部流量＆來源監控面板 ↗</a>',
     ])
 
+    msg_text = "\n".join(lines)
+    if has_discord:
+        return send_discord_message("div1", msg_text, is_html=True)
+
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = json.dumps({
         "chat_id": chat_id,
-        "text": "\n".join(lines),
+        "text": msg_text,
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
     }).encode("utf-8")

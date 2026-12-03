@@ -24,8 +24,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run Semi-Weekly 25-Stock MA/RS Re-Audit & Send Telegram Brief
+      - name: Run Semi-Weekly 25-Stock MA/RS Re-Audit & Send Discord Brief
         env:
+          DISCORD_WEBHOOK_DIV2: ${{ secrets.DISCORD_WEBHOOK_DIV2 }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TRIGGER_SOURCE: ${{ inputs.trigger_source }}

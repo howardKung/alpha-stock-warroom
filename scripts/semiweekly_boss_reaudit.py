@@ -267,13 +267,24 @@ def main() -> int:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     (REPORTS_DIR / f"boss-reaudit-{date_str}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
+    try:
+        from notify_discord import get_webhook_url, send_discord_message
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from notify_discord import get_webhook_url, send_discord_message
+
+    if get_webhook_url("div2"):
+        send_discord_message("div2", tg_msg, is_html=True)
+        print(f"[REAUDIT] Sent Discord (div2) {shift_name} report ({len(tg_msg)} chars).")
+        return 0
+
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if token and chat_id:
         send_telegram(token, chat_id, tg_msg)
         print(f"[REAUDIT] Sent Telegram {shift_name} report ({len(tg_msg)} chars).")
     else:
-        print("[REAUDIT] Telegram secrets unset — saved report & updated boss_watchlist.json locally.")
+        print("[REAUDIT] No Discord/Telegram secrets set — saved report & updated boss_watchlist.json locally.")
     return 0
 
 
