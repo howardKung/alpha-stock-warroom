@@ -11,9 +11,9 @@
       "source": "external_cron"
     },
     "post_tw": {
-      "date": "2026-12-02",
-      "sentAt": "2026-12-02 18:34:15 (台灣時間)",
-      "source": "manual"
+      "date": "2026-12-03",
+      "sentAt": "2026-12-03 13:50:20 (台灣時間)",
+      "source": "external_cron"
     },
     "pre_us": {
       "date": "2026-12-02",
@@ -21,5 +21,5 @@
       "source": "external_cron"
     }
   },
-  "updatedAt": "2026-12-03 08:15:29 (台灣時間)"
+  "updatedAt": "2026-12-03 13:50:20 (台灣時間)"
 }
