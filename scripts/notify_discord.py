@@ -27,6 +27,7 @@ CHANNEL_META = {
     "div2_tw": ("DISCORD_WEBHOOK_DIV2_TW", "🇹🇼 Alpha 二部・台股戰情官", 0x10B981, f"{AVATAR_BASE}/intraday_sniper.jpg"),
     "div2_us": ("DISCORD_WEBHOOK_DIV2_US", "🇺🇸 Alpha 二部・美股戰情官", 0x38BDF8, f"{AVATAR_BASE}/intraday_sniper.jpg"),
     "div3": ("DISCORD_WEBHOOK_DIV3", "🪙 三部・加密貨幣戰情官", 0xFBBF24, f"{AVATAR_BASE}/paper_trader.jpg"),
+    "intel": ("DISCORD_WEBHOOK_INTEL", "🌍 全球情報總監", 0x6366F1, f"{AVATAR_BASE}/intel_director.jpg"),
 }
 
 PERSONA_META = {
@@ -35,6 +36,7 @@ PERSONA_META = {
     "news_radar": ("📰 新聞輿情特派員", 0x38BDF8, f"{AVATAR_BASE}/news_radar.jpg"),
     "intraday_sniper": ("⚡ 盤中 20m 狙擊雷達", 0xF59E0B, f"{AVATAR_BASE}/intraday_sniper.jpg"),
     "div1_cashflow": ("💰 金流一部・收銀台雷達", 0xF59E0B, f"{AVATAR_BASE}/div1_cashflow.jpg"),
+    "intel_director": ("🌍 全球情報總監", 0x6366F1, f"{AVATAR_BASE}/intel_director.jpg"),
 }
 
 

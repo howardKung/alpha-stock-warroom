@@ -64,6 +64,12 @@ jobs:
           TRIGGER_SOURCE: ${{ inputs.trigger_source }}
         run: python3 scripts/send_telegram_alert.py --mode "${{ inputs.mode || 'auto' }}"
 
+      - name: Send filtered Global Intel Digest (TW / War & Geo / AI Tools / Crypto & Macro) on 08:15 & 21:00
+        if: inputs.mode == 'pre_tw' || inputs.mode == 'pre_us'
+        env:
+          DISCORD_WEBHOOK_INTEL: ${{ secrets.DISCORD_WEBHOOK_INTEL }}
+        run: python3 scripts/send_intel_digest.py --slot "${{ inputs.mode == 'pre_tw' && 'am' || 'pm' }}"
+
       - name: Commit Telegram dispatch dedup state
         run: |
           git config user.name "Alpha Paper Fund Bot"
