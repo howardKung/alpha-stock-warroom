@@ -46,8 +46,8 @@ PROMPT='你是 Antigravity 集團第二事業部（Alpha 股市投資戰情部�
 1. 確保本目錄下有最新的兩個倉庫（若無則用 gh repo clone，有則 git pull --ff-only）：
    - howardKung/alpha-stock-warroom
    - howardKung/project-lifeblood-rpg-office
-2. 完整讀取 alpha-stock-warroom/boss_watchlist.json（台股 10 檔＋美股 15 檔）、portfolio.json（百萬模擬倉）、news_feed.json（新聞與 PTT/Reddit 社群輿情）及近期 daily-reports/ 歷史紀錄。
-3. 針對本週劇烈變動、跌破防守死線、觸及反彈減碼區或強勢突破月季線之標的，結合過去走勢、基本面與新聞社群情緒進行冷靜重審，必要時更新 boss_watchlist.json 的防守死線／反彈減碼區／croOneLiner 與模擬倉檢討摘要。
+2. 完整讀取 alpha-stock-warroom/boss_watchlist.json（台股 10 檔＋美股 15 檔＋主題追蹤雷達 themeWatchlists：量子電腦 ＆ 物理機器人核心零件）、portfolio.json（百萬模擬倉）、news_feed.json（新聞與 PTT/Reddit 社群輿情）及近期 daily-reports/ 歷史紀錄。
+3. 針對本週劇烈變動、跌破防守死線、觸及反彈減碼區或強勢突破月季線之標的，結合過去走勢、基本面與新聞社群情緒進行冷靜重審；並同步檢視【量子電腦】與【物理機器人／核心零件】主題雷達，挑出乖離健康（<12%）且具突破或回測買點之標的，必要時更新 boss_watchlist.json。
 4. 將本次深度重審重點報告寫入 alpha-stock-warroom/daily-reports/ai-reaudit-YYYY-MM-DD.md（須包含新聞／社群情緒交叉判讀與 Bear Case 風險提醒），並更新 project-lifeblood-rpg-office/state.json 的 reports 置頂打卡回報（以台灣時間記錄）。
 5. Commit 並 Push 兩個倉庫至 origin main（若本機無 gdrive CLI 則略過 Drive 同步，下次雲端視窗交接會自動從 GitHub main 同步回 Drive）。
 6. 最後輸出一段精簡中文總結（含台股 10 檔、美股 15 檔與模擬倉重點動作）。'

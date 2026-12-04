@@ -590,5 +590,164 @@
       "trimDetail": "觀察 $18.5 ~ $19.3（觸及下彎 50MA 季線反壓區，優先清倉收回現金）",
       "fundamentalXray": "高資本支出、高負債之 AI 資料中心代管商，對融資環境與大客戶履約進度極度敏感，本波深跌 -67%；反彈觸及下彎季線優先撤出，資金集中回防真龍頭。"
     }
-  ]
+  ],
+  "themeWatchlists": {
+    "updatedAt": "2026-12-04 (二部新增：量子電腦 ＆ 物理機器人核心零件追蹤雷達)",
+    "themes": [
+      {
+        "id": "quantum_computing",
+        "name": "⚛️ 量子電腦（Quantum Computing）",
+        "croRule": "純量子股（IONQ/QBTS/RGTI）波動極大且常出現 >20% 正乖離，嚴守反 FOMO 鐵律：絕不追高，僅於量縮回測 20MA 或 ETF（QTUM）突破年線時觀察。",
+        "tickers": [
+          {
+            "symbol": "QTUM",
+            "name": "Defiance Quantum ETF",
+            "role": "穩健分散首選（量子+AI晶片）",
+            "lastPrice": 133.29,
+            "ma20": 124.34,
+            "ma50": 136.59,
+            "ma200": 138.75,
+            "watchTrigger": "突破站穩 $139 年線 或 回測 $125 月線"
+          },
+          {
+            "symbol": "IONQ",
+            "name": "IonQ",
+            "role": "離子阱量子電腦龍頭",
+            "lastPrice": 34.64,
+            "ma20": 27.66,
+            "ma50": 32.82,
+            "ma200": 40.61,
+            "watchTrigger": "⚠️ 正乖離 +25% 嚴禁追高，等回測 $28~30 月線"
+          },
+          {
+            "symbol": "QBTS",
+            "name": "D-Wave Quantum",
+            "role": "量子退火商用先驅",
+            "lastPrice": 10.64,
+            "ma20": 8.78,
+            "ma50": 11.59,
+            "ma200": 17.73,
+            "watchTrigger": "⚠️ 正乖離 +21% 且壓年線下，等回測 $9.0"
+          },
+          {
+            "symbol": "RGTI",
+            "name": "Rigetti Computing",
+            "role": "超導量子晶片",
+            "lastPrice": 12.03,
+            "ma20": 9.61,
+            "ma50": 11.8,
+            "ma200": 16.04,
+            "watchTrigger": "⚠️ 正乖離 +25% 嚴禁追高，等回測 $9.8"
+          }
+        ]
+      },
+      {
+        "id": "physical_ai_robotics",
+        "name": "🤖 物理 AI ＆ 人形機器人核心零件（台美供應鏈）",
+        "croRule": "優先鎖定有實質營收與站穩年線之核心零件／工業電腦龍頭（研華、上銀、台達電、TSLA、ISRG）；單月暴衝正乖離 >20% 者（如大銀微）絕不追價。",
+        "tickers": [
+          {
+            "symbol": "TSLA",
+            "name": "Tesla (Optimus/FSD)",
+            "role": "美股物理AI與人形機器人領頭羊",
+            "lastPrice": 424.76,
+            "ma20": 386.99,
+            "ma50": 381.62,
+            "ma200": 381.16,
+            "watchTrigger": "🟢 三線多頭排列，回測 $395~405 關注"
+          },
+          {
+            "symbol": "2395.TW",
+            "name": "研華",
+            "role": "台股邊緣 AI 工業電腦大腦龍頭",
+            "lastPrice": 616.0,
+            "ma20": 588.85,
+            "ma50": 648.78,
+            "ma200": 526.22,
+            "watchTrigger": "🟢 站穩年線且乖離僅 +4.6%，帶量過 650 轉強"
+          },
+          {
+            "symbol": "2049.TW",
+            "name": "上銀",
+            "role": "台股諧波減速機／滾珠螺桿核心零件",
+            "lastPrice": 309.0,
+            "ma20": 287.57,
+            "ma50": 307.54,
+            "ma200": 312.06,
+            "watchTrigger": "🟢 逼近 312 年線突破口，放量站穩 315 翻多"
+          },
+          {
+            "symbol": "2308.TW",
+            "name": "台達電",
+            "role": "機器人馬達／電源／自動化霸主",
+            "lastPrice": 1200.0,
+            "ma20": 1130.5,
+            "ma50": 1449.3,
+            "ma200": 1722.88,
+            "watchTrigger": "剛站回月線，守 1130 觀察築底修復"
+          },
+          {
+            "symbol": "ISRG",
+            "name": "Intuitive Surgical",
+            "role": "手術機器人真獲利龍頭",
+            "lastPrice": 419.0,
+            "ma20": 432.67,
+            "ma50": 429.04,
+            "ma200": 425.0,
+            "watchTrigger": "等帶量站回 $433 月年線匯聚區"
+          },
+          {
+            "symbol": "SYM",
+            "name": "Symbotic",
+            "role": "AI 倉儲自動化機器人",
+            "lastPrice": 40.59,
+            "ma20": 36.69,
+            "ma50": 39.0,
+            "ma200": 45.57,
+            "watchTrigger": "站回月季線，過 $45.6 年線確立主升"
+          },
+          {
+            "symbol": "4576.TW",
+            "name": "大銀微系統",
+            "role": "精密驅動器與定位平台",
+            "lastPrice": 237.0,
+            "ma20": 188.4,
+            "ma50": 205.26,
+            "ma200": 198.43,
+            "watchTrigger": "⚠️ 1M 暴漲 +33.5% 正乖離 +25.8%，嚴禁追高，等回測 195~205"
+          },
+          {
+            "symbol": "2359.TW",
+            "name": "所羅門",
+            "role": "3D AI 視覺辨識（NVIDIA Isaac）",
+            "lastPrice": 93.6,
+            "ma20": 86.22,
+            "ma50": 106.67,
+            "ma200": 125.13,
+            "watchTrigger": "剛收復月線，距季年線反壓仍遠，暫觀察"
+          },
+          {
+            "symbol": "3019.TW",
+            "name": "亞光",
+            "role": "機器人光學鏡頭／LiDAR",
+            "lastPrice": 121.0,
+            "ma20": 121.67,
+            "ma50": 128.06,
+            "ma200": 136.86,
+            "watchTrigger": "貼近月線整理，等站穩 128 季線再看"
+          },
+          {
+            "symbol": "1597.TW",
+            "name": "直得",
+            "role": "微型線性滑軌／機器人關節",
+            "lastPrice": 116.5,
+            "ma20": 104.98,
+            "ma50": 125.79,
+            "ma200": 129.26,
+            "watchTrigger": "站回月線，過 129 年線才轉強"
+          }
+        ]
+      }
+    ]
+  }
 }
