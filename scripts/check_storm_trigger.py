@@ -65,8 +65,10 @@ def fetch_quote_and_ma20(symbol: str) -> dict | None:
         px = float(meta.get("regularMarketPrice") or (closes[-1] if closes else 0))
         if px <= 0:
             return None
-        prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or (closes[-2] if len(closes) >= 2 else px))
-        chg = ((px - prev) / prev * 100.0) if prev else 0.0
+        # NOTE: For range=2mo, Yahoo's `chartPreviousClose` is 2 months ago!
+        # Always use `closes[-2]` (previous trading day close) for accurate 1-day % change.
+        prev = float(closes[-2]) if len(closes) >= 2 else float(meta.get("previousClose") or px)
+        chg = ((px - prev) / prev * 100.0) if prev > 0 else 0.0
         ma20 = (sum(closes[-20:]) / min(20, len(closes))) if closes else px
         bias20 = ((px - ma20) / ma20 * 100.0) if ma20 > 0 else 0.0
         return {"price": round(px, 2), "chg": round(chg, 2), "ma20": round(ma20, 2), "bias20": round(bias20, 2)}
