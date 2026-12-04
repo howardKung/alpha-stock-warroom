@@ -11,9 +11,9 @@
       "source": "external_cron:discord:div2_tw:news_radar"
     },
     "post_tw": {
-      "date": "2026-12-03",
-      "sentAt": "2026-12-03 13:50:20 (台灣時間)",
-      "source": "external_cron"
+      "date": "2026-12-04",
+      "sentAt": "2026-12-04 13:50:22 (台灣時間)",
+      "source": "external_cron:discord:div2_tw:paper_trader"
     },
     "pre_us": {
       "date": "2026-12-03",
@@ -21,5 +21,5 @@
       "source": "external_cron"
     }
   },
-  "updatedAt": "2026-12-04 08:15:20 (台灣時間)"
+  "updatedAt": "2026-12-04 13:50:22 (台灣時間)"
 }
