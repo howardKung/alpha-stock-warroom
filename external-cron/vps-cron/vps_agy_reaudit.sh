@@ -74,75 +74,30 @@ check_env() {
   echo "[INFO] Emergency Cooldown: ${COOLDOWN_SECONDS}s | Discord DIV2 set: $([[ -n "${DISCORD_WEBHOOK_DIV2:-}" ]] && echo 'yes' || echo 'no')"
 }
 
-detect_storm_triggers() {
-  python3 - <<'PY'
-import json, urllib.request, urllib.parse
-
-def q(sym):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=1d"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=8) as r:
-            d = json.loads(r.read().decode("utf-8"))
-        m = d["chart"]["result"][0]["meta"]
-        px = float(m.get("regularMarketPrice") or 0)
-        prev = float(m.get("chartPreviousClose") or m.get("previousClose") or px)
-        chg = ((px - prev) / prev * 100.0) if prev else 0.0
-        return round(px, 2), round(chg, 2)
-    except Exception:
-        return None, None
-
-triggers = []
-tnx_px, tnx_chg = q("^TNX")
-if tnx_px is not None and tnx_px >= 5.00:
-    triggers.append(f"美債10Y殖利率破5%警戒({tnx_px}%)")
-
-vix_px, vix_chg = q("^VIX")
-if vix_px is not None and (vix_px >= 25.0 or (vix_chg is not None and vix_chg >= 15.0)):
-    triggers.append(f"VIX恐慌飆升({vix_px}, {vix_chg:+.1f}%)")
-
-spx_px, spx_chg = q("^GSPC")
-if spx_chg is not None and spx_chg <= -2.2:
-    triggers.append(f"S&P500重挫({spx_chg:+.1f}%)")
-
-sox_px, sox_chg = q("^SOX")
-if sox_chg is not None and sox_chg <= -4.0:
-    triggers.append(f"費半暴跌({sox_chg:+.1f}%)")
-
-twii_px, twii_chg = q("^TWII")
-if twii_chg is not None and twii_chg <= -2.5:
-    triggers.append(f"台股加權急殺({twii_chg:+.1f}%)")
-
-# Core bellwether single-day shock check
-for sym, label in [("NVDA", "NVDA"), ("2449.TW", "2449京元電"), ("8112.TW", "8112至上")]:
-    px, chg = q(sym)
-    if chg is not None and chg <= -6.0:
-        triggers.append(f"核心股{label}急殺({px}, {chg:+.1f}%)")
-
-if triggers:
-    print(" | ".join(triggers))
-PY
+sync_warroom_repo() {
+  if [[ -d "${WORK_DIR}/alpha-stock-warroom/.git" ]]; then
+    git -C "${WORK_DIR}/alpha-stock-warroom" pull --ff-only -q 2>/dev/null || true
+  elif command -v gh >/dev/null 2>&1; then
+    gh repo clone howardKung/alpha-stock-warroom "${WORK_DIR}/alpha-stock-warroom" >/dev/null 2>&1 || true
+  fi
 }
 
 auto_check() {
-  local now_epoch last_epoch=0
-  now_epoch="$(date +%s)"
-  if [[ -f "$COOLDOWN_FILE" ]]; then
-    last_epoch="$(cat "$COOLDOWN_FILE" 2>/dev/null || echo 0)"
-  fi
-  if (( now_epoch - last_epoch < COOLDOWN_SECONDS )); then
+  sync_warroom_repo
+  local detector="${WORK_DIR}/alpha-stock-warroom/scripts/check_storm_trigger.py"
+  if [[ ! -f "$detector" ]]; then
+    echo "[WARN] Detector not found at $detector" >&2
     return 0
   fi
 
   local reason
-  reason="$(detect_storm_triggers || true)"
+  reason="$(python3 "$detector" --state-file "${BASE_DIR}/.storm_trigger_state.json" || true)"
   if [[ -z "$reason" ]]; then
     return 0
   fi
 
-  echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [STORM TRIGGERED] ${reason}"
-  echo "$now_epoch" > "$COOLDOWN_FILE"
-  run_audit "🚨 事件觸發緊急風控重審：${reason}"
+  echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [EVENT TRIGGERED] ${reason}"
+  run_audit "🚨 事件觸發深度風控／機會重審：${reason}"
 }
 
 run_audit() {
@@ -208,8 +163,8 @@ case "${1:-check}" in
     auto_check
     ;;
   test-storm)
-    out="$(detect_storm_triggers || true)"
-    echo "[TEST-STORM] ${out:-NO_STORM_DETECTED}"
+    sync_warroom_repo
+    python3 "${WORK_DIR}/alpha-stock-warroom/scripts/check_storm_trigger.py" --dry-run
     ;;
   check)
     check_env

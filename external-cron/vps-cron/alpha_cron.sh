@@ -146,15 +146,17 @@ run_tick() {
     dispatch "Crypto 24/7 20m Auto-Settle (${hhmm} TWT)" "$CRYPTO_REPO" "crypto_auto_settle.yml" '{}'
   fi
 
-  # 8. 二部盤中事件型風暴偵測（0 額度檢查；若美債破5%/VIX>=25/指數急殺/核心股暴跌，才自動喚醒 agy 深度重審，24h冷卻）
+  # 8. 二部盤中＋週末事件型風暴／突破偵測（0 額度檢查；達標才喚醒 agy 深度重審，24h全域冷卻+72h同類防重複）
   local is_tw_storm_check=0
   local is_us_storm_check=0
+  local is_wknd_storm_check=0
   if [[ $is_mon_fri -eq 1 && $m -eq 15 && $h -ge 9 && $h -le 13 ]]; then is_tw_storm_check=1; fi
   if [[ $m -eq 15 ]] && { [[ $is_mon_fri -eq 1 && $h -eq 23 ]] || [[ $is_tue_sat -eq 1 && $h -ge 0 && $h -le 4 ]]; }; then is_us_storm_check=1; fi
-  if [[ $is_tw_storm_check -eq 1 || $is_us_storm_check -eq 1 ]]; then
+  if [[ ("$dow" == "Sat" || "$dow" == "Sun") && ("$hhmm" == "10:15" || "$hhmm" == "20:15") ]]; then is_wknd_storm_check=1; fi
+  if [[ $is_tw_storm_check -eq 1 || $is_us_storm_check -eq 1 || $is_wknd_storm_check -eq 1 ]]; then
     local storm_runner="${HOME}/alpha-cron/vps_agy_reaudit.sh"
     if [[ "$DRY_RUN" == "1" ]]; then
-      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [DRY-RUN] Storm Auto-Check (${hhmm} TWT) -> ${storm_runner} auto-check"
+      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [DRY-RUN] Storm Auto-Check (${dow} ${hhmm} TWT) -> ${storm_runner} auto-check"
     elif [[ -x "$storm_runner" ]]; then
       nohup "$storm_runner" auto-check >> "${HOME}/alpha-cron/cron.log" 2>&1 &
     fi
