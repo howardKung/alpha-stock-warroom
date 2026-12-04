@@ -13,6 +13,7 @@ set -euo pipefail
 GH_OWNER="howardKung"
 WARROOM_REPO="alpha-stock-warroom"
 OFFICE_REPO="project-lifeblood-rpg-office"
+CRYPTO_REPO="crypto-alpha-warroom"
 ENV_FILE="${ALPHA_CRON_ENV:-$HOME/.alpha_cron.env}"
 
 if [[ -f "$ENV_FILE" ]]; then
@@ -140,6 +141,10 @@ run_tick() {
       echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [WARN] ${agy_runner} not found or not executable; skipped agy AI re-audit."
     fi
   fi
+  # 7. 三部加密貨幣 24/7 每 20 分鐘自動撮合與淨值結算（:00 / :20 / :40 TWT，0 AI 額度）
+  if [[ $((m % 20)) -eq 0 ]]; then
+    dispatch "Crypto 24/7 20m Auto-Settle (${hhmm} TWT)" "$CRYPTO_REPO" "crypto_auto_settle.yml" '{}'
+  fi
 }
 
 check_pat() {
@@ -147,7 +152,7 @@ check_pat() {
     echo "[ERROR] GH_PAT not found in $ENV_FILE" >&2
     exit 1
   fi
-  for repo in "$WARROOM_REPO" "$OFFICE_REPO"; do
+  for repo in "$WARROOM_REPO" "$OFFICE_REPO" "$CRYPTO_REPO"; do
     local code
     code="$(curl -sS -o /dev/null -w '%{http_code}' \
       -H "Authorization: Bearer ${GH_PAT}" \
