@@ -420,7 +420,23 @@ def main() -> None:
     us_stock = fetch_cnyes_category("us_stock", 8)
     macro_geo = fetch_cnyes_category("wd_macro", 8)
     headlines = fetch_cnyes_category("headline", 6)
-    crypto_comm = fetch_cnyes_category("bc", 6)
+    crypto_comm = fetch_cnyes_category("bc", 8)
+    coindesk_rss = fetch_rss_items("https://www.coindesk.com/arc/outboundfeeds/rss/", "CoinDesk", 6)
+    cointelegraph_rss = fetch_rss_items("https://cointelegraph.com/rss", "Cointelegraph", 6)
+    bing_crypto_zh = fetch_rss_items(
+        "https://www.bing.com/news/search?q="
+        + urllib.parse.quote("比特幣 以太幣 加密貨幣 ETF 穩定幣")
+        + "&format=rss&mkt=zh-TW",
+        "加密貨幣快訊",
+        6,
+    )
+    seen_crypto = set()
+    crypto_intel = []
+    for item in crypto_comm[:5] + bing_crypto_zh[:4] + coindesk_rss[:4] + cointelegraph_rss[:4]:
+        ck = item["title"][:20].lower()
+        if ck and ck not in seen_crypto:
+            seen_crypto.add(ck)
+            crypto_intel.append(item)
 
     tw_general = fetch_rss_items(
         "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
@@ -517,6 +533,8 @@ def main() -> None:
             {"name": "Google 新聞台灣 (經濟/工商/中央社等)", "url": "https://news.google.com/?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
             {"name": "科技新報 TechNews", "url": "https://technews.tw/"},
             {"name": "iThome 科技新聞", "url": "https://www.ithome.com.tw/"},
+            {"name": "CoinDesk Crypto News", "url": "https://www.coindesk.com/"},
+            {"name": "Cointelegraph", "url": "https://cointelegraph.com/"},
             {"name": "PTT Stock 股版", "url": "https://www.ptt.cc/bbs/Stock/index.html"},
             {"name": "Reddit WSB / r/stocks (ApeWisdom)", "url": "https://apewisdom.io/"},
             {"name": "Hacker News (Y Combinator)", "url": "https://news.ycombinator.com/"},
@@ -526,7 +544,8 @@ def main() -> None:
             "marketAndAi": market_ai[:12],
             "globalMacroTariff": macro_geo[:8],
             "aiToolsCashflow": ai_indie[:8],
-            "twTrendingCrypto": (tw_general[:5] + crypto_comm[:4]),
+            "twTrendingCrypto": (tw_general[:5] + crypto_intel[:4]),
+            "cryptoIntel": crypto_intel[:12],
             "xThreadsBuzz": x_threads_buzz[:8],
         },
         "social": {
@@ -542,7 +561,7 @@ def main() -> None:
 
     print(
         f"[NEWS-RADAR] Updated {ts_str} | Market={len(market_ai)} | Macro={len(macro_geo)} "
-        f"| AI={len(ai_indie)} | TW+Crypto={len(tw_general[:5]+crypto_comm[:4])} "
+        f"| AI={len(ai_indie)} | CryptoIntel={len(crypto_intel[:12])} "
         f"| PTT={len(ptt['hotPosts'])} ({ptt['sentimentLabel']}) | Reddit={len(reddit)} | HN={len(hn)}"
     )
 

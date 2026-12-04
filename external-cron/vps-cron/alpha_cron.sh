@@ -161,6 +161,16 @@ run_tick() {
       nohup "$storm_runner" auto-check >> "${HOME}/alpha-cron/cron.log" 2>&1 &
     fi
   fi
+
+  # 9. 三部加密貨幣 24/7 每 2 小時（偶數小時 :35 TWT）0-額度風暴／突破偵測（達標才喚醒 agy，24h全域/72h同類冷卻）
+  if [[ $m -eq 35 && $((h % 2)) -eq 0 ]]; then
+    local crypto_runner="${HOME}/alpha-cron/vps_crypto_reaudit.sh"
+    if [[ "$DRY_RUN" == "1" ]]; then
+      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [DRY-RUN] Crypto Div3 Sensor (${dow} ${hhmm} TWT) -> ${crypto_runner} auto-check"
+    elif [[ -x "$crypto_runner" ]]; then
+      nohup "$crypto_runner" auto-check >> "${HOME}/alpha-cron/cron.log" 2>&1 &
+    fi
+  fi
 }
 
 check_pat() {

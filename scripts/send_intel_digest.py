@@ -89,7 +89,7 @@ def build_intel_message(news: dict, now_tw: datetime, slot: str) -> str:
     ai_tools_news = [it for it in ai_raw if not is_single_stock_noise(it.get("title", ""))][:3]
 
     # 4. 🪙 加密貨幣 ＆ 重大總經財經（不含個股）
-    crypto_items = [it for it in tw_crypto_raw if has_any(it.get("title", ""), CRYPTO_KW)]
+    crypto_items = (sec.get("cryptoIntel") or []) or [it for it in tw_crypto_raw if has_any(it.get("title", ""), CRYPTO_KW)]
     major_fin_pool = [
         it for it in (macro_raw + market_raw)
         if it not in geo_war_news
