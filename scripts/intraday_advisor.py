@@ -14,10 +14,29 @@ Outputs:
 import html
 import json
 import os
+import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
+
+try:
+    from us_market_clock import (
+        TZ_ET,
+        TZ_TW,
+        ext_session_label_zh,
+        fetch_dual_quote,
+        is_us_regular_open,
+    )
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from us_market_clock import (
+        TZ_ET,
+        TZ_TW,
+        ext_session_label_zh,
+        fetch_dual_quote,
+        is_us_regular_open,
+    )
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO_PATH = ROOT / "portfolio.json"
@@ -25,46 +44,10 @@ BOSS_WATCH_PATH = ROOT / "boss_watchlist.json"
 OUT_PATH = ROOT / "intraday_pulse.json"
 IDEA_COPY = Path("/home/antigravity/idea-team/stock-division/data/intraday_pulse.json")
 WARROOM_URL = "https://howardkung.github.io/alpha-stock-warroom/"
-TZ_TW = timezone(timedelta(hours=8))
 
 
 def fetch_intraday_bar(symbol: str) -> dict | None:
-    url_1d = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1d&interval=5m"
-    req = urllib.request.Request(url_1d, headers={"User-Agent": "Mozilla/5.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as r:
-            d = json.loads(r.read().decode("utf-8"))
-        res = d["chart"]["result"][0]
-        meta = res.get("meta", {})
-        price = meta.get("regularMarketPrice")
-        prev_close = meta.get("chartPreviousClose") or meta.get("previousClose")
-
-        q = res.get("indicators", {}).get("quote", [{}])[0]
-        highs = [x for x in (q.get("high") or []) if x is not None]
-        lows = [x for x in (q.get("low") or []) if x is not None]
-        closes = [x for x in (q.get("close") or []) if x is not None]
-
-        cur_px = float(price if price is not None else (closes[-1] if closes else 0))
-        if cur_px <= 0:
-            return None
-
-        recent_high = max(highs) if highs else float(meta.get("regularMarketDayHigh") or cur_px)
-        recent_low = min(lows) if lows else float(meta.get("regularMarketDayLow") or cur_px)
-        prev = float(prev_close) if prev_close else cur_px
-        chg_pct = round(((cur_px - prev) / prev) * 100, 2) if prev else 0.0
-        upper_wick_pct = round(((recent_high - cur_px) / cur_px) * 100, 2) if recent_high > cur_px else 0.0
-
-        return {
-            "symbol": symbol,
-            "price": round(cur_px, 2),
-            "prevClose": round(prev, 2),
-            "dayHigh": round(float(recent_high), 2),
-            "dayLow": round(float(recent_low), 2),
-            "dayChangePct": chg_pct,
-            "upperWickPct": upper_wick_pct,
-        }
-    except Exception:
-        return None
+    return fetch_dual_quote(symbol)
 
 
 TW_FEE_RATE = 0.001425
@@ -81,11 +64,8 @@ def is_market_open_for(market: str, now_tw: datetime) -> tuple[bool, bool]:
         is_open = (0 <= wd <= 4) and (540 <= hm <= 810)        # Mon-Fri 09:00~13:30 TWT
         is_preclose = (0 <= wd <= 4) and (780 <= hm <= 810)    # Mon-Fri 13:00~13:30 TWT
         return is_open, is_preclose
-    # US market (covers both US DST 21:30~04:00 & Standard 22:30~05:00 TWT, Mon night ~ Sat early morning)
-    if (0 <= wd <= 4 and hm >= 1290) or (1 <= wd <= 5 and hm <= 300):
-        is_preclose = (1 <= wd <= 5) and (225 <= hm <= 300)    # 03:45~05:00 TWT pre-close
-        return True, is_preclose
-    return False, False
+    # US market: STRICTLY Official Regular Session (auto-DST EST/EDT) — never match paper orders in thin extended/overnight hours!
+    return is_us_regular_open(now_tw)
 
 
 def calc_sell_proceeds_twd(pos: dict, exit_price: float, fx: float) -> tuple[int, int]:
@@ -318,21 +298,29 @@ def execute_intraday_paper_trades(
 
 
 def detect_session_checkpoint(now_tw: datetime) -> tuple[str, str]:
+    wd = now_tw.weekday()
     hm = now_tw.hour * 60 + now_tw.minute
-    if 552 <= hm <= 572:    # ~09:20 TWT milestone
-        return "TW_OPEN", "🔔 台股早盤 20m 盯盤＆買賣建議哨"
-    if 672 <= hm <= 692:    # ~11:20 TWT milestone
-        return "TW_MID", "🕛 台股午盤 20m 盯盤＆買賣建議哨"
-    if 792 <= hm <= 815:    # ~13:20 TWT pre-close final decision milestone
-        return "TW_PRECLOSE", "⚡ 台股尾盤收盤前決策＆買賣執行哨"
-    if 535 <= hm <= 815:    # All other 20-min ticks during TW open hours (09:00, 09:40, 10:00, 10:20, 10:40, 11:00, 11:40, 12:00, 12:20, 12:40, 13:00)
-        return "TW_QUIET_SCAN", f"🔎 台股盤中 20m 巡檢撮合 ({now_tw.strftime('%H:%M')})"
-    if 1390 <= hm <= 1415:  # ~23:20 TWT US open milestone
-        return "US_INTRADAY", "🇺🇸 美股開盤 20m 盯盤＆買賣建議哨"
-    if 265 <= hm <= 300:    # ~04:30~05:00 TWT US pre-close window
-        return "US_PRECLOSE", "⚡ 美股尾盤收盤前決策＆買賣執行哨"
-    if hm >= 1290 or hm <= 300:
-        return "US_QUIET_SCAN", f"🔎 美股盤中 20m 巡檢撮合 ({now_tw.strftime('%H:%M')})"
+    if 0 <= wd <= 4:
+        if 552 <= hm <= 572:    # ~09:20 TWT milestone
+            return "TW_OPEN", "🔔 台股早盤 20m 盯盤＆買賣建議哨"
+        if 672 <= hm <= 692:    # ~11:20 TWT milestone
+            return "TW_MID", "🕛 台股午盤 20m 盯盤＆買賣建議哨"
+        if 792 <= hm <= 815:    # ~13:20 TWT pre-close final decision milestone
+            return "TW_PRECLOSE", "⚡ 台股尾盤收盤前決策＆買賣執行哨"
+        if 535 <= hm <= 815:    # All other 20-min ticks during TW open hours
+            return "TW_QUIET_SCAN", f"🔎 台股盤中 20m 巡檢撮合 ({now_tw.strftime('%H:%M')})"
+
+    # Evaluate US Regular Session in America/New_York (auto-DST: EST/EDT)
+    now_et = now_tw.astimezone(TZ_ET)
+    et_wd = now_et.weekday()
+    et_hm = now_et.hour * 60 + now_et.minute
+    if 0 <= et_wd <= 4:
+        if 610 <= et_hm <= 635:  # 10:10~10:35 ET (23:20 EST / 22:20 EDT)
+            return "US_INTRADAY", "🇺🇸 美股開盤 20m 盯盤＆買賣建議哨"
+        if 930 <= et_hm <= 965:  # 15:30~16:05 ET (04:30~05:00 EST / 03:30~04:00 EDT)
+            return "US_PRECLOSE", "⚡ 美股尾盤收盤前決策＆買賣執行哨"
+        if 570 <= et_hm <= 965:  # 09:30~16:05 ET regular trading hours
+            return "US_QUIET_SCAN", f"🔎 美股盤中 20m 巡檢撮合 ({now_tw.strftime('%H:%M')})"
     return "OFF_HOURS", "📡 盤中策略雷達快照"
 
 
@@ -526,7 +514,7 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
             advice = f"現價 {px}（{chg:+.2f}%），位於月線 {ma20} 下方（{vs_ma20_pct:+.2f}%），守穩 {defense} 續觀察反彈至 {resist} 表現。"
             priority = 4
 
-        out.append({
+        entry = {
             "symbol": sym,
             "code": item.get("code", sym.split(".")[0]),
             "name": item["name"],
@@ -543,7 +531,12 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
             "badge": badge,
             "advice": advice,
             "priority": priority,
-        })
+        }
+        if q.get("extPrice") is not None and q.get("extSession"):
+            entry["extPrice"] = q["extPrice"]
+            entry["extChangePct"] = q["extChangePct"]
+            entry["extSession"] = q["extSession"]
+        out.append(entry)
 
     out.sort(key=lambda x: (x["priority"], -abs(x["dayChangePct"])))
     return out
@@ -787,6 +780,13 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
                 lines.append("<b>🔗 跨市場連動提醒（美股夜盤 ➔ 今日台股）</b>")
                 for sp in tw_spills[:2]:
                     lines.append(f"• {sp}")
+            overnight_bar = m.get("usOvernightBar") or []
+            if overnight_bar:
+                ob_str = " ｜ ".join(
+                    f"{html.escape(x['symbol'])} <code>${float(x['extPrice']):.2f} ({float(x['extChangePct']):+.1f}% {ext_session_label_zh(x.get('extSession'))})</code>"
+                    for x in overnight_bar
+                )
+                lines.extend(["", f"🇺🇸 <b>美股官方夜盤／延長盤風向</b>：{ob_str}"])
 
     tab_slug = "boss-us" if is_us_session else "boss"
     lines.extend(["", f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">開啟戰情網（{"美股 15 檔" if is_us_session else "台股 10 檔"}）↗</a>'])
@@ -849,7 +849,7 @@ def main() -> None:
     boss_items = boss_cfg.get("items", [])
     boss_us_items = boss_cfg.get("usItems", [])
 
-    symbols = ["^TWII", "0050.TW", "^GSPC", "^SOX", "TWD=X", "^VIX"]
+    symbols = ["^TWII", "0050.TW", "^GSPC", "^SOX", "TWD=X", "^VIX", "QQQ", "TSM"]
     symbols += [p["symbol"] for p in pf.get("positions", [])]
     symbols += [o["symbol"] for o in pf.get("pendingOrders", [])]
     symbols += [b["symbol"] for b in boss_items]
@@ -871,6 +871,19 @@ def main() -> None:
     sox_chg = quotes.get("^SOX", {}).get("dayChangePct", 0.0)
     fx = quotes.get("TWD=X", {}).get("price", pf.get("fxUsdTwd", 32.94))
     vix = quotes.get("^VIX", {}).get("price", 27.5)
+
+    us_overnight_bar = []
+    for ob_sym in ("NVDA", "QQQ", "TSM"):
+        oq = quotes.get(ob_sym) or {}
+        if oq.get("extPrice") is not None and oq.get("extSession"):
+            us_overnight_bar.append({
+                "symbol": ob_sym,
+                "regPrice": oq["price"],
+                "extPrice": oq["extPrice"],
+                "extChangePct": oq["extChangePct"],
+                "extSession": oq["extSession"],
+                "extTimeEt": oq.get("extTimeEt"),
+            })
 
     executed_trades = execute_intraday_paper_trades(pf, quotes, fx, vix, twii_px, now_tw, ts_str)
     if Path("/home/antigravity/idea-team/stock-division").exists():
@@ -959,6 +972,7 @@ def main() -> None:
             "soxChangePct": sox_chg,
             "usdTwd": fx,
             "vix": vix,
+            "usOvernightBar": us_overnight_bar,
         },
         "positionAdvices": pos_advices,
         "watchlistAdvices": watch_advices,

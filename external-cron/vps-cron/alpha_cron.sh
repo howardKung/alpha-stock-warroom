@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Antigravity Alpha Stock Warroom & RPG Office — Contabo VPS Precision Cron Dispatcher
-# Zero dependencies (bash + curl), immune to VPS system timezone (always evaluates Asia/Taipei).
+# Zero dependencies (bash + curl), immune to VPS system timezone:
+#   - Evaluates TW slots strictly on Asia/Taipei (UTC+8)
+#   - Evaluates ALL US slots strictly on America/New_York (auto-DST: EST/EDT!)
 #
 # Usage:
 #   ./alpha_cron.sh tick      # Called every 5 mins by crontab (*/5 * * * *)
 #   ./alpha_cron.sh check     # Verify GH_PAT & GitHub API connectivity (no TG spam)
-#   ./alpha_cron.sh dry-run   # Print what would fire for a given TWT time:
+#   ./alpha_cron.sh dry-run   # Print what would fire for a given time:
+#                             #   MOCK_EPOCH="$(date -d '2026-12-08 07:30 +0800' +%s)" ./alpha_cron.sh dry-run
 #                             #   MOCK_TWT="Mon 08:15" ./alpha_cron.sh dry-run
 
 set -euo pipefail
@@ -60,68 +63,119 @@ dispatch() {
   fi
 }
 
+_weekday_to_winter_date() {
+  case "$1" in
+    Mon) echo "2026-12-07" ;;
+    Tue) echo "2026-12-08" ;;
+    Wed) echo "2026-12-09" ;;
+    Thu) echo "2026-12-10" ;;
+    Fri) echo "2026-12-11" ;;
+    Sat) echo "2026-12-12" ;;
+    Sun) echo "2026-12-13" ;;
+    *)   echo "2026-12-07" ;;
+  esac
+}
+
 run_tick() {
-  local dow hh mm hhmm
-  if [[ -n "${MOCK_TWT:-}" ]]; then
+  local dow hh mm hhmm et_dow et_hh et_mm et_hhmm
+  if [[ -n "${MOCK_EPOCH:-}" ]]; then
+    dow="$(TZ='Asia/Taipei' date -d "@${MOCK_EPOCH}" '+%a')"
+    hh="$(TZ='Asia/Taipei' date -d "@${MOCK_EPOCH}" '+%H')"
+    mm="$(TZ='Asia/Taipei' date -d "@${MOCK_EPOCH}" '+%M')"
+    hhmm="${hh}:${mm}"
+    et_dow="$(TZ='America/New_York' date -d "@${MOCK_EPOCH}" '+%a')"
+    et_hh="$(TZ='America/New_York' date -d "@${MOCK_EPOCH}" '+%H')"
+    et_mm="$(TZ='America/New_York' date -d "@${MOCK_EPOCH}" '+%M')"
+    et_hhmm="${et_hh}:${et_mm}"
+  elif [[ -n "${MOCK_TWT:-}" ]]; then
     dow="${MOCK_TWT%% *}"
     hhmm="${MOCK_TWT##* }"
     hh="${hhmm%%:*}"
     mm="${hhmm##*:}"
+    if [[ -n "${MOCK_ET:-}" ]]; then
+      et_dow="${MOCK_ET%% *}"
+      et_hhmm="${MOCK_ET##* }"
+      et_hh="${et_hhmm%%:*}"
+      et_mm="${et_hhmm##*:}"
+    else
+      local mapped_d mapped_ep
+      mapped_d="$(_weekday_to_winter_date "$dow")"
+      mapped_ep="$(TZ='Asia/Taipei' date -d "${mapped_d} ${hhmm}:00" '+%s')"
+      et_dow="$(TZ='America/New_York' date -d "@${mapped_ep}" '+%a')"
+      et_hh="$(TZ='America/New_York' date -d "@${mapped_ep}" '+%H')"
+      et_mm="$(TZ='America/New_York' date -d "@${mapped_ep}" '+%M')"
+      et_hhmm="${et_hh}:${et_mm}"
+    fi
   else
-    dow="$(TZ='Asia/Taipei' date '+%a')"
-    hh="$(TZ='Asia/Taipei' date '+%H')"
-    mm="$(TZ='Asia/Taipei' date '+%M')"
+    local now_epoch
+    now_epoch="$(date '+%s')"
+    dow="$(TZ='Asia/Taipei' date -d "@${now_epoch}" '+%a')"
+    hh="$(TZ='Asia/Taipei' date -d "@${now_epoch}" '+%H')"
+    mm="$(TZ='Asia/Taipei' date -d "@${now_epoch}" '+%M')"
     hhmm="${hh}:${mm}"
+    et_dow="$(TZ='America/New_York' date -d "@${now_epoch}" '+%a')"
+    et_hh="$(TZ='America/New_York' date -d "@${now_epoch}" '+%H')"
+    et_mm="$(TZ='America/New_York' date -d "@${now_epoch}" '+%M')"
+    et_hhmm="${et_hh}:${et_mm}"
   fi
 
   local h=$((10#$hh))
   local m=$((10#$mm))
+  local et_h=$((10#$et_hh))
+  local et_m=$((10#$et_mm))
   local is_mon_fri=0
-  local is_tue_sat=0
+  local is_et_mon_fri=0
 
   case "$dow" in
     Mon|Tue|Wed|Thu|Fri) is_mon_fri=1 ;;
   esac
-  case "$dow" in
-    Tue|Wed|Thu|Fri|Sat) is_tue_sat=1 ;;
+  case "$et_dow" in
+    Mon|Tue|Wed|Thu|Fri) is_et_mon_fri=1 ;;
   esac
 
-  # 1. 台股盤前 / 盤後 ＆ 美股盤前 / 盤後（daily_nav_settlement.yml）
+  # 1. 台股盤前 / 盤後（Asia/Taipei）＆ 美股盤前 / 盤後（America/New_York Auto-DST）
   if [[ $is_mon_fri -eq 1 && "$hhmm" == "08:15" ]]; then
     dispatch "TW Pre-Market Brief (08:15 TWT)" "$WARROOM_REPO" "daily_nav_settlement.yml" '{"mode":"pre_tw","trigger_source":"external_cron"}'
   fi
   if [[ $is_mon_fri -eq 1 && "$hhmm" == "13:50" ]]; then
     dispatch "TW Post-Market Settlement (13:50 TWT)" "$WARROOM_REPO" "daily_nav_settlement.yml" '{"mode":"post_tw","trigger_source":"external_cron"}'
   fi
-  if [[ $is_mon_fri -eq 1 && "$hhmm" == "21:00" ]]; then
-    dispatch "US Pre-Market Brief (21:00 TWT)" "$WARROOM_REPO" "daily_nav_settlement.yml" '{"mode":"pre_us","trigger_source":"external_cron"}'
+  if [[ $is_et_mon_fri -eq 1 && "$et_hhmm" == "08:00" ]]; then
+    dispatch "US Pre-Market Brief (08:00 ET / ${hhmm} TWT)" "$WARROOM_REPO" "daily_nav_settlement.yml" '{"mode":"pre_us","trigger_source":"external_cron"}'
   fi
-  if [[ $is_tue_sat -eq 1 && "$hhmm" == "05:30" ]]; then
-    dispatch "US Post-Market Full Settlement (05:30 TWT)" "$WARROOM_REPO" "daily_nav_settlement.yml" '{"mode":"post_us","trigger_source":"external_cron"}'
+  if [[ $is_et_mon_fri -eq 1 && "$et_hhmm" == "16:30" ]]; then
+    dispatch "US Post-Market Full Settlement (16:30 ET / ${hhmm} TWT)" "$WARROOM_REPO" "daily_nav_settlement.yml" '{"mode":"post_us","trigger_source":"external_cron"}'
+  fi
+
+  # 1B. 美股延長盤／元大盤前 0-額度異動靜音哨（America/New_York Auto-DST）
+  #     - 04:15 ET (冬17:15 / 夏16:15 TWT): 元大美股盤前剛開跑速覽（僅異動觸發）
+  #     - 18:30 ET (冬07:30 / 夏06:30 TWT): 盤後財報／SEC 公告急殺警報（趁元大盤後 09:00 前處置）
+  if [[ $is_et_mon_fri -eq 1 && "$et_hhmm" == "04:15" ]]; then
+    dispatch "Yuanta US Pre-Market Watch (04:15 ET / ${hhmm} TWT)" "$WARROOM_REPO" "intraday_sniper_radar.yml" '{"mode":"us_pre_yuanta","trigger_source":"external_cron"}'
+  fi
+  if [[ $is_et_mon_fri -eq 1 && "$et_hhmm" == "18:30" ]]; then
+    dispatch "US Post-Market Shock Watch (18:30 ET / ${hhmm} TWT)" "$WARROOM_REPO" "intraday_sniper_radar.yml" '{"mode":"us_post_watch","trigger_source":"external_cron"}'
   fi
 
   # 2. 台股盤中每 20 分鐘盯盤（Mon-Fri 09:00 ~ 13:20 TWT）
   if [[ $is_mon_fri -eq 1 && $((m % 20)) -eq 0 ]] && { [[ $h -ge 9 && $h -le 12 ]] || [[ $h -eq 13 && $m -le 20 ]]; }; then
-    dispatch "TW Intraday 20m Radar (${hhmm} TWT)" "$WARROOM_REPO" "intraday_sniper_radar.yml" '{"trigger_source":"auto_20m"}'
+    dispatch "TW Intraday 20m Radar (${hhmm} TWT)" "$WARROOM_REPO" "intraday_sniper_radar.yml" '{"mode":"normal","trigger_source":"auto_20m"}'
   fi
 
-  # 3. 美股冬令盤中每 20 分鐘盯盤（22:30~05:00 -> 22:40..23:40 Mon-Fri; 00:00..05:00 Tue-Sat）
-  if [[ $is_mon_fri -eq 1 && $((m % 20)) -eq 0 ]] && { [[ $h -eq 22 && $m -eq 40 ]] || [[ $h -eq 23 ]]; }; then
-    dispatch "US Intraday 20m Radar (${hhmm} TWT)" "$WARROOM_REPO" "intraday_sniper_radar.yml" '{"trigger_source":"auto_20m"}'
-  fi
-  if [[ $is_tue_sat -eq 1 && $((m % 20)) -eq 0 ]] && { [[ $h -ge 0 && $h -le 4 ]] || [[ $h -eq 5 && $m -eq 0 ]]; }; then
-    dispatch "US Intraday 20m Radar (${hhmm} TWT)" "$WARROOM_REPO" "intraday_sniper_radar.yml" '{"trigger_source":"auto_20m"}'
+  # 3. 美股正規盤中每 20 分鐘盯盤（Auto-DST: Mon-Fri 09:40 ~ 16:00 ET；冬 22:40~05:00 / 夏 21:40~04:00 TWT）
+  if [[ $is_et_mon_fri -eq 1 && $((et_m % 20)) -eq 0 ]] && { [[ $et_h -eq 9 && $et_m -ge 40 ]] || [[ $et_h -ge 10 && $et_h -le 15 ]] || [[ $et_h -eq 16 && $et_m -eq 0 ]]; }; then
+    dispatch "US Intraday 20m Radar (${et_hhmm} ET / ${hhmm} TWT)" "$WARROOM_REPO" "intraday_sniper_radar.yml" '{"mode":"normal","trigger_source":"auto_20m"}'
   fi
 
-  # 4. 24/7 RPG 辦公室同步打卡（緊接 08:15 / 13:50 / 05:30 結算後 5 分鐘）
+  # 4. 24/7 RPG 辦公室同步打卡（緊接 08:15 TWT / 13:50 TWT / 16:30 ET 結算後 5 分鐘）
   if [[ $is_mon_fri -eq 1 && "$hhmm" == "08:20" ]]; then
     dispatch "RPG Office Morning Sync (08:20 TWT)" "$OFFICE_REPO" "daily_office_sync.yml" '{"slot":"am","trigger_source":"external_cron"}'
   fi
   if [[ $is_mon_fri -eq 1 && "$hhmm" == "13:55" ]]; then
     dispatch "RPG Office TW Close Sync (13:55 TWT)" "$OFFICE_REPO" "daily_office_sync.yml" '{"slot":"tw","trigger_source":"external_cron"}'
   fi
-  if [[ $is_tue_sat -eq 1 && "$hhmm" == "05:35" ]]; then
-    dispatch "RPG Office US Close Sync (05:35 TWT)" "$OFFICE_REPO" "daily_office_sync.yml" '{"slot":"us","trigger_source":"external_cron"}'
+  if [[ $is_et_mon_fri -eq 1 && "$et_hhmm" == "16:35" ]]; then
+    dispatch "RPG Office US Close Sync (16:35 ET / ${hhmm} TWT)" "$OFFICE_REPO" "daily_office_sync.yml" '{"slot":"us","trigger_source":"external_cron"}'
   fi
 
   # 5. 二部每週兩次（週三、週日 20:00 TWT）台美股 25 檔均線重算（0 AI 額度）
@@ -141,22 +195,25 @@ run_tick() {
       echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [WARN] ${agy_runner} not found or not executable; skipped agy AI re-audit."
     fi
   fi
+
   # 7. 三部加密貨幣 24/7 每 20 分鐘自動撮合與淨值結算（:00 / :20 / :40 TWT，0 AI 額度）
   if [[ $((m % 20)) -eq 0 ]]; then
     dispatch "Crypto 24/7 20m Auto-Settle (${hhmm} TWT)" "$CRYPTO_REPO" "crypto_auto_settle.yml" '{}'
   fi
 
-  # 8. 二部盤中＋週末事件型風暴／突破偵測（0 額度檢查；達標才喚醒 agy 深度重審，24h全域冷卻+72h同類防重複）
+  # 8. 二部盤中＋延長盤＋週末事件型風暴／突破偵測（0 額度檢查；達標才喚醒 agy 深度重審，24h全域冷卻+72h同類防重複）
   local is_tw_storm_check=0
   local is_us_storm_check=0
+  local is_us_ext_storm_check=0
   local is_wknd_storm_check=0
   if [[ $is_mon_fri -eq 1 && $m -eq 15 && $h -ge 9 && $h -le 13 ]]; then is_tw_storm_check=1; fi
-  if [[ $m -eq 15 ]] && { [[ $is_mon_fri -eq 1 && $h -eq 23 ]] || [[ $is_tue_sat -eq 1 && $h -ge 0 && $h -le 4 ]]; }; then is_us_storm_check=1; fi
+  if [[ $is_et_mon_fri -eq 1 && $et_m -eq 15 && $et_h -ge 10 && $et_h -le 15 ]]; then is_us_storm_check=1; fi
+  if [[ $is_et_mon_fri -eq 1 && ("$et_hhmm" == "04:20" || "$et_hhmm" == "18:35") ]]; then is_us_ext_storm_check=1; fi
   if [[ ("$dow" == "Sat" || "$dow" == "Sun") && ("$hhmm" == "10:15" || "$hhmm" == "20:15") ]]; then is_wknd_storm_check=1; fi
-  if [[ $is_tw_storm_check -eq 1 || $is_us_storm_check -eq 1 || $is_wknd_storm_check -eq 1 ]]; then
+  if [[ $is_tw_storm_check -eq 1 || $is_us_storm_check -eq 1 || $is_us_ext_storm_check -eq 1 || $is_wknd_storm_check -eq 1 ]]; then
     local storm_runner="${HOME}/alpha-cron/vps_agy_reaudit.sh"
     if [[ "$DRY_RUN" == "1" ]]; then
-      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [DRY-RUN] Storm Auto-Check (${dow} ${hhmm} TWT) -> ${storm_runner} auto-check"
+      echo "[$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S TWT')] [DRY-RUN] Storm Auto-Check (TW ${dow} ${hhmm} / ET ${et_dow} ${et_hhmm}) -> ${storm_runner} auto-check"
     elif [[ -x "$storm_runner" ]]; then
       nohup "$storm_runner" auto-check >> "${HOME}/alpha-cron/cron.log" 2>&1 &
     fi
@@ -192,7 +249,7 @@ check_pat() {
       exit 1
     fi
   done
-  echo "[READY] Current Taiwan Time: $(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S %a TWT')"
+  echo "[READY] Current Taiwan Time: $(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S %a TWT') | US ET: $(TZ='America/New_York' date '+%Y-%m-%d %H:%M:%S %a %Z')"
 }
 
 cmd="${1:-tick}"

@@ -22,14 +22,20 @@ Exit codes / stdout:
 import argparse
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
 
+try:
+    from us_market_clock import TZ_TW, ext_session_label_zh, fetch_dual_quote, get_us_session
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from us_market_clock import TZ_TW, ext_session_label_zh, fetch_dual_quote, get_us_session
+
 ROOT = Path(__file__).resolve().parent.parent
-TZ_TW = timezone(timedelta(hours=8))
 DEFAULT_STATE_FILE = Path.home() / "alpha-cron" / ".storm_trigger_state.json"
 
 GLOBAL_COOLDOWN_SEC = 24 * 3600      # 24h global guard (max 1 auto AI audit per day)
@@ -90,16 +96,22 @@ def get_active_market(now_tw: datetime) -> str:
     hm = now_tw.hour * 60 + now_tw.minute
     if 0 <= wd <= 4 and (540 <= hm <= 830):
         return "TW"
-    if (0 <= wd <= 4 and hm >= 1320) or (1 <= wd <= 5 and hm <= 320):
+    us_sess = get_us_session(now_tw)
+    if us_sess == "REGULAR":
         return "US"
-    return "WEEKEND" if wd in (5, 6) else "OFF"
+    if us_sess in ("PRE", "POST", "OVERNIGHT"):
+        return "US_EXT"
+    if us_sess == "WEEKEND":
+        return "WEEKEND"
+    return "OFF"
 
 
-def evaluate_all_conditions(now_tw: datetime) -> tuple[list[tuple[str, str]], dict]:
+def evaluate_all_conditions(now_tw: datetime, ignore_age: bool = False) -> tuple[list[tuple[str, str]], dict]:
     """Returns ([(category_key, description), ...], telemetry_dict)."""
     active_mkt = get_active_market(now_tw)
+    us_sess = get_us_session(now_tw)
     hits: list[tuple[str, str]] = []
-    tele: dict = {"activeMarket": active_mkt, "quotes": {}}
+    tele: dict = {"activeMarket": active_mkt, "usSession": us_sess, "quotes": {}, "extQuotes": {}}
 
     def get_q(sym: str) -> dict | None:
         if sym not in tele["quotes"]:
@@ -115,7 +127,7 @@ def evaluate_all_conditions(now_tw: datetime) -> tuple[list[tuple[str, str]], di
     if vix and (vix["price"] >= 25.0 or vix["chg"] >= 15.0):
         hits.append(("MACRO_VIX", f"VIX恐慌飆升({vix['price']}, {vix['chg']:+.1f}%)"))
 
-    if active_mkt in ("US", "OFF"):
+    if active_mkt in ("US", "US_EXT", "OFF"):
         spx = get_q("^GSPC")
         if spx and spx["chg"] <= -2.2:
             hits.append(("INDEX_SPX", f"S&P500重挫({spx['chg']:+.1f}%)"))
@@ -208,6 +220,31 @@ def evaluate_all_conditions(now_tw: datetime) -> tuple[list[tuple[str, str]], di
     if breakouts:
         hits.append((f"THEME_BREAKOUT_{active_mkt}", f"量子/機器人健康突破({', '.join(breakouts[:2])})"))
 
+    # 8. US Extended / Overnight High-Threshold Shock Guard (NVDA / QQQ)
+    if us_sess in ("PRE", "POST", "OVERNIGHT") or ignore_age:
+        now_epoch = int(time.time())
+        for ext_sym, base_thresh, qqq_thresh in (("NVDA", -6.0, None), ("QQQ", None, -2.5)):
+            dq = fetch_dual_quote(ext_sym)
+            tele["extQuotes"][ext_sym] = dq
+            if not dq:
+                continue
+            ext_px = dq.get("extPrice")
+            ext_chg = dq.get("extChangePct")
+            ext_sess = dq.get("extSession")
+            ext_epoch = dq.get("extEpoch")
+            if ext_px is None or ext_chg is None or not ext_sess:
+                continue
+            if not ignore_age and (not ext_epoch or (now_epoch - int(ext_epoch)) > 10 * 3600):
+                continue
+            ext_chg_f = float(ext_chg)
+            sess_zh = ext_session_label_zh(ext_sess)
+            if ext_sym == "NVDA":
+                has_catalyst = tele.get("blackSwanHeadlines", 0) >= 1 or float(dq.get("dayChangePct") or 0.0) <= -5.0
+                if ext_chg_f <= base_thresh or (ext_chg_f <= -3.5 and has_catalyst):
+                    hits.append((f"EXT_{ext_sym}", f"NVDA{sess_zh}重挫({ext_px}, {ext_chg_f:+.1f}%)"))
+            elif ext_sym == "QQQ" and qqq_thresh is not None and ext_chg_f <= qqq_thresh:
+                hits.append((f"EXT_{ext_sym}", f"QQQ{sess_zh}急殺({ext_px}, {ext_chg_f:+.1f}%)"))
+
     return hits, tele
 
 
@@ -215,6 +252,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="0-Quota Storm & Opportunity Trigger Detector")
     parser.add_argument("--state-file", default=str(DEFAULT_STATE_FILE))
     parser.add_argument("--dry-run", action="store_true", help="Print diagnostic summary without updating cooldown state")
+    parser.add_argument("--ignore-age", action="store_true", help="Include extended/overnight bars regardless of weekend age (dry-run diagnostics)")
     args = parser.parse_args()
 
     now_tw = datetime.now(TZ_TW)
@@ -224,13 +262,16 @@ def main() -> int:
     last_global = int(state.get("lastGlobalEpoch") or 0)
     cat_epochs: dict = state.get("categoryEpochs") or {}
 
-    hits, tele = evaluate_all_conditions(now_tw)
+    hits, tele = evaluate_all_conditions(now_tw, ignore_age=args.ignore_age)
 
     if args.dry_run:
-        print(f"[DRY-RUN] now={now_tw.strftime('%Y-%m-%d %H:%M TWT')} activeMarket={tele['activeMarket']} pulseAge={tele.get('pulseAgeSec')}s newsBlackSwan={tele.get('blackSwanHeadlines')}")
+        print(f"[DRY-RUN] now={now_tw.strftime('%Y-%m-%d %H:%M TWT')} activeMarket={tele['activeMarket']} usSession={tele.get('usSession')} pulseAge={tele.get('pulseAgeSec')}s newsBlackSwan={tele.get('blackSwanHeadlines')}")
         for k, v in tele["quotes"].items():
             if v:
                 print(f"  quote {k:8s}: {v['price']} ({v['chg']:+.2f}%, 20MA_bias={v['bias20']:+.1f}%)")
+        for k, v in (tele.get("extQuotes") or {}).items():
+            if v and v.get("extPrice") is not None:
+                print(f"  ext   {k:8s}: reg={v['price']} ({v['dayChangePct']:+.2f}%) -> {v['extSession']} {v['extPrice']} ({v['extChangePct']:+.2f}%, {v.get('extTimeEt')})")
         if hits:
             print("  MATCHED:", " | ".join(f"[{k}] {d}" for k, d in hits))
         else:

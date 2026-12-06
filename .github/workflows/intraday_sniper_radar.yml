@@ -1,11 +1,21 @@
 name: Intraday 20-Min Live Trading & Actionable Buy/Sell Radar
 
 on:
-  # 已全面改由 Contabo VPS (alpha_cron.sh) 每 20 分鐘秒級準點呼叫 workflow_dispatch，關閉 GitHub 免費 schedule 避免延遲數小時於休市誤發
+  # 已全面改由 Contabo VPS (alpha_cron.sh) 依美東夏冬令與台灣時間準點呼叫 workflow_dispatch
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Execution mode (normal / us_post_watch / us_pre_yuanta / us_overnight_watch)'
+        required: false
+        default: 'normal'
+        type: choice
+        options:
+          - normal
+          - us_post_watch
+          - us_pre_yuanta
+          - us_overnight_watch
       trigger_source:
-        description: 'Trigger source (manual or auto_20m)'
+        description: 'Trigger source (manual / auto_20m / external_cron)'
         required: false
         default: 'manual'
 
@@ -24,7 +34,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run 20-min live trading & actionable Boss buy/sell advisor
+      - name: Run 20-min live trading & actionable Boss buy/sell advisor (Regular Session)
+        if: (inputs.mode || 'normal') == 'normal'
         env:
           DISCORD_WEBHOOK_DIV2: ${{ secrets.DISCORD_WEBHOOK_DIV2 }}
           DISCORD_WEBHOOK_DIV2_TW: ${{ secrets.DISCORD_WEBHOOK_DIV2_TW }}
@@ -35,7 +46,32 @@ jobs:
           TRIGGER_SOURCE: ${{ inputs.trigger_source }}
         run: python3 scripts/intraday_advisor.py
 
+      - name: Run Read-Only US Extended / Pre-Market / Overnight Shock Watch
+        if: (inputs.mode || 'normal') != 'normal'
+        env:
+          DISCORD_WEBHOOK_DIV2: ${{ secrets.DISCORD_WEBHOOK_DIV2 }}
+          DISCORD_WEBHOOK_DIV2_US: ${{ secrets.DISCORD_WEBHOOK_DIV2_US }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          case "${{ inputs.mode }}" in
+            us_post_watch)
+              python3 scripts/us_extended_watch.py --session post
+              ;;
+            us_pre_yuanta)
+              python3 scripts/us_extended_watch.py --session pre
+              ;;
+            us_overnight_watch)
+              python3 scripts/us_extended_watch.py --session overnight
+              ;;
+            *)
+              echo "Unknown mode: ${{ inputs.mode }}" >&2
+              exit 1
+              ;;
+          esac
+
       - name: Commit live portfolio.json & intraday_pulse.json
+        if: (inputs.mode || 'normal') == 'normal'
         run: |
           git config user.name "Alpha 20m Intraday Bot"
           git config user.email "alpha-intraday@project-lifeblood.local"

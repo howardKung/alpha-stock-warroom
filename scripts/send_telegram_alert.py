@@ -18,8 +18,14 @@ import os
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
+
+try:
+    from us_market_clock import TZ_ET, TZ_TW, fetch_dual_quote, format_ext_badge
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from us_market_clock import TZ_ET, TZ_TW, fetch_dual_quote, format_ext_badge
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO_PATH = ROOT / "portfolio.json"
@@ -28,7 +34,6 @@ INTRADAY_PULSE_PATH = ROOT / "intraday_pulse.json"
 BOSS_WATCH_PATH = ROOT / "boss_watchlist.json"
 DISPATCH_STATE_PATH = ROOT / "tg_dispatch_state.json"
 WARROOM_URL = "https://howardkung.github.io/alpha-stock-warroom/"
-TZ_TW = timezone(timedelta(hours=8))
 
 # Exact mapping from GitHub Actions `on.schedule` cron expressions to intended report modes
 SCHEDULE_TO_MODE = {
@@ -42,8 +47,8 @@ SCHEDULE_TO_MODE = {
 MODE_FRESHNESS_WINDOWS = {
     "pre_tw": (8 * 60 + 15, 60),    # 08:15 TWT, skip if delayed past 09:15
     "post_tw": (13 * 60 + 50, 150), # 13:50 TWT, skip if delayed past 16:20
-    "pre_us": (21 * 60 + 0, 90),    # 21:00 TWT, skip if delayed past 22:30
-    "post_us": (5 * 60 + 30, 150),  # 05:30 TWT, skip if delayed past 08:00
+    "pre_us": (21 * 60 + 0, 90),    # fallback EST 21:00 TWT
+    "post_us": (5 * 60 + 30, 150),  # fallback EST 05:30 TWT
 }
 
 
@@ -85,7 +90,7 @@ def resolve_mode(requested_mode: str, now_tw: datetime, gh_schedule: str) -> str
         return "post_tw"
     if 1170 <= hhmm <= 1350:      # 19:30 ~ 22:30 TWT -> US Pre-Market
         return "pre_us"
-    if 270 <= hhmm < 390:         # 04:30 ~ 06:29 TWT -> US Post-Market
+    if 210 <= hhmm < 390:         # 03:30 ~ 06:29 TWT -> US Post-Market (covers DST 04:30 & Std 05:30)
         return "post_us"
     return "post_tw"
 
@@ -95,6 +100,11 @@ def check_freshness_for_schedule(mode: str, now_tw: datetime) -> tuple[bool, str
     if mode not in MODE_FRESHNESS_WINDOWS:
         return True, ""
     target_min, max_delay_min = MODE_FRESHNESS_WINDOWS[mode]
+    if mode in ("pre_us", "post_us"):
+        now_et = now_tw.astimezone(TZ_ET)
+        et_target = now_et.replace(hour=(8 if mode == "pre_us" else 16), minute=(0 if mode == "pre_us" else 30), second=0, microsecond=0)
+        tw_target = et_target.astimezone(TZ_TW)
+        target_min = tw_target.hour * 60 + tw_target.minute
     now_min = now_tw.hour * 60 + now_tw.minute
     delay = now_min - target_min
     if delay < -720:
@@ -194,9 +204,10 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
                 f"• Apify 5 機呼叫 <code>{ap.get('totalRuns', 0)}</code> 次（<code>{ap.get('totalUsers', 0)}</code> 人）｜ GH 14d 瀏覽 <code>{gh.get('totalViews14d', 0)}</code> / Clone <code>{gh.get('totalClones14d', 0)}</code> ｜ n8n 上架 <code>{n8.get('approvedCount', 0)}</code> 支",
             ])
     else:
-        us_lines = build_boss_us_summary_lines()
+        us_lines = build_boss_us_summary_lines(fetch_live_ext=True)
         if us_lines:
             lines.extend(["", *us_lines])
+        lines.extend(["", "🏦 <b>元大盤前提醒</b>：投資先生全日盤已開市（僅限價單，量薄勿追高；模擬倉停損仍鎖定正規盤）。"])
 
     lines.extend([
         "",
@@ -206,7 +217,10 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
     return "\n".join(lines)
 
 
-def build_boss_us_summary_lines(title: str = "🇺🇸【大 Boss 美股 15 檔即時損益與重點價位】") -> list[str]:
+def build_boss_us_summary_lines(
+    title: str = "🇺🇸【大 Boss 美股 15 檔即時損益與重點價位】",
+    fetch_live_ext: bool = False,
+) -> list[str]:
     boss_cfg = load_json(BOSS_WATCH_PATH)
     us_items = boss_cfg.get("usItems") or []
     if not us_items:
@@ -222,8 +236,27 @@ def build_boss_us_summary_lines(title: str = "🇺🇸【大 Boss 美股 15 檔�
         cost = float(it.get("cost") or 0.0)
         shares = float(it.get("shares") or 0.0)
         live = live_map.get(sym) or {}
-        px = float(live.get("intradayPrice") or it.get("lastPrice") or 0.0)
-        chg = float(live.get("dayChangePct") or 0.0)
+        dual_q = None
+        if fetch_live_ext and sym:
+            try:
+                dual_q = fetch_dual_quote(sym, timeout=6)
+            except Exception:
+                dual_q = None
+        if dual_q:
+            px = float(dual_q["price"])
+            chg = float(dual_q["dayChangePct"])
+        else:
+            px = float(live.get("intradayPrice") or it.get("lastPrice") or 0.0)
+            chg = float(live.get("dayChangePct") or 0.0)
+            if live.get("extPrice") is not None and live.get("extSession"):
+                dual_q = {
+                    "extPrice": live.get("extPrice"),
+                    "extChangePct": live.get("extChangePct"),
+                    "extSession": live.get("extSession"),
+                }
+
+        ext_badge = format_ext_badge(dual_q, min_abs_pct=0.5)
+        ext_chg_val = float((dual_q or {}).get("extChangePct") or 0.0)
         if cost > 0 and shares > 0 and px > 0:
             tot_cost += cost * shares
             tot_mv += px * shares
@@ -240,6 +273,9 @@ def build_boss_us_summary_lines(title: str = "🇺🇸【大 Boss 美股 15 檔�
             "trim": it.get("resistanceOrTrim", "--"),
             "priority": int(live.get("priority") or 4),
             "badge": live.get("badge") or it.get("quadrantLabel", ""),
+            "extBadge": ext_badge,
+            "extChgVal": ext_chg_val,
+            "extPrice": (dual_q or {}).get("extPrice"),
         })
 
     tot_pnl = tot_mv - tot_cost
@@ -248,14 +284,21 @@ def build_boss_us_summary_lines(title: str = "🇺🇸【大 Boss 美股 15 檔�
         f"<b>{html.escape(title)}</b>",
         f"• 總市值 <code>${tot_mv:,.0f}</code> / 成本 <code>${tot_cost:,.0f}</code> ➔ 帳面 <code>${tot_pnl:+,.0f}</code> (<code>{tot_pnl_pct:+.1f}%</code>)",
     ]
-    ranked = sorted(rows, key=lambda r: (r["priority"], -abs(r["chg"])))
+    ranked = sorted(rows, key=lambda r: (r["priority"], -max(abs(r["chg"]), abs(r["extChgVal"]))))
     for r in ranked[:5]:
         out.append(
-            f"• <b>{html.escape(r['sym'])}</b> <code>{r['px']:.2f}</code> (日<code>{r['chg']:+.1f}%</code>｜本<code>{r['cost']}</code>/<code>{r['pnl_pct']:+.1f}%</code>) [守{r['defense']}/壓{r['trim']}]"
+            f"• <b>{html.escape(r['sym'])}</b> <code>{r['px']:.2f}</code> (日<code>{r['chg']:+.1f}%</code>{html.escape(r['extBadge'])}｜本<code>{r['cost']}</code>/<code>{r['pnl_pct']:+.1f}%</code>) [守{r['defense']}/壓{r['trim']}]"
         )
     if len(ranked) > 5:
         rest = "、".join(f"{r['sym']}({r['pnl_pct']:+.0f}%)" for r in ranked[5:])
         out.append(f"• 其餘 10 檔：<code>{html.escape(rest)}</code>")
+        ext_movers = [
+            f"{r['sym']} ${float(r['extPrice']):.2f}({r['extChgVal']:+.1f}%)"
+            for r in ranked[5:]
+            if r["extPrice"] is not None and abs(r["extChgVal"]) >= 3.0
+        ]
+        if ext_movers:
+            out.append(f"• ⚡ 延長盤異動（其餘標的）：<code>{html.escape('、'.join(ext_movers[:5]))}</code>")
     return out
 
 
@@ -383,7 +426,7 @@ def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "po
         lines.extend(["", f"📰 <b>最新市場頭條</b>：{html.escape(str(top_headline))}{src_html}"])
 
     if mode == "post_us":
-        us_lines = build_boss_us_summary_lines("🇺🇸【大 Boss 美股 15 檔收盤損益快篩】")
+        us_lines = build_boss_us_summary_lines("🇺🇸【大 Boss 美股 15 檔收盤損益快篩】", fetch_live_ext=True)
         if us_lines:
             lines.extend(["", *us_lines])
     else:
