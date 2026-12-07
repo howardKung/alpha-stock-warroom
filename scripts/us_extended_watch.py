@@ -19,9 +19,17 @@ from datetime import datetime
 from pathlib import Path
 
 try:
+    from trade_verdict import (
+        build_action_verdict_summary_html,
+        classify_boss_holding_action,
+    )
     from us_market_clock import TZ_ET, TZ_TW, ext_session_label_zh, fetch_dual_quote
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from trade_verdict import (
+        build_action_verdict_summary_html,
+        classify_boss_holding_action,
+    )
     from us_market_clock import TZ_ET, TZ_TW, ext_session_label_zh, fetch_dual_quote
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -107,6 +115,8 @@ def main() -> int:
 
     triggers: list[dict] = []
     has_downside_alert = False
+    sell_trim_items: list[str] = []
+    wait_confirm_items: list[str] = []
 
     for sym in unique_syms:
         q = quotes.get(sym)
@@ -152,6 +162,35 @@ def main() -> int:
             is_down = ext_chg < 0 or (defense > 0 and ext_px <= defense)
             if is_down:
                 has_downside_alert = True
+
+            if sym == "QQQ":
+                verdict_tag = "⚠️觀察大盤方向・暫不追買"
+                verdict_status = "HOLD"
+            else:
+                v = classify_boss_holding_action(
+                    ext_px,
+                    defense,
+                    resist,
+                    is_extended=True,
+                    market="US",
+                    ext_chg=ext_chg,
+                )
+                verdict_status = v["status"]
+                if verdict_status == "EXT_STOP_WARN":
+                    verdict_tag = (
+                        "⚠️ 盤後急殺，元大可評估限價分批降曝險或待正盤處理"
+                        if ext_chg <= -8.0
+                        else "⏳ 延長盤量薄暫不殺低（待正盤站不回再賣出）"
+                    )
+                    wait_confirm_items.append(f"{sym}(破防待正盤)")
+                elif verdict_status == "SELL_TRIM":
+                    verdict_tag = "🟠 建議分批賣出（元大可先掛限價鎖利）"
+                    sell_trim_items.append(f"{sym}(@${ext_px:.2f})")
+                elif ext_chg > 0:
+                    verdict_tag = "⚪ 暫不追買・續抱觀望"
+                else:
+                    verdict_tag = "⚠️ 暫不賣出亦不攤平（續守防守價）"
+
             triggers.append({
                 "symbol": sym,
                 "name": meta_it.get("name") or ("Invesco QQQ" if sym == "QQQ" else "TSMC ADR" if sym == "TSM" else sym),
@@ -166,6 +205,8 @@ def main() -> int:
                 "defense": defense,
                 "resist": resist,
                 "reasons": reasons,
+                "verdictTag": verdict_tag,
+                "verdictStatus": verdict_status,
                 "priority": 0 if is_down else 1,
             })
 
@@ -174,9 +215,18 @@ def main() -> int:
         return 0
 
     triggers.sort(key=lambda x: (x["priority"], -abs(x["extChangePct"])))
+    verdict_block = build_action_verdict_summary_html(
+        "🚦【延長盤操作指令：現在要買／賣嗎？】",
+        buy_items=[],
+        sell_stop_items=[],
+        sell_trim_items=sell_trim_items,
+        wait_confirm_items=wait_confirm_items,
+    )
     lines: list[str] = [
         rule["header"],
         f"🕒 <code>{now_tw.strftime('%Y-%m-%d %H:%M TWT')}</code> ｜ 美東 <code>{now_et.strftime('%H:%M ET')}</code>",
+        "",
+        *verdict_block,
         "",
     ]
 
@@ -201,7 +251,7 @@ def main() -> int:
             lines.append(
                 f"• {tag}<b>{html.escape(t['symbol'])}</b> 正盤 <code>${t['regPrice']:.2f}</code> ➔ "
                 f"{sess_zh} <code>${t['extPrice']:.2f}</code> (<code>{t['extChangePct']:+.2f}%</code>) "
-                f"— {html.escape('、'.join(t['reasons']))}{lvl_str}"
+                f"— {html.escape('、'.join(t['reasons']))}{lvl_str} ｜ <b>{html.escape(t['verdictTag'])}</b>"
             )
     else:
         lines.append("• 本時段美股延長盤走勢平穩，暫無單檔大幅跳空或破線訊號。")

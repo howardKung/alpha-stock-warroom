@@ -21,6 +21,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 try:
+    from trade_verdict import (
+        build_action_verdict_summary_html,
+        classify_boss_holding_action,
+        classify_pending_buy_action,
+    )
     from us_market_clock import (
         TZ_ET,
         TZ_TW,
@@ -30,6 +35,11 @@ try:
     )
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from trade_verdict import (
+        build_action_verdict_summary_html,
+        classify_boss_holding_action,
+        classify_pending_buy_action,
+    )
     from us_market_clock import (
         TZ_ET,
         TZ_TW,
@@ -326,7 +336,7 @@ def detect_session_checkpoint(now_tw: datetime) -> tuple[str, str]:
 
 def evaluate_positions(positions: list[dict], quotes: dict, twii_chg: float, session_code: str) -> list[dict]:
     out = []
-    is_preclose = session_code == "TW_PRECLOSE"
+    is_preclose = session_code in ("TW_PRECLOSE", "US_PRECLOSE")
     for p in positions:
         sym = p["symbol"]
         q = quotes.get(sym)
@@ -335,39 +345,54 @@ def evaluate_positions(positions: list[dict], quotes: dict, twii_chg: float, ses
         wick = q["upperWickPct"] if q else 0.0
         stop = float(p["stopLoss"])
         target = float(p["targetPrice"])
+        is_us_mkt = str(p.get("market") or "").startswith("US")
+        close_win = "15:40 ET 尾盤" if is_us_mkt else "13:10 尾盤"
 
         dist_stop_pct = round(((px - stop) / px) * 100, 2)
         dist_target_pct = round(((target - px) / px) * 100, 2)
         pnl_from_entry_pct = round(((px - float(p["entryPrice"])) / float(p["entryPrice"])) * 100, 2)
 
         if px <= stop:
-            if is_preclose and p["market"].startswith("TW"):
+            action_status = "SELL_STOP"
+            if is_preclose:
                 badge = "🛑 尾盤破線・建議停損"
-                advice = f"現價 {px} 於尾盤決策窗仍低於停損防線 {stop}，建議收盤前紀律執行停損出場，保護百萬本金！"
+                advice = f"現價 {px} 於尾盤決策窗仍低於停損防線 {stop}，建議收盤前紀律執行停損賣出，保護百萬本金！"
+                action_label = "🔴 已破停損・建議立即賣出"
                 priority = 1
             else:
                 badge = "🚨 盤中破停損警戒"
-                advice = f"盤中暫破停損線 {stop}（現價 {px}）！先別被盤中洗盤嚇跑，緊盯 13:10 尾盤若站不回 {stop} 再砍倉。"
+                advice = f"盤中暫破停損線 {stop}（現價 {px}）！先別被盤中洗盤嚇跑，緊盯 {close_win}若站不回 {stop} 再賣出。"
+                action_label = f"🔴 破停損({close_win}站不回建議賣出)"
                 priority = 1
         elif dist_stop_pct <= 2.2:
+            action_status = "WATCH_NEAR_STOP"
             badge = "🟠 逼近防守線"
             advice = f"距停損價 {stop} 僅剩 {dist_stop_pct}%，盤中嚴禁逢低攤平加碼，觀察尾盤低檔承接力道。"
+            action_label = "⚠️ 暫不賣(近停損嚴禁攤平)"
             priority = 2
         elif px >= target or dist_target_pct <= 2.0:
+            action_status = "SELL_TRIM"
             badge = "🎯 進入分批停利區"
-            advice = f"現價 {px} 已達／逼近目標價 {target}（僅差 {max(0.0, dist_target_pct)}%），盤中急拉可先分批停利 1/3～1/2！"
+            advice = f"現價 {px} 已達／逼近目標價 {target}（僅差 {max(0.0, dist_target_pct)}%），盤中急拉可先分批賣出停利 1/3～1/2！"
+            action_label = "🟠 達目標區・建議分批賣出"
             priority = 1
         elif wick >= 2.8 and chg > 0:
+            action_status = "HOLD"
             badge = "⚠️ 衝高留上影線"
             advice = f"盤中最高衝至 {q['dayHigh']} 後拉回留 {wick}% 上影線，短線有當沖賣壓，續抱原倉但切勿盤中追高。"
+            action_label = "⚪ 暫不買賣・原倉續抱"
             priority = 3
         elif chg >= twii_chg:
+            action_status = "HOLD"
             badge = "🟢 強於大盤・安心續抱"
             advice = f"盤中 {chg:+.2f}% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 {stop}）。"
+            action_label = "⚪ 暫不買賣・續抱"
             priority = 4
         else:
+            action_status = "HOLD"
             badge = "🔵 正常震盪・紀律續抱"
             advice = f"盤中 {chg:+.2f}% 溫和整理，距停損 {stop} 尚有 {dist_stop_pct}% 安全緩衝，維持原計畫續抱。"
+            action_label = "⚪ 暫不買賣・續抱"
             priority = 4
 
         out.append({
@@ -383,6 +408,8 @@ def evaluate_positions(positions: list[dict], quotes: dict, twii_chg: float, ses
             "distToStopPct": dist_stop_pct,
             "badge": badge,
             "advice": advice,
+            "actionStatus": action_status,
+            "actionLabel": action_label,
             "priority": priority,
         })
     out.sort(key=lambda x: x["priority"])
@@ -391,7 +418,8 @@ def evaluate_positions(positions: list[dict], quotes: dict, twii_chg: float, ses
 
 def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: float, twii_px: float, session_code: str) -> list[dict]:
     out = []
-    is_preclose = session_code == "TW_PRECLOSE"
+    is_preclose = session_code in ("TW_PRECLOSE", "US_PRECLOSE")
+    is_regular_open = session_code in ("TW_OPEN", "TW_MID", "TW_QUIET_SCAN", "US_INTRADAY", "US_QUIET_SCAN")
     for o in pending:
         sym = o["symbol"]
         q = quotes.get(sym)
@@ -402,6 +430,8 @@ def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: f
         wick = q["upperWickPct"]
         brk = o.get("breakoutBuyAbove")
         pull = o.get("pullbackBuyBelow")
+        is_us_mkt = str(o.get("market") or "").startswith("US")
+        close_win = "15:40 ET 尾盤" if is_us_mkt else "13:10 尾盤"
 
         # Extra CRO macro filter check
         macro_warn = ""
@@ -411,15 +441,25 @@ def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: f
             macro_warn = f"（⚠️ 注意 VIX 目前 {vix} 尚未降至 <25 濾網）"
         elif sym == "6223.TWO" and twii_px < 40200:
             macro_warn = f"（⚠️ 注意大盤 {twii_px:,.0f} 尚未站上 40,200 濾網）"
+        macro_blocked = bool(macro_warn)
+
+        buy_v = classify_pending_buy_action(
+            px,
+            breakout=brk,
+            pullback=pull,
+            macro_blocked=macro_blocked,
+            is_preclose=is_preclose and wick < 2.5,
+            is_regular_open=is_regular_open,
+        )
 
         if brk and px >= brk:
-            if is_preclose and o["market"].startswith("TW") and wick < 2.5 and not macro_warn:
+            if is_preclose and wick < 2.5 and not macro_blocked:
                 badge = "🔥 尾盤確認突破・建議買進！"
                 advice = f"尾盤穩站觸發價 {brk} 之上（現價 {px}，當日 {chg:+.2f}%），符合右側進場條件，建議依預算買進 {o['shares']} 股（停損設 {o['stopLoss']}）！"
                 priority = 1
             else:
                 badge = "⚡ 盤中越過觸發價（等尾盤確認）"
-                advice = f"現價 {px} 已越過 {brk}！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 {brk} 再進場{macro_warn}。"
+                advice = f"現價 {px} 已越過 {brk}！依防假突破紀律：切勿早盤衝動追價，請於 {close_win}確認未留長上影線且站穩 {brk} 再進場{macro_warn}。"
                 priority = 1
             gap_pct = 0.0
         elif pull and px <= pull:
@@ -452,6 +492,9 @@ def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: f
             "targetPrice": o["targetPrice"],
             "badge": badge,
             "advice": advice,
+            "macroBlocked": macro_blocked,
+            "actionStatus": buy_v["status"],
+            "actionLabel": buy_v["shortTag"],
             "priority": priority,
         })
     out.sort(key=lambda x: (x["priority"], x["gapToTriggerPct"]))
@@ -460,7 +503,7 @@ def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: f
 
 def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: str) -> list[dict]:
     out = []
-    is_preclose = session_code == "TW_PRECLOSE"
+    is_preclose = session_code in ("TW_PRECLOSE", "US_PRECLOSE")
     for item in boss_items:
         sym = item["symbol"]
         q = quotes.get(sym)
@@ -472,6 +515,8 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
         ma200 = float(item.get("ma200") or 0.0)
         defense = float(item.get("defenseStop") or 0.0)
         resist = float(item.get("resistanceOrTrim") or ma20 or 0.0)
+        mkt = "US" if str(item.get("market") or "").startswith("US") or ("." not in sym) else "TW"
+        close_win = "15:40 ET 尾盤" if mkt == "US" else "13:10 尾盤"
 
         vs_ma20_pct = round(((px - ma20) / ma20) * 100, 2) if ma20 else 0.0
         vs_ma200_pct = round(((px - ma200) / ma200) * 100, 2) if ma200 else 0.0
@@ -481,13 +526,13 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
         if defense and px <= defense:
             badge = "🚨 跌破前低防守警戒"
             advice = (
-                f"現價 {px} 跌破關鍵防守線 {defense}！嚴禁向下攤平，留意{'13:10 尾盤站不回' if not is_preclose else '收盤前'}汰弱降曝險。"
+                f"現價 {px} 跌破關鍵防守線 {defense}！嚴禁向下攤平，留意{'收盤前' if is_preclose else close_win + '站不回'}汰弱賣出降曝險。"
             )
             priority = 1
         elif ma20 and px >= ma20 and (not resist or px < resist * 0.985 or resist <= ma20 * 1.02):
             if resist and px >= resist and resist > ma20 * 1.03:
                 badge = "🎯 站上月線・逼近壓力停利區"
-                advice = f"現價 {px} 站穩月線 {ma20}（{vs_ma20_pct:+.2f}%）並接近上檔觀察價 {resist}，可分批停利鎖住獲利。"
+                advice = f"現價 {px} 站穩月線 {ma20}（{vs_ma20_pct:+.2f}%）並接近上檔觀察價 {resist}，可分批賣出停利鎖住獲利。"
                 priority = 2
             else:
                 badge = "🟢 站上月線強勢續抱"
@@ -495,7 +540,7 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
                 priority = 2
         elif resist and (px >= resist * 0.975 or dist_res_pct <= 2.5):
             badge = "⚡ 強彈攻抵月線減碼觀察區"
-            advice = f"現價 {px}（{chg:+.2f}%）逼近／觸及壓力觀察價 {resist}，若量縮留上影線可逢彈分批減碼降風險。"
+            advice = f"現價 {px}（{chg:+.2f}%）逼近／觸及壓力觀察價 {resist}，若量縮留上影線可逢彈分批賣出減碼降風險。"
             priority = 1
         elif defense and dist_def_pct <= 3.0:
             badge = "🟠 貼近前低支撐・嚴禁攤平"
@@ -514,6 +559,17 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
             advice = f"現價 {px}（{chg:+.2f}%），位於月線 {ma20} 下方（{vs_ma20_pct:+.2f}%），守穩 {defense} 續觀察反彈至 {resist} 表現。"
             priority = 4
 
+        verdict = classify_boss_holding_action(
+            px,
+            defense,
+            resist,
+            ma20=ma20,
+            quadrant=item.get("quadrant", ""),
+            is_preclose=is_preclose,
+            is_extended=False,
+            market=mkt,
+        )
+
         entry = {
             "symbol": sym,
             "code": item.get("code", sym.split(".")[0]),
@@ -531,6 +587,10 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
             "resistanceOrTrim": resist,
             "badge": badge,
             "advice": advice,
+            "actionStatus": verdict["status"],
+            "actionLabel": verdict["shortTag"],
+            "shouldActNow": verdict["shouldActNow"],
+            "actionSide": verdict["side"],
             "priority": priority,
         }
         if q.get("extPrice") is not None and q.get("extSession"):
@@ -570,6 +630,7 @@ def extract_boss_actionable_signals(
             signals.append({
                 "key": f"NEWBUY:{w['symbol']}:TRIGGER",
                 "type": "🎯 新買進觸價建議",
+                "actionVerdict": w.get("actionLabel") or "🟡 已觸價・確認站穩再買",
                 "title": f"{w['symbol']} {w['name']} 現價 {w['intradayPrice']} ({w['dayChangePct']:+.2f}%)",
                 "detail": w["advice"],
             })
@@ -577,6 +638,7 @@ def extract_boss_actionable_signals(
             signals.append({
                 "key": f"NEWBUY:{w['symbol']}:NEAR",
                 "type": "👀 新買進逼近好球帶",
+                "actionVerdict": "👀 尚未到買點・先盯盤暫不買",
                 "title": f"{w['symbol']} {w['name']} 現價 {w['intradayPrice']}（距買點 {w['breakoutBuyAbove']} 僅差 {w['gapToTriggerPct']}%）",
                 "detail": w["advice"],
             })
@@ -593,6 +655,7 @@ def extract_boss_actionable_signals(
                 signals.append({
                     "key": f"BOSS:{b['code']}:PULLBACK_ADD",
                     "type": "🟢 強勢股回測月線買點",
+                    "actionVerdict": "🟢 已達買點・建議低接買進",
                     "title": f"{b['code']} {b['name']} 現價 {px}（緊貼月線支撐 {ma20}）",
                     "detail": f"Q1 領頭羊盤中量縮回測月線 {ma20} 有守，留意右側低接，防守設 {defense}。",
                 })
@@ -600,6 +663,7 @@ def extract_boss_actionable_signals(
                 signals.append({
                     "key": f"BOSS:{b['code']}:STOP_BREACH",
                     "type": "🚨 持股跌破防守線建議",
+                    "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
                     "title": f"{b['code']} {b['name']} 現價 {px} <= 防守價 {defense}",
                     "detail": b["advice"],
                 })
@@ -607,6 +671,7 @@ def extract_boss_actionable_signals(
                 signals.append({
                     "key": f"BOSS:{b['code']}:TRIM_ZONE",
                     "type": "💰 持股達減碼／停利區",
+                    "actionVerdict": "🟠 已達減碼區・建議分批賣出",
                     "title": f"{b['code']} {b['name']} 現價 {px} 觸及觀察區 {resist}",
                     "detail": b["advice"],
                 })
@@ -614,6 +679,7 @@ def extract_boss_actionable_signals(
                 signals.append({
                     "key": f"BOSS:{b['code']}:NEAR_DEFENSE",
                     "type": "🟠 持股貼近防守底線",
+                    "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
                     "title": f"{b['code']} {b['name']} 現價 {px}（逼近防守死線 {defense}）",
                     "detail": b["advice"],
                 })
@@ -628,6 +694,7 @@ def extract_boss_actionable_signals(
                 signals.append({
                     "key": f"BOSS_US:{b['code']}:STOP_BREACH",
                     "type": "🚨 美股跌破防守線建議",
+                    "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
                     "title": f"{b['code']} ({b['name']}) 現價 {px} <= 防守價 {defense}",
                     "detail": b["advice"],
                 })
@@ -635,6 +702,7 @@ def extract_boss_actionable_signals(
                 signals.append({
                     "key": f"BOSS_US:{b['code']}:TRIM_ZONE",
                     "type": "💰 美股達反彈減碼／觀察區",
+                    "actionVerdict": "🟠 已達減碼區・建議分批賣出",
                     "title": f"{b['code']} ({b['name']}) 現價 {px} 觸及目標/壓力區 {resist}",
                     "detail": b["advice"],
                 })
@@ -642,6 +710,7 @@ def extract_boss_actionable_signals(
                 signals.append({
                     "key": f"BOSS_US:{b['code']}:NEAR_DEFENSE",
                     "type": "🟠 美股貼近防守底線",
+                    "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
                     "title": f"{b['code']} ({b['name']}) 現價 {px}（逼近防守死線 {defense}）",
                     "detail": b["advice"],
                 })
@@ -649,31 +718,15 @@ def extract_boss_actionable_signals(
     return signals
 
 
-def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_override: bool = False) -> bool:
+def build_intraday_message_text(
+    pulse: dict,
+    new_boss_signals: list[dict],
+    is_manual_override: bool = False,
+) -> str:
     session_code = pulse.get("sessionCode", "")
     is_us_session = session_code.startswith("US_")
-    discord_channel = "div2_us" if is_us_session else "div2_tw"
-    try:
-        from notify_discord import get_webhook_url, send_discord_message
-    except ImportError:
-        import sys as _sys
-        _sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from notify_discord import get_webhook_url, send_discord_message
-
-    has_discord = bool(get_webhook_url(discord_channel))
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not has_discord and (not token or not chat_id):
-        print("[NOTIFY-INTRADAY] Secrets not configured — skipping push.")
-        return False
-
     trades = pulse.get("executedTrades") or []
     is_quiet_shift = ("QUIET" in session_code) or (session_code == "OFF_HOURS")
-
-    # Push immediately on ANY 20-min tick if simulated trades executed OR new Boss buy/sell signals emerged!
-    if is_quiet_shift and not trades and not new_boss_signals and not is_manual_override:
-        print(f"[NOTIFY-INTRADAY] {session_code}: 0 new trades & 0 new Boss signals — updated web silently.")
-        return False
 
     m = pulse["marketPulse"]
     f_nav = pulse.get("fundLiveSummary", {})
@@ -685,11 +738,54 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
             lines.append(f"• <b>{html.escape(t)}</b>")
         lines.append("")
 
+    # Build unified active-market BUY / SELL summary block
+    mkt_watch = [
+        w for w in pulse.get("watchlistAdvices", [])
+        if (str(w.get("market", "")).startswith("US") if is_us_session else str(w.get("market", "")).startswith("TW"))
+    ]
+    boss_active = (pulse.get("bossUsWatchAdvices") or []) if is_us_session else (pulse.get("bossWatchAdvices") or [])
+    buy_items: list[str] = []
+    sell_stop_items: list[str] = []
+    sell_trim_items: list[str] = []
+    wait_confirm_items: list[str] = []
+
+    for w in mkt_watch:
+        st = w.get("actionStatus", "")
+        lbl = f"{w.get('symbol')}({w.get('intradayPrice')})"
+        if st in ("BUY_NOW", "BUY_READY"):
+            buy_items.append(lbl)
+        elif st in ("BUY_BLOCKED", "BUY_WAIT_CONFIRM"):
+            wait_confirm_items.append(f"{w.get('symbol')}({w.get('actionLabel') or '等尾盤確認'})")
+
+    for b in boss_active:
+        st = b.get("actionStatus", "")
+        px_s = f"${b.get('intradayPrice')}" if is_us_session else f"{b.get('intradayPrice')}"
+        code_lbl = str(b.get("code") or "")
+        lbl = f"{code_lbl}({px_s})" if is_us_session else f"{code_lbl}{b.get('name', '')}({px_s})"
+        if st == "SELL_STOP":
+            sell_stop_items.append(lbl)
+        elif st == "SELL_TRIM":
+            sell_trim_items.append(lbl)
+        elif st == "BUY_PULLBACK":
+            buy_items.append(f"{lbl}[月線低接]")
+
+    verdict_block = build_action_verdict_summary_html(
+        f"🚦【{'美股' if is_us_session else '台股'}盤中是否已經要買進／賣出？總結指令】",
+        buy_items=buy_items,
+        sell_stop_items=sell_stop_items,
+        sell_trim_items=sell_trim_items,
+        wait_confirm_items=wait_confirm_items,
+    )
+    lines.extend(verdict_block)
+    lines.append("")
+
     if new_boss_signals:
         lines.append(f"🎯 <b>【大 Boss {'美股' if is_us_session else '台股'}盤中即時買賣操作建議！】</b>")
         for sig in new_boss_signals[:6]:
+            v_tag = sig.get("actionVerdict") or ""
+            v_prefix = f"[<b>{html.escape(str(v_tag))}</b>] " if v_tag else ""
             lines.append(
-                f"• <b>{html.escape(sig['type'])}｜{html.escape(sig['title'])}</b>\n"
+                f"• {v_prefix}<b>{html.escape(sig['type'])}｜{html.escape(sig['title'])}</b>\n"
                 f"  └ {html.escape(sig['detail'])}"
             )
         lines.append("")
@@ -721,21 +817,19 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
 
     # On scheduled milestone checks (or manual override), show ONLY the active market's watchlist & Boss holdings
     if not is_quiet_shift or is_manual_override:
-        mkt_watch = [
-            w for w in pulse.get("watchlistAdvices", [])
-            if (str(w.get("market", "")).startswith("US") if is_us_session else str(w.get("market", "")).startswith("TW"))
-        ]
         if mkt_watch:
             hot_watch = [w for w in mkt_watch if w["priority"] <= 2]
             lines.append("")
             lines.append(f"<b>🎯 {'美股' if is_us_session else '台股'}盤中新買進候選雷達（好球帶監測）</b>")
             if hot_watch:
                 for w in hot_watch[:3]:
-                    lines.append(f"• <b>{html.escape(w['symbol'])} {html.escape(w['name'])}</b> <code>{w['intradayPrice']}</code> ➔ {html.escape(w['badge'])}")
+                    albl = f"｜<b>{html.escape(str(w['actionLabel']))}</b>" if w.get("actionLabel") else ""
+                    lines.append(f"• <b>{html.escape(w['symbol'])} {html.escape(w['name'])}</b> <code>{w['intradayPrice']}</code> ➔ {html.escape(w['badge'])}{albl}")
             else:
                 closest = mkt_watch[0]
+                albl = f"｜<b>{html.escape(str(closest['actionLabel']))}</b>" if closest.get("actionLabel") else ""
                 lines.append(
-                    f"• 最接近買點：<b>{html.escape(closest['symbol'])} {html.escape(closest['name'])}</b> 現價 <code>{closest['intradayPrice']}</code>（距突破門檻 <code>{closest['breakoutBuyAbove']}</code> 差 <code>{closest['gapToTriggerPct']}%</code>）"
+                    f"• 最接近買點：<b>{html.escape(closest['symbol'])} {html.escape(closest['name'])}</b> 現價 <code>{closest['intradayPrice']}</code>（距突破門檻 <code>{closest['breakoutBuyAbove']}</code> 差 <code>{closest['gapToTriggerPct']}%</code>）{albl}"
                 )
 
         if is_us_session:
@@ -745,8 +839,9 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
                 lines.append("")
                 lines.append("<b>🇺🇸 大 Boss 美股 15 檔盤中動態（Top 5）</b>")
                 for b in top_us:
+                    albl = f"｜<b>{html.escape(str(b['actionLabel']))}</b>" if b.get("actionLabel") else ""
                     lines.append(
-                        f"• <b>{html.escape(b['code'])}</b> <code>${b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守${b['defenseStop']} / 壓${b['resistanceOrTrim']}]"
+                        f"• <b>{html.escape(b['code'])}</b> <code>${b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守${b['defenseStop']} / 壓${b['resistanceOrTrim']}]{albl}"
                     )
             # Cross-market spillover note (US -> Tomorrow TW supply chain)
             spillovers = []
@@ -772,8 +867,9 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
                 lines.append("")
                 lines.append("<b>🇹🇼 大 Boss 台股 10 檔盤中動態（Top 5）</b>")
                 for b in top_boss:
+                    albl = f"｜<b>{html.escape(str(b['actionLabel']))}</b>" if b.get("actionLabel") else ""
                     lines.append(
-                        f"• <b>{html.escape(b['code'])} {html.escape(b['name'])}</b> <code>{b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守{b['defenseStop']} / 壓{b['resistanceOrTrim']}]"
+                        f"• <b>{html.escape(b['code'])} {html.escape(b['name'])}</b> <code>{b['intradayPrice']}</code> (<code>{b['dayChangePct']:+.2f}%</code>) ➔ <b>{html.escape(b['badge'])}</b> [守{b['defenseStop']} / 壓{b['resistanceOrTrim']}]{albl}"
                     )
             # Cross-market spillover note (Overnight US / VIX -> Today TW)
             sox_chg = float(m.get("soxChangePct") or 0.0)
@@ -801,6 +897,36 @@ def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_
     text = "\n".join(lines)
     if len(text) > 3900:
         text = text[:3840] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">開啟戰情網 ↗</a>'
+    return text
+
+
+def send_telegram_intraday(pulse: dict, new_boss_signals: list[dict], is_manual_override: bool = False) -> bool:
+    session_code = pulse.get("sessionCode", "")
+    is_us_session = session_code.startswith("US_")
+    discord_channel = "div2_us" if is_us_session else "div2_tw"
+    try:
+        from notify_discord import get_webhook_url, send_discord_message
+    except ImportError:
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from notify_discord import get_webhook_url, send_discord_message
+
+    has_discord = bool(get_webhook_url(discord_channel))
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not has_discord and (not token or not chat_id):
+        print("[NOTIFY-INTRADAY] Secrets not configured — skipping push.")
+        return False
+
+    trades = pulse.get("executedTrades") or []
+    is_quiet_shift = ("QUIET" in session_code) or (session_code == "OFF_HOURS")
+
+    # Push immediately on ANY 20-min tick if simulated trades executed OR new Boss buy/sell signals emerged!
+    if is_quiet_shift and not trades and not new_boss_signals and not is_manual_override:
+        print(f"[NOTIFY-INTRADAY] {session_code}: 0 new trades & 0 new Boss signals — updated web silently.")
+        return False
+
+    text = build_intraday_message_text(pulse, new_boss_signals, is_manual_override=is_manual_override)
 
     if has_discord:
         has_stop_breach = any("STOP_BREACH" in str(s.get("key", "")) for s in new_boss_signals)

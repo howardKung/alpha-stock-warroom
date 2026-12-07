@@ -22,9 +22,19 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 try:
+    from trade_verdict import (
+        build_action_verdict_summary_html,
+        classify_boss_holding_action,
+        classify_pending_buy_action,
+    )
     from us_market_clock import TZ_ET, TZ_TW, fetch_dual_quote, format_ext_badge
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from trade_verdict import (
+        build_action_verdict_summary_html,
+        classify_boss_holding_action,
+        classify_pending_buy_action,
+    )
     from us_market_clock import TZ_ET, TZ_TW, fetch_dual_quote, format_ext_badge
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -123,6 +133,147 @@ def fmt_pct(val: float | int | None) -> str:
     return f"{v:+.2f}%"
 
 
+def _get_live_pending_buy_verdict(pf: dict, ord_item: dict, pulse: dict) -> tuple[float, dict]:
+    sym = str(ord_item.get("symbol") or "")
+    brk = ord_item.get("breakoutBuyAbove")
+    pull = ord_item.get("pullbackBuyBelow")
+    watch_map = {str(w.get("symbol")): w for w in (pulse.get("watchlistAdvices") or []) if w.get("symbol")}
+    w_live = watch_map.get(sym) or {}
+    px = float(w_live.get("intradayPrice") or 0.0)
+    if px <= 0:
+        try:
+            dq = fetch_dual_quote(sym, timeout=5)
+            if dq and dq.get("price"):
+                px = float(dq["price"])
+        except Exception:
+            pass
+
+    mp = pulse.get("marketPulse") or {}
+    vix = float(mp.get("vix") or 20.0)
+    twii_px = float(mp.get("twiiPrice") or 0.0)
+    fx = float(pf.get("fxUsdTwd") or 33.0)
+    macro_blocked = (
+        (sym == "3711.TW" and fx >= 32.90)
+        or (sym == "ANET" and vix >= 25.0)
+        or (sym == "6223.TWO" and twii_px > 0 and twii_px < 40200)
+    )
+    buy_v = classify_pending_buy_action(
+        px,
+        breakout=brk,
+        pullback=pull,
+        macro_blocked=macro_blocked,
+        is_preclose=False,
+        is_regular_open=False,
+    )
+    return px, buy_v
+
+
+def build_market_action_verdict_block(
+    pf: dict,
+    is_us: bool,
+    phase: str = "pre",
+    us_rows: list[dict] | None = None,
+) -> list[str]:
+    boss_cfg = load_json(BOSS_WATCH_PATH)
+    pulse = load_json(INTRADAY_PULSE_PATH)
+    buy_items: list[str] = []
+    sell_stop_items: list[str] = []
+    sell_trim_items: list[str] = []
+    wait_confirm_items: list[str] = []
+
+    if is_us:
+        if us_rows is not None:
+            for r in us_rows:
+                v = r.get("verdict") or classify_boss_holding_action(
+                    r.get("px", 0.0),
+                    0.0 if r.get("defense") == "--" else float(r.get("defense") or 0.0),
+                    0.0 if r.get("trim") == "--" else float(r.get("trim") or 0.0),
+                    ma20=float(r.get("ma20") or 0.0),
+                    quadrant=str(r.get("quadrant") or ""),
+                    is_preclose=False,
+                    is_extended=False,
+                    market="US",
+                )
+                sym = str(r.get("sym") or "")
+                px = float(r.get("px") or 0.0)
+                if v["status"] == "SELL_STOP":
+                    sell_stop_items.append(f"{sym}(${px:.2f})")
+                elif v["status"] == "SELL_TRIM":
+                    sell_trim_items.append(f"{sym}(${px:.2f})")
+                elif v["status"] == "BUY_PULLBACK":
+                    buy_items.append(f"{sym}(${px:.2f})")
+        else:
+            live_map = {x.get("symbol"): x for x in (pulse.get("bossUsWatchAdvices") or [])}
+            for it in (boss_cfg.get("usItems") or []):
+                sym = str(it.get("symbol") or "")
+                live = live_map.get(sym) or {}
+                px = float(live.get("intradayPrice") or it.get("lastPrice") or 0.0)
+                v = classify_boss_holding_action(
+                    px,
+                    float(it.get("defenseStop") or 0.0),
+                    float(it.get("resistanceOrTrim") or 0.0),
+                    ma20=float(it.get("ma20") or 0.0),
+                    quadrant=str(it.get("quadrant") or ""),
+                    is_preclose=False,
+                    is_extended=False,
+                    market="US",
+                )
+                if v["status"] == "SELL_STOP":
+                    sell_stop_items.append(f"{sym}(${px:.2f})")
+                elif v["status"] == "SELL_TRIM":
+                    sell_trim_items.append(f"{sym}(${px:.2f})")
+                elif v["status"] == "BUY_PULLBACK":
+                    buy_items.append(f"{sym}(${px:.2f})")
+    else:
+        live_map = {x.get("symbol"): x for x in (pulse.get("bossWatchAdvices") or [])}
+        for it in (boss_cfg.get("items") or []):
+            sym = str(it.get("symbol") or "")
+            code = str(it.get("code") or sym.split(".")[0])
+            name = str(it.get("name") or "")
+            live = live_map.get(sym) or {}
+            px = float(live.get("intradayPrice") or it.get("lastPrice") or 0.0)
+            v = classify_boss_holding_action(
+                px,
+                float(it.get("defenseStop") or 0.0),
+                float(it.get("resistanceOrTrim") or 0.0),
+                ma20=float(it.get("ma20") or 0.0),
+                quadrant=str(it.get("quadrant") or ""),
+                is_preclose=False,
+                is_extended=False,
+                market="TW",
+            )
+            lbl = f"{code}{name}({px})"
+            if v["status"] == "SELL_STOP":
+                sell_stop_items.append(lbl)
+            elif v["status"] == "SELL_TRIM":
+                sell_trim_items.append(lbl)
+            elif v["status"] == "BUY_PULLBACK":
+                buy_items.append(f"{code}{name}(月線低接@{px})")
+
+    for o in pf.get("pendingOrders", []):
+        if str(o.get("market") or "").startswith("US") != is_us:
+            continue
+        px, buy_v = _get_live_pending_buy_verdict(pf, o, pulse)
+        lbl = f"{o.get('symbol')}{o.get('name', '')}({px or '--'})"
+        if buy_v["side"] == "BUY":
+            buy_items.append(lbl)
+        elif buy_v["status"] in ("BUY_BLOCKED", "BUY_WAIT_CONFIRM"):
+            wait_confirm_items.append(f"{o.get('symbol')}({buy_v['shortTag']})")
+
+    if phase == "pre":
+        title = f"🚦【{'今晚美股' if is_us else '今日台股'}盤前：目前是否要買進／賣出？】"
+    else:
+        title = f"🚦【{'美股' if is_us else '台股'}收盤結論：次日是否要買進／賣出？】"
+
+    return build_action_verdict_summary_html(
+        title,
+        buy_items=buy_items,
+        sell_stop_items=sell_stop_items,
+        sell_trim_items=sell_trim_items,
+        wait_confirm_items=wait_confirm_items,
+    )
+
+
 def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool = False) -> str:
     brief = news.get("executiveBrief", {})
     t_items = brief.get("takeawayItems", [])[:5]
@@ -170,7 +321,17 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
         )
         lines.append(f"<b>👽 美股社群熱議</b>：{top3} ［來源：Reddit WSB/r/stocks］")
 
+    us_lines_pre: list[str] = []
+    us_rows_pre: list[dict] | None = None
+    if is_us:
+        us_lines_pre, us_rows_pre = _build_boss_us_summary_with_rows(fetch_live_ext=True)
+
+    verdict_block = build_market_action_verdict_block(pf, is_us=is_us, phase="pre", us_rows=us_rows_pre)
+    if verdict_block:
+        lines.extend(["", *verdict_block])
+
     # Pre-market actionable buy zones for the upcoming session
+    pulse = load_json(INTRADAY_PULSE_PATH)
     pending = [
         o for o in pf.get("pendingOrders", [])
         if (o["market"].startswith("US") if is_us else o["market"].startswith("TW"))
@@ -178,12 +339,17 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
     if pending:
         lines.extend(["", f"<b>🎯 {'今晚美股' if is_us else '今日台股'}開盤預備買進好球帶（開市後每 20m 自動盯盤）</b>"])
         for o in pending[:5]:
+            px_live, buy_v = _get_live_pending_buy_verdict(pf, o, pulse)
             cond = (
                 f"低接 &lt;= {o['pullbackBuyBelow']} 或突破 &gt;= {o['breakoutBuyAbove']}"
                 if o.get("pullbackBuyBelow")
                 else f"突破 &gt;= {o['breakoutBuyAbove']}"
             )
-            lines.append(f"• <b>{html.escape(o['symbol'])} {html.escape(o['name'])}</b>：{cond}（目標 {o['targetPrice']} / 停損 {o['stopLoss']}）")
+            px_hint = f"現 {px_live}｜" if px_live > 0 else ""
+            lines.append(
+                f"• <b>{html.escape(o['symbol'])} {html.escape(o['name'])}</b>：{px_hint}{cond}"
+                f"（目標 {o['targetPrice']} / 停損 {o['stopLoss']}）➔ <b>{html.escape(buy_v['shortTag'])}</b>"
+            )
 
     if not is_us:
         tw_lines = build_boss_tw_premarket_lines()
@@ -200,9 +366,8 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
                 f"• Apify 5 機呼叫 <code>{ap.get('totalRuns', 0)}</code> 次（<code>{ap.get('totalUsers', 0)}</code> 人）｜ GH 14d 瀏覽 <code>{gh.get('totalViews14d', 0)}</code> / Clone <code>{gh.get('totalClones14d', 0)}</code> ｜ n8n 上架 <code>{n8.get('approvedCount', 0)}</code> 支",
             ])
     else:
-        us_lines = build_boss_us_summary_lines(fetch_live_ext=True)
-        if us_lines:
-            lines.extend(["", *us_lines])
+        if us_lines_pre:
+            lines.extend(["", *us_lines_pre])
         lines.extend(["", "🏦 <b>元大盤前提醒</b>：投資先生全日盤已開市（僅限價單，量薄勿追高；模擬倉停損仍鎖定正規盤）。"])
 
     lines.extend([
@@ -218,28 +383,37 @@ def build_boss_tw_premarket_lines() -> list[str]:
     items = boss_cfg.get("items") or []
     if not items:
         return []
+    pulse = load_json(INTRADAY_PULSE_PATH)
+    live_map = {x.get("symbol"): x for x in (pulse.get("bossWatchAdvices") or [])}
     ranked = []
     for it in items:
-        px = float(it.get("lastPrice") or 0.0)
+        sym = it.get("symbol", "")
+        live = live_map.get(sym) or {}
+        px = float(live.get("intradayPrice") or it.get("lastPrice") or 0.0)
         ma20 = float(it.get("ma20") or 0.0)
         defense = float(it.get("defenseStop") or 0.0)
         trim = float(it.get("resistanceOrTrim") or 0.0)
         quad = str(it.get("quadrant") or "")
         dist_def_pct = ((px - defense) / px * 100.0) if (px > 0 and defense > 0) else 99.0
-        dist_trim_pct = ((trim - px) / px * 100.0) if (px > 0 and trim > 0) else 99.0
 
-        if defense > 0 and px <= defense:
-            prio, tag = 0, "🚨破防"
-        elif dist_def_pct <= 3.5:
-            prio, tag = 1, f"⚠️近死線{dist_def_pct:.1f}%"
-        elif trim > 0 and px >= trim * 0.985:
-            prio, tag = 1, "💰達減碼區"
-        elif quad == "Q1":
-            prio, tag = 2, "🟢Q1領頭"
-        elif dist_trim_pct <= 4.0:
-            prio, tag = 3, "⚡近月線反壓"
-        else:
-            prio, tag = 4, f"守{defense}"
+        v = classify_boss_holding_action(
+            px,
+            defense,
+            trim,
+            ma20=ma20,
+            quadrant=quad,
+            is_preclose=False,
+            is_extended=False,
+            market="TW",
+        )
+        prio_map = {
+            "SELL_STOP": 0,
+            "SELL_TRIM": 1,
+            "WATCH_NEAR_STOP": 1,
+            "BUY_PULLBACK": 2,
+            "HOLD": 3,
+        }
+        prio = prio_map.get(v["status"], 4)
 
         ranked.append((prio, dist_def_pct, {
             "code": it.get("code", ""),
@@ -248,11 +422,11 @@ def build_boss_tw_premarket_lines() -> list[str]:
             "ma20": ma20,
             "defense": defense,
             "trim": trim,
-            "tag": tag,
+            "tag": v["shortTag"],
         }))
 
     ranked.sort(key=lambda x: (x[0], x[1]))
-    out = ["<b>👑 大 Boss 台股 10 檔盤前動態重點價位</b>"]
+    out = ["<b>👑 大 Boss 台股 10 檔盤前動態操作判定</b>"]
     for _, _, r in ranked[:5]:
         out.append(
             f"• <code>{html.escape(str(r['code']))} {html.escape(str(r['name']))}</code> "
@@ -261,18 +435,18 @@ def build_boss_tw_premarket_lines() -> list[str]:
         )
     if len(ranked) > 5:
         rest = "、".join(f"{r['code']}{r['name']}({r['px']})" for _, _, r in ranked[5:])
-        out.append(f"• 其餘 5 檔：<code>{html.escape(rest)}</code>")
+        out.append(f"• 其餘 5 檔（暫續抱觀望）：<code>{html.escape(rest)}</code>")
     return out
 
 
-def build_boss_us_summary_lines(
-    title: str = "🇺🇸【大 Boss 美股 15 檔即時損益與重點價位】",
+def _build_boss_us_summary_with_rows(
+    title: str = "🇺🇸【大 Boss 美股 15 檔即時損益與操作判定】",
     fetch_live_ext: bool = False,
-) -> list[str]:
+) -> tuple[list[str], list[dict]]:
     boss_cfg = load_json(BOSS_WATCH_PATH)
     us_items = boss_cfg.get("usItems") or []
     if not us_items:
-        return []
+        return [], []
     pulse = load_json(INTRADAY_PULSE_PATH)
     live_map = {x.get("symbol"): x for x in (pulse.get("bossUsWatchAdvices") or [])}
 
@@ -311,16 +485,33 @@ def build_boss_us_summary_lines(
             pnl_pct = ((px - cost) / cost) * 100.0
         else:
             pnl_pct = 0.0
+
+        defense_f = float(it.get("defenseStop") or 0.0)
+        trim_f = float(it.get("resistanceOrTrim") or 0.0)
+        verdict = classify_boss_holding_action(
+            px,
+            defense_f,
+            trim_f,
+            ma20=float(it.get("ma20") or 0.0),
+            quadrant=str(it.get("quadrant") or ""),
+            is_preclose=False,
+            is_extended=False,
+            market="US",
+        )
+
         rows.append({
             "sym": sym,
             "px": px,
             "cost": cost,
             "chg": chg,
             "pnl_pct": pnl_pct,
+            "ma20": it.get("ma20", 0.0),
+            "quadrant": it.get("quadrant", ""),
             "defense": it.get("defenseStop", "--"),
             "trim": it.get("resistanceOrTrim", "--"),
-            "priority": int(live.get("priority") or 4),
+            "priority": int(live.get("priority") or (1 if verdict["shouldActNow"] else 4)),
             "badge": live.get("badge") or it.get("quadrantLabel", ""),
+            "verdict": verdict,
             "extBadge": ext_badge,
             "extChgVal": ext_chg_val,
             "extPrice": (dual_q or {}).get("extPrice"),
@@ -334,8 +525,9 @@ def build_boss_us_summary_lines(
     ]
     ranked = sorted(rows, key=lambda r: (r["priority"], -max(abs(r["chg"]), abs(r["extChgVal"]))))
     for r in ranked[:5]:
+        v_tag = r["verdict"]["shortTag"]
         out.append(
-            f"• <b>{html.escape(r['sym'])}</b> <code>{r['px']:.2f}</code> (日<code>{r['chg']:+.1f}%</code>{html.escape(r['extBadge'])}｜本<code>{r['cost']}</code>/<code>{r['pnl_pct']:+.1f}%</code>) [守{r['defense']}/壓{r['trim']}]"
+            f"• <b>{html.escape(r['sym'])}</b> <code>{r['px']:.2f}</code> (日<code>{r['chg']:+.1f}%</code>{html.escape(r['extBadge'])}｜本<code>{r['cost']}</code>/<code>{r['pnl_pct']:+.1f}%</code>) [守{r['defense']}/壓{r['trim']}] ➔ <b>{html.escape(v_tag)}</b>"
         )
     if len(ranked) > 5:
         rest = "、".join(f"{r['sym']}({r['pnl_pct']:+.0f}%)" for r in ranked[5:])
@@ -347,6 +539,14 @@ def build_boss_us_summary_lines(
         ]
         if ext_movers:
             out.append(f"• ⚡ 延長盤異動（其餘標的）：<code>{html.escape('、'.join(ext_movers[:5]))}</code>")
+    return out, rows
+
+
+def build_boss_us_summary_lines(
+    title: str = "🇺🇸【大 Boss 美股 15 檔即時損益與操作判定】",
+    fetch_live_ext: bool = False,
+) -> list[str]:
+    out, _ = _build_boss_us_summary_with_rows(title=title, fetch_live_ext=fetch_live_ext)
     return out
 
 
@@ -454,6 +654,15 @@ def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "po
     lines.append("")
     lines.extend(build_paper_trades_ledger(pf, now_tw, mode))
 
+    us_lines_post: list[str] = []
+    us_rows_post: list[dict] | None = None
+    if mode == "post_us":
+        us_lines_post, us_rows_post = _build_boss_us_summary_with_rows("🇺🇸【大 Boss 美股 15 檔收盤損益與操作判定】", fetch_live_ext=True)
+
+    verdict_block = build_market_action_verdict_block(pf, is_us=(mode == "post_us"), phase="post", us_rows=us_rows_post)
+    if verdict_block:
+        lines.extend(["", *verdict_block])
+
     brief = news.get("executiveBrief", {})
     live_pulse = brief.get("livePulse", {})
     top_headline = live_pulse.get("topMarketHeadline")
@@ -474,27 +683,39 @@ def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "po
         lines.extend(["", f"📰 <b>最新市場頭條</b>：{html.escape(str(top_headline))}{src_html}"])
 
     if mode == "post_us":
-        us_lines = build_boss_us_summary_lines("🇺🇸【大 Boss 美股 15 檔收盤損益快篩】", fetch_live_ext=True)
-        if us_lines:
-            lines.extend(["", *us_lines])
+        if us_lines_post:
+            lines.extend(["", *us_lines_post])
     else:
         pulse = load_json(INTRADAY_PULSE_PATH)
         boss_advices = pulse.get("bossWatchAdvices") or []
         if boss_advices:
+            boss_cfg = load_json(BOSS_WATCH_PATH)
+            quad_map = {x.get("symbol"): x.get("quadrant", "") for x in (boss_cfg.get("items") or [])}
             sorted_boss = sorted(boss_advices, key=lambda x: (x.get("priority", 4), -abs(float(x.get("dayChangePct", 0.0)))))
-            lines.extend(["", "<b>👑【大 Boss 台股 10 檔收盤強弱快篩】</b>"])
+            lines.extend(["", "<b>👑【大 Boss 台股 10 檔收盤強弱與操作判定】</b>"])
             for b in sorted_boss[:5]:
+                sym = b.get("symbol", "")
+                act_tag = b.get("actionLabel") or classify_boss_holding_action(
+                    float(b.get("intradayPrice") or 0.0),
+                    float(b.get("defenseStop") or 0.0),
+                    float(b.get("resistanceOrTrim") or 0.0),
+                    ma20=float(b.get("ma20") or 0.0),
+                    quadrant=str(b.get("quadrant") or quad_map.get(sym, "")),
+                    is_preclose=False,
+                    is_extended=False,
+                    market="TW",
+                )["shortTag"]
                 lines.append(
                     f"• <b>{html.escape(str(b.get('code', '')))} {html.escape(str(b.get('name', '')))}</b> "
                     f"<code>{b.get('intradayPrice', '--')}</code> (<code>{float(b.get('dayChangePct', 0.0)):+.2f}%</code>) ➔ "
-                    f"{html.escape(str(b.get('badge', '')))}"
+                    f"<b>{html.escape(str(act_tag))}</b>"
                 )
             if len(sorted_boss) > 5:
                 rest = "、".join(
                     f"{b.get('code', '')}({float(b.get('dayChangePct', 0.0)):+.1f}%)"
                     for b in sorted_boss[5:]
                 )
-                lines.append(f"• 其餘追蹤：<code>{html.escape(rest)}</code>")
+                lines.append(f"• 其餘追蹤（暫續抱）：<code>{html.escape(rest)}</code>")
         else:
             boss_cfg = load_json(BOSS_WATCH_PATH)
             boss_items = boss_cfg.get("items", [])
