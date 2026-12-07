@@ -23,8 +23,10 @@ ENV_FILE="${ALPHA_CRON_ENV:-$HOME/.alpha_cron.env}"
 mkdir -p "$LOG_DIR" "$WORK_DIR"
 
 if [[ -f "$ENV_FILE" ]]; then
+  set -a
   # shellcheck disable=SC1090
   source "$ENV_FILE"
+  set +a
 fi
 
 AGY_BIN="${AGY_BIN:-$(command -v agy || true)}"

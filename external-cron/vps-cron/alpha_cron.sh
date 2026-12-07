@@ -20,8 +20,10 @@ CRYPTO_REPO="crypto-alpha-warroom"
 ENV_FILE="${ALPHA_CRON_ENV:-$HOME/.alpha_cron.env}"
 
 if [[ -f "$ENV_FILE" ]]; then
+  set -a
   # shellcheck disable=SC1090
   source "$ENV_FILE"
+  set +a
 fi
 
 DRY_RUN="${DRY_RUN:-0}"
