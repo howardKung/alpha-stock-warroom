@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-07 11:40:10 (台灣時間)",
-  "updatedEpochMs": 1796614810127,
+  "updatedAt": "2026-12-07 12:00:12 (台灣時間)",
+  "updatedEpochMs": 1796616012372,
   "intervalMinutes": 20,
   "sessionCode": "TW_QUIET_SCAN",
-  "checkpointLabel": "🔎 台股盤中 20m 巡檢撮合 (11:40)",
+  "checkpointLabel": "🔎 台股盤中 20m 巡檢撮合 (12:00)",
   "overallStrategy": "🟢 盤中持續追蹤 9 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
   "executedTrades": [],
   "bossActionableSignals": [
@@ -11,7 +11,7 @@
       "key": "NEWBUY:6223.TWO:TRIGGER",
       "type": "🎯 新買進觸價建議",
       "title": "6223.TWO 旺矽 現價 4460.0 (-9.99%)",
-      "detail": "現價 4460.0 已越過 4200.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 4200.0 再進場（⚠️ 注意大盤 39,523 尚未站上 40,200 濾網）。"
+      "detail": "現價 4460.0 已越過 4200.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 4200.0 再進場（⚠️ 注意大盤 39,358 尚未站上 40,200 濾網）。"
     },
     {
       "key": "BOSS:2449:STOP_BREACH",
@@ -28,14 +28,20 @@
     {
       "key": "BOSS:8110:STOP_BREACH",
       "type": "🚨 持股跌破防守線建議",
-      "title": "8110 華東 現價 31.4 <= 防守價 31.5",
-      "detail": "現價 31.4 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱降曝險。"
+      "title": "8110 華東 現價 31.15 <= 防守價 31.5",
+      "detail": "現價 31.15 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱降曝險。"
     },
     {
       "key": "BOSS:00991A:NEAR_DEFENSE",
       "type": "🟠 持股貼近防守底線",
-      "title": "00991A 復華未來50主動ETF 現價 12.38（逼近防守死線 12.3）",
-      "detail": "現價 12.38 距防守價 12.3 僅 0.65%，暫以觀望為主、切勿提前接刀。"
+      "title": "00991A 復華未來50主動ETF 現價 12.31（逼近防守死線 12.3）",
+      "detail": "現價 12.31 距防守價 12.3 僅 0.08%，暫以觀望為主、切勿提前接刀。"
+    },
+    {
+      "key": "BOSS:2329:NEAR_DEFENSE",
+      "type": "🟠 持股貼近防守底線",
+      "title": "2329 華泰 現價 31.55（逼近防守死線 31.5）",
+      "detail": "現價 31.55 距防守價 31.5 僅 0.16%，暫以觀望為主、切勿提前接刀。"
     },
     {
       "key": "BOSS:2428:NEAR_DEFENSE",
@@ -44,16 +50,10 @@
       "detail": "現價 152.5 距防守價 150.0 僅 1.64%，暫以觀望為主、切勿提前接刀。"
     },
     {
-      "key": "BOSS:2329:NEAR_DEFENSE",
-      "type": "🟠 持股貼近防守底線",
-      "title": "2329 華泰 現價 31.7（逼近防守死線 31.5）",
-      "detail": "現價 31.7 距防守價 31.5 僅 0.63%，暫以觀望為主、切勿提前接刀。"
-    },
-    {
       "key": "BOSS:8112:NEAR_DEFENSE",
       "type": "🟠 持股貼近防守底線",
-      "title": "8112 至上 現價 77.0（逼近防守死線 76.0）",
-      "detail": "現價 77.0 距防守價 76.0 僅 1.3%，暫以觀望為主、切勿提前接刀。"
+      "title": "8112 至上 現價 76.7（逼近防守死線 76.0）",
+      "detail": "現價 76.7 距防守價 76.0 僅 0.91%，暫以觀望為主、切勿提前接刀。"
     },
     {
       "key": "BOSS:1527:NEAR_DEFENSE",
@@ -86,16 +86,16 @@
     ]
   },
   "fundLiveSummary": {
-    "navTwd": 1025220,
-    "totalReturnPct": 2.52,
-    "alphaVs0050Pct": 2.45,
+    "navTwd": 1020370,
+    "totalReturnPct": 2.04,
+    "alphaVs0050Pct": 2.34,
     "cashTwd": 316314
   },
   "marketPulse": {
-    "twiiPrice": 39522.69,
-    "twiiChangePct": -3.52,
-    "tw0050Price": 93.05,
-    "tw0050ChangePct": -3.48,
+    "twiiPrice": 39358.13,
+    "twiiChangePct": -3.92,
+    "tw0050Price": 92.7,
+    "tw0050ChangePct": -3.84,
     "spxPrice": 7297.07,
     "spxChangePct": -1.47,
     "soxPrice": 9362.48,
@@ -131,6 +131,21 @@
   },
   "positionAdvices": [
     {
+      "symbol": "3017.TW",
+      "name": "奇鋐",
+      "market": "TW",
+      "entryPrice": 2795.0,
+      "intradayPrice": 2580.0,
+      "dayChangePct": -9.63,
+      "pnlFromEntryPct": -7.69,
+      "stopLoss": 2580.0,
+      "targetPrice": 3350.0,
+      "distToStopPct": 0.0,
+      "badge": "🚨 盤中破停損警戒",
+      "advice": "盤中暫破停損線 2580.0（現價 2580.0）！先別被盤中洗盤嚇跑，緊盯 13:10 尾盤若站不回 2580.0 再砍倉。",
+      "priority": 1
+    },
+    {
       "symbol": "3665.TW",
       "name": "貿聯-KY",
       "market": "TW",
@@ -146,33 +161,18 @@
       "priority": 1
     },
     {
-      "symbol": "3017.TW",
-      "name": "奇鋐",
-      "market": "TW",
-      "entryPrice": 2795.0,
-      "intradayPrice": 2600.0,
-      "dayChangePct": -8.93,
-      "pnlFromEntryPct": -6.98,
-      "stopLoss": 2580.0,
-      "targetPrice": 3350.0,
-      "distToStopPct": 0.77,
-      "badge": "🟠 逼近防守線",
-      "advice": "距停損價 2580.0 僅剩 0.77%，盤中嚴禁逢低攤平加碼，觀察尾盤低檔承接力道。",
-      "priority": 2
-    },
-    {
       "symbol": "3711.TW",
       "name": "日月光投控",
       "market": "TW",
       "entryPrice": 579.0,
-      "intradayPrice": 550.0,
-      "dayChangePct": -5.01,
-      "pnlFromEntryPct": -5.01,
+      "intradayPrice": 546.0,
+      "dayChangePct": -5.7,
+      "pnlFromEntryPct": -5.7,
       "stopLoss": 538.0,
       "targetPrice": 655.0,
-      "distToStopPct": 2.18,
+      "distToStopPct": 1.47,
       "badge": "🟠 逼近防守線",
-      "advice": "距停損價 538.0 僅剩 2.18%，盤中嚴禁逢低攤平加碼，觀察尾盤低檔承接力道。",
+      "advice": "距停損價 538.0 僅剩 1.47%，盤中嚴禁逢低攤平加碼，觀察尾盤低檔承接力道。",
       "priority": 2
     },
     {
@@ -180,14 +180,14 @@
       "name": "群聯",
       "market": "TW",
       "entryPrice": 1630.0,
-      "intradayPrice": 1730.0,
-      "dayChangePct": -1.7,
-      "pnlFromEntryPct": 6.13,
+      "intradayPrice": 1695.0,
+      "dayChangePct": -3.69,
+      "pnlFromEntryPct": 3.99,
       "stopLoss": 1545.0,
       "targetPrice": 1980.0,
-      "distToStopPct": 10.69,
+      "distToStopPct": 8.85,
       "badge": "🟢 強於大盤・安心續抱",
-      "advice": "盤中 -1.70% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 1545.0）。",
+      "advice": "盤中 -3.69% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 1545.0）。",
       "priority": 4
     },
     {
@@ -195,14 +195,14 @@
       "name": "元大台灣50",
       "market": "TW_ETF",
       "entryPrice": 92.85,
-      "intradayPrice": 93.05,
-      "dayChangePct": -3.48,
-      "pnlFromEntryPct": 0.22,
+      "intradayPrice": 92.7,
+      "dayChangePct": -3.84,
+      "pnlFromEntryPct": -0.16,
       "stopLoss": 88.8,
       "targetPrice": 104.5,
-      "distToStopPct": 4.57,
+      "distToStopPct": 4.21,
       "badge": "🟢 強於大盤・安心續抱",
-      "advice": "盤中 -3.48% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 88.8）。",
+      "advice": "盤中 -3.84% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 88.8）。",
       "priority": 4
     },
     {
@@ -240,14 +240,14 @@
       "name": "中砂",
       "market": "TW",
       "entryPrice": 720.0,
-      "intradayPrice": 725.0,
-      "dayChangePct": -1.89,
-      "pnlFromEntryPct": 0.69,
+      "intradayPrice": 713.0,
+      "dayChangePct": -3.52,
+      "pnlFromEntryPct": -0.97,
       "stopLoss": 648.0,
       "targetPrice": 850.0,
-      "distToStopPct": 10.62,
+      "distToStopPct": 9.12,
       "badge": "🟢 強於大盤・安心續抱",
-      "advice": "盤中 -1.89% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 648.0）。",
+      "advice": "盤中 -3.52% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 648.0）。",
       "priority": 4
     },
     {
@@ -280,7 +280,7 @@
       "stopLoss": 3950.0,
       "targetPrice": 4950.0,
       "badge": "⚡ 盤中越過觸發價（等尾盤確認）",
-      "advice": "現價 4460.0 已越過 4200.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 4200.0 再進場（⚠️ 注意大盤 39,523 尚未站上 40,200 濾網）。",
+      "advice": "現價 4460.0 已越過 4200.0！依防假突破紀律：切勿早盤衝動追價，請於 13:10 尾盤確認未留長上影線且站穩 4200.0 再進場（⚠️ 注意大盤 39,358 尚未站上 40,200 濾網）。",
       "priority": 1
     }
   ],
@@ -329,17 +329,17 @@
       "name": "華東",
       "quadrant": "Q4",
       "sector": "華新集團・二線標準型記憶體封測廠（頭號重疊瘦身對象）",
-      "intradayPrice": 31.4,
-      "dayChangePct": -5.99,
+      "intradayPrice": 31.15,
+      "dayChangePct": -6.74,
       "ma20": 33.41,
       "ma50": 40.87,
       "ma200": 48.23,
-      "vsMa20Pct": -6.02,
-      "vsMa200Pct": -34.9,
+      "vsMa20Pct": -6.76,
+      "vsMa200Pct": -35.41,
       "defenseStop": 31.5,
       "resistanceOrTrim": 33.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 31.4 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱降曝險。",
+      "advice": "現價 31.15 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱降曝險。",
       "priority": 1
     },
     {
@@ -348,17 +348,36 @@
       "name": "復華未來50主動ETF",
       "quadrant": "Q3",
       "sector": "主動式高 Beta AI 硬體重押 ETF（台積電/台光電/奇鋐/聯發科/川湖）",
-      "intradayPrice": 12.38,
-      "dayChangePct": -6.92,
+      "intradayPrice": 12.31,
+      "dayChangePct": -7.44,
       "ma20": 12.92,
       "ma50": 15.52,
       "ma200": 16.28,
-      "vsMa20Pct": -4.18,
-      "vsMa200Pct": -23.96,
+      "vsMa20Pct": -4.72,
+      "vsMa200Pct": -24.39,
       "defenseStop": 12.3,
       "resistanceOrTrim": 15.8,
       "badge": "🟠 貼近前低支撐・嚴禁攤平",
-      "advice": "現價 12.38 距防守價 12.3 僅 0.65%，暫以觀望為主、切勿提前接刀。",
+      "advice": "現價 12.31 距防守價 12.3 僅 0.08%，暫以觀望為主、切勿提前接刀。",
+      "priority": 2
+    },
+    {
+      "symbol": "2329.TW",
+      "code": "2329",
+      "name": "華泰",
+      "quadrant": "Q4",
+      "sector": "NAND Flash 記憶體封測＋AI 伺服器 EMS 代工（雙胞胎瘦身對象）",
+      "intradayPrice": 31.55,
+      "dayChangePct": -6.38,
+      "ma20": 33.58,
+      "ma50": 38.86,
+      "ma200": 48.32,
+      "vsMa20Pct": -6.05,
+      "vsMa200Pct": -34.71,
+      "defenseStop": 31.5,
+      "resistanceOrTrim": 34.2,
+      "badge": "🟠 貼近前低支撐・嚴禁攤平",
+      "advice": "現價 31.55 距防守價 31.5 僅 0.16%，暫以觀望為主、切勿提前接刀。",
       "priority": 2
     },
     {
@@ -381,41 +400,22 @@
       "priority": 2
     },
     {
-      "symbol": "2329.TW",
-      "code": "2329",
-      "name": "華泰",
-      "quadrant": "Q4",
-      "sector": "NAND Flash 記憶體封測＋AI 伺服器 EMS 代工（雙胞胎瘦身對象）",
-      "intradayPrice": 31.7,
-      "dayChangePct": -5.93,
-      "ma20": 33.58,
-      "ma50": 38.86,
-      "ma200": 48.32,
-      "vsMa20Pct": -5.6,
-      "vsMa200Pct": -34.4,
-      "defenseStop": 31.5,
-      "resistanceOrTrim": 34.2,
-      "badge": "🟠 貼近前低支撐・嚴禁攤平",
-      "advice": "現價 31.7 距防守價 31.5 僅 0.63%，暫以觀望為主、切勿提前接刀。",
-      "priority": 2
-    },
-    {
       "symbol": "8112.TW",
       "code": "8112",
       "name": "至上",
       "quadrant": "Q1",
       "sector": "三星主力代理商・HBM 與伺服器記憶體 IC 通路龍頭",
-      "intradayPrice": 77.0,
-      "dayChangePct": -2.28,
+      "intradayPrice": 76.7,
+      "dayChangePct": -2.66,
       "ma20": 78.19,
       "ma50": 80.87,
       "ma200": 84.56,
-      "vsMa20Pct": -1.52,
-      "vsMa200Pct": -8.94,
+      "vsMa20Pct": -1.91,
+      "vsMa200Pct": -9.3,
       "defenseStop": 76.0,
       "resistanceOrTrim": 84.5,
       "badge": "🟠 貼近前低支撐・嚴禁攤平",
-      "advice": "現價 77.0 距防守價 76.0 僅 1.3%，暫以觀望為主、切勿提前接刀。",
+      "advice": "現價 76.7 距防守價 76.0 僅 0.91%，暫以觀望為主、切勿提前接刀。",
       "priority": 2
     },
     {
@@ -438,41 +438,41 @@
       "priority": 2
     },
     {
-      "symbol": "8422.TW",
-      "code": "8422",
-      "name": "可寧衛",
-      "quadrant": "Q3",
-      "sector": "台灣有害事業廢棄物處理龍頭（面額分割後高息防禦股）",
-      "intradayPrice": 21.45,
-      "dayChangePct": -2.5,
-      "ma20": 22.33,
-      "ma50": 24.07,
-      "ma200": 27.17,
-      "vsMa20Pct": -3.94,
-      "vsMa200Pct": -21.05,
-      "defenseStop": 20.5,
-      "resistanceOrTrim": 22.8,
-      "badge": "⚠️ 盤中偏弱・緊盯防守價",
-      "advice": "盤中走弱 -2.50%（21.45），仍壓在月線 22.33 下方，緊守 20.5 不盲目低接。",
-      "priority": 3
-    },
-    {
       "symbol": "2420.TW",
       "code": "2420",
       "name": "新巨",
       "quadrant": "Q2",
       "sector": "高毛利微動開關＋網通／AI 伺服器冗餘電源（高殖利率現金牛）",
-      "intradayPrice": 48.1,
-      "dayChangePct": -2.24,
+      "intradayPrice": 47.95,
+      "dayChangePct": -2.54,
       "ma20": 48.95,
       "ma50": 52.03,
       "ma200": 55.17,
-      "vsMa20Pct": -1.74,
-      "vsMa200Pct": -12.81,
+      "vsMa20Pct": -2.04,
+      "vsMa200Pct": -13.09,
       "defenseStop": 45.8,
       "resistanceOrTrim": 49.4,
+      "badge": "⚠️ 盤中偏弱・緊盯防守價",
+      "advice": "盤中走弱 -2.54%（47.95），仍壓在月線 48.95 下方，緊守 45.8 不盲目低接。",
+      "priority": 3
+    },
+    {
+      "symbol": "8422.TW",
+      "code": "8422",
+      "name": "可寧衛",
+      "quadrant": "Q3",
+      "sector": "台灣有害事業廢棄物處理龍頭（面額分割後高息防禦股）",
+      "intradayPrice": 21.55,
+      "dayChangePct": -2.05,
+      "ma20": 22.33,
+      "ma50": 24.07,
+      "ma200": 27.17,
+      "vsMa20Pct": -3.49,
+      "vsMa200Pct": -20.68,
+      "defenseStop": 20.5,
+      "resistanceOrTrim": 22.8,
       "badge": "🔵 月線下整理・守前低觀望",
-      "advice": "現價 48.1（-2.24%），位於月線 48.95 下方（-1.74%），守穩 45.8 續觀察反彈至 49.4 表現。",
+      "advice": "現價 21.55（-2.05%），位於月線 22.33 下方（-3.49%），守穩 20.5 續觀察反彈至 22.8 表現。",
       "priority": 4
     }
   ],
@@ -807,8 +807,22 @@
   ],
   "scanHistoryToday": {
     "date": "2026-12-07",
-    "totalRuns": 9,
+    "totalRuns": 10,
     "runs": [
+      {
+        "time": "12:00:12",
+        "label": "🔎 台股盤中 20m 巡檢撮合 (12:00)",
+        "twiiPrice": 39358.13,
+        "twiiChangePct": -3.92,
+        "navTwd": 1020370,
+        "alphaPct": 2.34,
+        "quotesChecked": 42,
+        "tradesCount": 0,
+        "activeBossSignals": 9,
+        "newBossSignals": 0,
+        "tgPushed": false,
+        "note": "✅ 巡檢 42 檔報價正常｜無新增訊號（靜默更新網頁，不洗版 TG）"
+      },
       {
         "time": "11:40:10",
         "label": "🔎 台股盤中 20m 巡檢撮合 (11:40)",
