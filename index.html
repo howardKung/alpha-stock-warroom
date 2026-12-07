@@ -1369,6 +1369,13 @@
 
       let totCost = 0;
       let totMv = 0;
+      const extBadgeHtml = (b) => {
+        if (b.extPrice === null || b.extPrice === undefined || !b.extSession) return "";
+        const lbl = ({ PRE: "盤前", POST: "盤後", OVERNIGHT: "夜盤" })[b.extSession] || b.extSession;
+        const eCls = Number(b.extChangePct || 0) >= 0 ? "pos" : "neg";
+        return `<div style="font-size:10.5px; color:#38bdf8; margin-top:2px;">${lbl} $${Number(b.extPrice).toFixed(2)} (<span class="${eCls}">${fmtPct(Number(b.extChangePct || 0))}</span>)</div>`;
+      };
+
       const merged = usItems.map(it => {
         const live = advMap.get(it.symbol) || {};
         const px = Number(live.intradayPrice ?? it.lastPrice ?? 0);
@@ -1395,6 +1402,9 @@
           shares,
           px,
           chg,
+          extPrice: live.extPrice ?? null,
+          extChangePct: live.extChangePct ?? null,
+          extSession: live.extSession ?? null,
           pnlUsd,
           pnlPct,
           ma20,
@@ -1463,6 +1473,7 @@
             <td class="num" style="white-space:nowrap;">
               <strong style="font-size:14px;">$${b.px ? b.px.toFixed(2) : "--"}</strong>
               <div class="${chgCls}" style="font-size:11.5px;">${b.chg !== null ? fmtPct(b.chg) : "--"}</div>
+              ${extBadgeHtml(b)}
               <div class="prog-wrap" title="左端防守死線 ➔ 右端減碼/停利觀察價" style="margin-top:4px; background:#1e293b;">
                 <div class="prog-bar" style="width:${posPct}%; background:linear-gradient(90deg, #ef4444, #f59e0b, #10b981);"></div>
               </div>
@@ -1502,7 +1513,7 @@
               </div>
               <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${escHtml(b.sector)}</div>
               <div style="font-family:ui-monospace, monospace; font-size:12px; margin-bottom:8px; background:#0b1220; padding:6px 10px; border-radius:6px;">
-                現價 <strong>$${b.px ? b.px.toFixed(2) : "--"}</strong> (<span class="${chgCls}">${b.chg !== null ? fmtPct(b.chg) : "--"}</span>) ｜
+                現價 <strong>$${b.px ? b.px.toFixed(2) : "--"}</strong> (<span class="${chgCls}">${b.chg !== null ? fmtPct(b.chg) : "--"}</span>)${b.extPrice != null && b.extSession ? ` · <span style="color:#38bdf8;">${({PRE:"盤前",POST:"盤後",OVERNIGHT:"夜盤"})[b.extSession] || b.extSession} $${Number(b.extPrice).toFixed(2)} (${fmtPct(Number(b.extChangePct || 0))})</span>` : ""} ｜
                 成本 <strong>$${b.cost}</strong> × ${b.shares}股 (<span class="${pnlCls}">${b.pnlUsd >= 0 ? "+" : "-"}$${Math.abs(b.pnlUsd).toFixed(0)} / ${fmtPct(b.pnlPct)}</span>)<br/>
                 20MA ${b.ma20} ｜ 50MA ${b.ma50} ｜ 200MA ${b.ma200 || "--"}
               </div>
@@ -1622,6 +1633,17 @@
       const lastTimeOnly = String(pulse.updatedAt || "--").replace(" (台灣時間)", "");
 
       if (hbEl) {
+        const ob = (pulse.marketPulse && pulse.marketPulse.usOvernightBar) || [];
+        const obHtml = ob.length ? `
+          <div class="bench-pill">
+            <div class="bench-pill-label">🇺🇸 美股官方延長／夜盤風向</div>
+            <div class="bench-pill-val" style="color:#7dd3fc; font-size:12px;">
+              ${ob.map(x => {
+                const lbl = ({PRE:"盤前",POST:"盤後",OVERNIGHT:"夜盤"})[x.extSession] || x.extSession;
+                return `${escHtml(x.symbol)} $${Number(x.extPrice).toFixed(2)} (${fmtPct(Number(x.extChangePct || 0))} ${lbl})`;
+              }).join(" ｜ ")}
+            </div>
+          </div>` : "";
         hbEl.innerHTML = `
           <div class="bench-pill">
             <div class="bench-pill-label">⚙️ 20分鐘盯盤引擎狀態</div>
@@ -1639,6 +1661,7 @@
             <div class="bench-pill-label">📡 今日已巡檢趟數 / 買賣訊號</div>
             <div class="bench-pill-val" style="color:var(--gold); font-size:13px;">第 ${totalRuns} 趟 ｜ ${signals.length} 筆建議</div>
           </div>
+          ${obHtml}
         `;
       }
 

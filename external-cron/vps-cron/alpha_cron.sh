@@ -178,9 +178,9 @@ run_tick() {
     dispatch "RPG Office US Close Sync (16:35 ET / ${hhmm} TWT)" "$OFFICE_REPO" "daily_office_sync.yml" '{"slot":"us","trigger_source":"external_cron"}'
   fi
 
-  # 5. 二部每週兩次（週三、週日 20:00 TWT）台美股 25 檔均線重算（0 AI 額度）
-  if [[ ("$dow" == "Wed" || "$dow" == "Sun") && "$hhmm" == "20:00" ]]; then
-    dispatch "Semi-Weekly Boss 25-Stock Re-Audit (${dow} 20:00 TWT)" "$WARROOM_REPO" "boss_semiweekly_reaudit.yml" '{"trigger_source":"external_cron"}'
+  # 5. 二部每週兩次（週三、週日 19:45 TWT，提前 20 分鐘避開 20:05 agy AI 重審競爭）台美股均線重算（0 AI 額度）
+  if [[ ("$dow" == "Wed" || "$dow" == "Sun") && "$hhmm" == "19:45" ]]; then
+    dispatch "Semi-Weekly Boss 25-Stock & Themes Re-Audit (${dow} 19:45 TWT)" "$WARROOM_REPO" "boss_semiweekly_reaudit.yml" '{"trigger_source":"external_cron"}'
   fi
 
   # 6. 二部每週兩次（週三、週日 20:05 TWT）喚醒 agy CLI 執行深度 AI 財報／籌碼／選股重審（背景非阻塞執行）

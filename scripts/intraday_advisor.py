@@ -518,6 +518,7 @@ def evaluate_boss_watchlist(boss_items: list[dict], quotes: dict, session_code: 
             "symbol": sym,
             "code": item.get("code", sym.split(".")[0]),
             "name": item["name"],
+            "quadrant": item.get("quadrant", ""),
             "sector": item.get("sector", ""),
             "intradayPrice": px,
             "dayChangePct": chg,
@@ -587,13 +588,13 @@ def extract_boss_actionable_signals(
             ma20 = b["ma20"]
             resist = b["resistanceOrTrim"]
             defense = b["defenseStop"]
-            # Special leader pullback buy-zone check on Q1 leader (e.g., 8112 至上 holding 0%~+1.8% above rising 20MA)
-            if b["code"] == "8112" and ma20 > 0 and ma20 <= px <= round(ma20 * 1.018, 2):
+            # Dynamic Q1 leader pullback buy-zone check (holding 0%~+1.8% above 20MA)
+            if b.get("quadrant") == "Q1" and ma20 > 0 and ma20 <= px <= round(ma20 * 1.018, 2):
                 signals.append({
                     "key": f"BOSS:{b['code']}:PULLBACK_ADD",
                     "type": "🟢 強勢股回測月線買點",
                     "title": f"{b['code']} {b['name']} 現價 {px}（緊貼月線支撐 {ma20}）",
-                    "detail": f"全倉唯一多頭領頭羊盤中量縮回測月線 {ma20} 有守，若想換股集中火力可留意低接，防守設 {defense}。",
+                    "detail": f"Q1 領頭羊盤中量縮回測月線 {ma20} 有守，留意右側低接，防守設 {defense}。",
                 })
             elif defense and px <= defense:
                 signals.append({
@@ -609,7 +610,7 @@ def extract_boss_actionable_signals(
                     "title": f"{b['code']} {b['name']} 現價 {px} 觸及觀察區 {resist}",
                     "detail": b["advice"],
                 })
-            elif defense and round(((px - defense) / px) * 100, 2) <= 2.2:
+            elif defense and px > 0 and round(((px - defense) / px) * 100, 2) <= 2.2:
                 signals.append({
                     "key": f"BOSS:{b['code']}:NEAR_DEFENSE",
                     "type": "🟠 持股貼近防守底線",
@@ -617,7 +618,7 @@ def extract_boss_actionable_signals(
                     "detail": b["advice"],
                 })
 
-    # 3. Đại Boss's 15 US Holdings: Intraday Defense-Stop or Trim-at-Resistance Alerts during US market hours
+    # 3. Đại Boss's 15 US Holdings: Intraday Defense-Stop, Near-Defense, or Trim-at-Resistance Alerts during US market hours
     if (us_open or is_manual_override) and boss_us_advices:
         for b in boss_us_advices:
             px = b["intradayPrice"]
@@ -635,6 +636,13 @@ def extract_boss_actionable_signals(
                     "key": f"BOSS_US:{b['code']}:TRIM_ZONE",
                     "type": "💰 美股達反彈減碼／觀察區",
                     "title": f"{b['code']} ({b['name']}) 現價 {px} 觸及目標/壓力區 {resist}",
+                    "detail": b["advice"],
+                })
+            elif defense and px > 0 and round(((px - defense) / px) * 100, 2) <= 2.2:
+                signals.append({
+                    "key": f"BOSS_US:{b['code']}:NEAR_DEFENSE",
+                    "type": "🟠 美股貼近防守底線",
+                    "title": f"{b['code']} ({b['name']}) 現價 {px}（逼近防守死線 {defense}）",
                     "detail": b["advice"],
                 })
 

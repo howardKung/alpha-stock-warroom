@@ -106,61 +106,73 @@ def get_active_market(now_tw: datetime) -> str:
     return "OFF"
 
 
+def is_near_scheduled_reaudit(now_tw: datetime) -> bool:
+    """True during the 12h lead-up to Wed/Sun 20:05 scheduled AI re-audit (08:00~20:15 TWT)."""
+    hm = now_tw.hour * 60 + now_tw.minute
+    return now_tw.weekday() in (2, 6) and (8 * 60 <= hm <= 20 * 60 + 15)
+
+
+CATASTROPHIC_CATEGORIES = ("NEWS_BLACKSWAN", "INDEX_SPX", "INDEX_SOX", "INDEX_TWII", "CRYPTO_BTC")
+
+
 def evaluate_all_conditions(now_tw: datetime, ignore_age: bool = False) -> tuple[list[tuple[str, str]], dict]:
     """Returns ([(category_key, description), ...], telemetry_dict)."""
     active_mkt = get_active_market(now_tw)
     us_sess = get_us_session(now_tw)
+    is_weekend = active_mkt == "WEEKEND"
     hits: list[tuple[str, str]] = []
-    tele: dict = {"activeMarket": active_mkt, "usSession": us_sess, "quotes": {}, "extQuotes": {}}
+    tele: dict = {"activeMarket": active_mkt, "usSession": us_sess, "suppressedPreScheduled": False, "quotes": {}, "extQuotes": {}}
 
     def get_q(sym: str) -> dict | None:
         if sym not in tele["quotes"]:
             tele["quotes"][sym] = fetch_quote_and_ma20(sym)
         return tele["quotes"][sym]
 
-    # 1. Macro Shock (TNX / VIX / Indices)
-    tnx = get_q("^TNX")
-    if tnx and ((tnx["price"] >= 5.00 and tnx["chg"] >= 0.8) or tnx["price"] >= 5.15):
-        hits.append(("MACRO_TNX", f"美債10Y破5%殺估值({tnx['price']}%, {tnx['chg']:+.1f}%)"))
+    # When traditional equity markets are closed all weekend, evaluate ONLY 24/7 BTC & Black-Swan News!
+    if not is_weekend:
+        # 1. Macro Shock (TNX / VIX / Indices)
+        tnx = get_q("^TNX")
+        if tnx and ((tnx["price"] >= 5.00 and tnx["chg"] >= 0.8) or tnx["price"] >= 5.15):
+            hits.append(("MACRO_TNX", f"美債10Y破5%殺估值({tnx['price']}%, {tnx['chg']:+.1f}%)"))
 
-    vix = get_q("^VIX")
-    if vix and (vix["price"] >= 25.0 or vix["chg"] >= 15.0):
-        hits.append(("MACRO_VIX", f"VIX恐慌飆升({vix['price']}, {vix['chg']:+.1f}%)"))
+        vix = get_q("^VIX")
+        if vix and (vix["price"] >= 25.0 or vix["chg"] >= 15.0):
+            hits.append(("MACRO_VIX", f"VIX恐慌飆升({vix['price']}, {vix['chg']:+.1f}%)"))
 
-    if active_mkt in ("US", "US_EXT", "OFF"):
-        spx = get_q("^GSPC")
-        if spx and spx["chg"] <= -2.2:
-            hits.append(("INDEX_SPX", f"S&P500重挫({spx['chg']:+.1f}%)"))
-        sox = get_q("^SOX")
-        if sox and sox["chg"] <= -4.0:
-            hits.append(("INDEX_SOX", f"費半暴跌({sox['chg']:+.1f}%)"))
+        if active_mkt in ("US", "US_EXT", "OFF"):
+            spx = get_q("^GSPC")
+            if spx and spx["chg"] <= -2.2:
+                hits.append(("INDEX_SPX", f"S&P500重挫({spx['chg']:+.1f}%)"))
+            sox = get_q("^SOX")
+            if sox and sox["chg"] <= -4.0:
+                hits.append(("INDEX_SOX", f"費半暴跌({sox['chg']:+.1f}%)"))
 
-    if active_mkt == "TW":
-        twii = get_q("^TWII")
-        if twii and twii["chg"] <= -2.5:
-            hits.append(("INDEX_TWII", f"台股加權急殺({twii['chg']:+.1f}%)"))
+        if active_mkt == "TW":
+            twii = get_q("^TWII")
+            if twii and twii["chg"] <= -2.5:
+                hits.append(("INDEX_TWII", f"台股加權急殺({twii['chg']:+.1f}%)"))
 
-    # 2. Core Bellwether Shock (only check active market bellwethers)
-    bellwethers = [("2449.TW", "2449京元電"), ("8112.TW", "8112至上")] if active_mkt == "TW" else (
-        [("NVDA", "NVDA")] if active_mkt == "US" else []
-    )
-    for sym, label in bellwethers:
-        q = get_q(sym)
-        if q and q["chg"] <= -6.0:
-            hits.append((f"CORE_{sym}", f"核心股{label}急殺({q['price']}, {q['chg']:+.1f}%)"))
+        # 2. Core Bellwether Shock (only check active market bellwethers)
+        bellwethers = [("2449.TW", "2449京元電"), ("8112.TW", "8112至上")] if active_mkt == "TW" else (
+            [("NVDA", "NVDA")] if active_mkt == "US" else []
+        )
+        for sym, label in bellwethers:
+            q = get_q(sym)
+            if q and q["chg"] <= -6.0:
+                hits.append((f"CORE_{sym}", f"核心股{label}急殺({q['price']}, {q['chg']:+.1f}%)"))
 
-    # 3. FX & War Commodity Black Swan
-    fx = get_q("TWD=X")
-    if fx and ((fx["price"] >= 33.20 and fx["chg"] >= 0.35) or fx["chg"] >= 0.8):
-        hits.append(("FX_TWD", f"台幣急貶外資撤出風險({fx['price']}, {fx['chg']:+.2f}%)"))
+        # 3. FX & War Commodity Black Swan
+        fx = get_q("TWD=X")
+        if fx and ((fx["price"] >= 33.20 and fx["chg"] >= 0.35) or fx["chg"] >= 0.8):
+            hits.append(("FX_TWD", f"台幣急貶外資撤出風險({fx['price']}, {fx['chg']:+.2f}%)"))
 
-    oil = get_q("CL=F")
-    if oil and oil["chg"] >= 5.0:
-        hits.append(("WAR_OIL", f"國際原油暴漲({oil['price']}, {oil['chg']:+.1f}%)"))
+        oil = get_q("CL=F")
+        if oil and oil["chg"] >= 5.0:
+            hits.append(("WAR_OIL", f"國際原油暴漲({oil['price']}, {oil['chg']:+.1f}%)"))
 
-    gold = get_q("GC=F")
-    if gold and gold["chg"] >= 2.5:
-        hits.append(("WAR_GOLD", f"避險黃金大漲({gold['price']}, {gold['chg']:+.1f}%)"))
+        gold = get_q("GC=F")
+        if gold and gold["chg"] >= 2.5:
+            hits.append(("WAR_GOLD", f"避險黃金大漲({gold['price']}, {gold['chg']:+.1f}%)"))
 
     # 4. Weekend / 24-7 Crypto Liquidity Canary (BTC <= -7%)
     btc = get_q("BTC-USD")
@@ -173,7 +185,7 @@ def evaluate_all_conditions(now_tw: datetime, ignore_age: bool = False) -> tuple
     age_sec = (time.time() - updated_ms / 1000.0) if updated_ms > 0 else 999999
     tele["pulseAgeSec"] = int(age_sec)
 
-    if age_sec <= 3 * 3600 and active_mkt in ("TW", "US"):
+    if not is_weekend and age_sec <= 3 * 3600 and active_mkt in ("TW", "US"):
         adv_list = (pulse.get("bossWatchAdvices") if active_mkt == "TW" else pulse.get("bossUsWatchAdvices")) or []
         breached = [
             b["code"] for b in adv_list
@@ -193,7 +205,7 @@ def evaluate_all_conditions(now_tw: datetime, ignore_age: bool = False) -> tuple
     # Paper Fund single-day drawdown <= -2.5%
     pf = load_json_safe(ROOT / "portfolio.json")
     latest_rep = (pf.get("dailyReports") or [{}])[0]
-    if latest_rep.get("date") == now_tw.strftime("%Y-%m-%d") and float(latest_rep.get("dailyChangePct") or 0) <= -2.5:
+    if not is_weekend and latest_rep.get("date") == now_tw.strftime("%Y-%m-%d") and float(latest_rep.get("dailyChangePct") or 0) <= -2.5:
         hits.append(("PAPER_DD", f"模擬倉單日回撤超標({float(latest_rep['dailyChangePct']):+.2f}%)"))
 
     # 6. Black-Swan News Keyword Radar (require >= 2 distinct headlines in fresh news_feed.json)
@@ -210,18 +222,19 @@ def evaluate_all_conditions(now_tw: datetime, ignore_age: bool = False) -> tuple
         hits.append(("NEWS_BLACKSWAN", f"重大黑天鵝新聞共振({len(matched_titles)}則: {matched_titles[0][:24]}...)"))
 
     # 7. Positive Theme Breakout Radar (Quantum / Physical AI Robotics, anti-FOMO bias <= 12%)
-    breakouts = []
-    for sym, label, trig_px, mkt in THEME_BREAKOUT_WATCH:
-        if active_mkt in ("TW", "US") and mkt != active_mkt:
-            continue
-        q = get_q(sym)
-        if q and q["price"] >= trig_px and q["chg"] >= 2.5 and q["bias20"] <= 12.0:
-            breakouts.append(f"{label}@{q['price']}(+{q['chg']}%,乖離+{q['bias20']}%)")
-    if breakouts:
-        hits.append((f"THEME_BREAKOUT_{active_mkt}", f"量子/機器人健康突破({', '.join(breakouts[:2])})"))
+    if not is_weekend:
+        breakouts = []
+        for sym, label, trig_px, mkt in THEME_BREAKOUT_WATCH:
+            if active_mkt in ("TW", "US") and mkt != active_mkt:
+                continue
+            q = get_q(sym)
+            if q and q["price"] >= trig_px and q["chg"] >= 2.5 and q["bias20"] <= 12.0:
+                breakouts.append(f"{label}@{q['price']}(+{q['chg']}%,乖離+{q['bias20']}%)")
+        if breakouts:
+            hits.append((f"THEME_BREAKOUT_{active_mkt}", f"量子/機器人健康突破({', '.join(breakouts[:2])})"))
 
     # 8. US Extended / Overnight High-Threshold Shock Guard (NVDA / QQQ)
-    if us_sess in ("PRE", "POST", "OVERNIGHT") or ignore_age:
+    if (us_sess in ("PRE", "POST", "OVERNIGHT") and not is_weekend) or ignore_age:
         now_epoch = int(time.time())
         for ext_sym, base_thresh, qqq_thresh in (("NVDA", -6.0, None), ("QQQ", None, -2.5)):
             dq = fetch_dual_quote(ext_sym)
@@ -244,6 +257,13 @@ def evaluate_all_conditions(now_tw: datetime, ignore_age: bool = False) -> tuple
                     hits.append((f"EXT_{ext_sym}", f"NVDA{sess_zh}重挫({ext_px}, {ext_chg_f:+.1f}%)"))
             elif ext_sym == "QQQ" and qqq_thresh is not None and ext_chg_f <= qqq_thresh:
                 hits.append((f"EXT_{ext_sym}", f"QQQ{sess_zh}急殺({ext_px}, {ext_chg_f:+.1f}%)"))
+
+    # Suppress non-catastrophic alerts within 12h before scheduled Wed/Sun 20:05 AI re-audit
+    if is_near_scheduled_reaudit(now_tw) and not ignore_age:
+        non_cat = [h for h in hits if h[0] not in CATASTROPHIC_CATEGORIES]
+        if non_cat:
+            tele["suppressedPreScheduled"] = True
+        hits = [h for h in hits if h[0] in CATASTROPHIC_CATEGORIES]
 
     return hits, tele
 

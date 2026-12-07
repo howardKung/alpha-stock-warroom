@@ -186,13 +186,9 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
             lines.append(f"• <b>{html.escape(o['symbol'])} {html.escape(o['name'])}</b>：{cond}（目標 {o['targetPrice']} / 停損 {o['stopLoss']}）")
 
     if not is_us:
-        lines.extend([
-            "",
-            "<b>👑 大 Boss 台股 10 檔盤前重點價位提醒</b>",
-            "• <code>8112 至上</code>：守月線 77.63 強勢續抱（挑戰 81.2~84.5 季年線）",
-            "• <code>8110 華東 / 2329 華泰</code>：反彈摸月線 33.8~35.0 優先減半抽資；嚴守 28.5 / 29.5",
-            "• <code>1527 鑽全</code>：緊盯 26.0~26.4 防守底線；反彈 28.5~29.2 撤退",
-        ])
+        tw_lines = build_boss_tw_premarket_lines()
+        if tw_lines:
+            lines.extend(["", *tw_lines])
         div1 = load_json(ROOT / "div1_traffic.json")
         if div1.get("apify"):
             ap = div1["apify"]
@@ -215,6 +211,58 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
         f'🔗 <a href="{WARROOM_URL}?tab={"boss-us" if is_us else "boss"}">開啟戰情網 ＆ 持股損益面板 ↗</a>',
     ])
     return "\n".join(lines)
+
+
+def build_boss_tw_premarket_lines() -> list[str]:
+    boss_cfg = load_json(BOSS_WATCH_PATH)
+    items = boss_cfg.get("items") or []
+    if not items:
+        return []
+    ranked = []
+    for it in items:
+        px = float(it.get("lastPrice") or 0.0)
+        ma20 = float(it.get("ma20") or 0.0)
+        defense = float(it.get("defenseStop") or 0.0)
+        trim = float(it.get("resistanceOrTrim") or 0.0)
+        quad = str(it.get("quadrant") or "")
+        dist_def_pct = ((px - defense) / px * 100.0) if (px > 0 and defense > 0) else 99.0
+        dist_trim_pct = ((trim - px) / px * 100.0) if (px > 0 and trim > 0) else 99.0
+
+        if defense > 0 and px <= defense:
+            prio, tag = 0, "🚨破防"
+        elif dist_def_pct <= 3.5:
+            prio, tag = 1, f"⚠️近死線{dist_def_pct:.1f}%"
+        elif trim > 0 and px >= trim * 0.985:
+            prio, tag = 1, "💰達減碼區"
+        elif quad == "Q1":
+            prio, tag = 2, "🟢Q1領頭"
+        elif dist_trim_pct <= 4.0:
+            prio, tag = 3, "⚡近月線反壓"
+        else:
+            prio, tag = 4, f"守{defense}"
+
+        ranked.append((prio, dist_def_pct, {
+            "code": it.get("code", ""),
+            "name": it.get("name", ""),
+            "px": px,
+            "ma20": ma20,
+            "defense": defense,
+            "trim": trim,
+            "tag": tag,
+        }))
+
+    ranked.sort(key=lambda x: (x[0], x[1]))
+    out = ["<b>👑 大 Boss 台股 10 檔盤前動態重點價位</b>"]
+    for _, _, r in ranked[:5]:
+        out.append(
+            f"• <code>{html.escape(str(r['code']))} {html.escape(str(r['name']))}</code> "
+            f"現<code>{r['px']}</code> (月<code>{r['ma20']}</code>) ➔ <b>{html.escape(r['tag'])}</b> "
+            f"[守<code>{r['defense']}</code>/壓<code>{r['trim']}</code>]"
+        )
+    if len(ranked) > 5:
+        rest = "、".join(f"{r['code']}{r['name']}({r['px']})" for _, _, r in ranked[5:])
+        out.append(f"• 其餘 5 檔：<code>{html.escape(rest)}</code>")
+    return out
 
 
 def build_boss_us_summary_lines(
@@ -454,10 +502,11 @@ def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "po
                 summary_codes = "、".join(f"{x.get('code', '')}{x.get('name', '')}" for x in boss_items[:5])
                 lines.extend(["", f"<b>👑【大 Boss 台股 10 檔收盤強弱快篩】</b>", f"• 常態監測中：{html.escape(summary_codes)} 等 10 檔（詳見戰情網專屬頁籤）"])
 
-    lines.extend(["", f'🔗 <a href="{WARROOM_URL}?tab=boss">查看完整持倉損益與戰情網 ↗</a>'])
+    tab_slug = "boss-us" if mode == "post_us" else "boss"
+    lines.extend(["", f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">查看完整持倉損益與戰情網 ↗</a>'])
     msg = "\n".join(lines)
     if len(msg) > 3750:
-        msg = msg[:3700] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab=boss">查看戰情網 ↗</a>'
+        msg = msg[:3700] + "\n...\n" + f'🔗 <a href="{WARROOM_URL}?tab={tab_slug}">查看戰情網 ↗</a>'
     return msg
 
 

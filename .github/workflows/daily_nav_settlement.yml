@@ -35,8 +35,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run mark-to-market & closing settlement
-        run: python3 scripts/daily_settle.py
+      - name: Run market-scoped closing settlement (Post-Market only; skip on Pre-Market)
+        if: inputs.mode == 'post_tw' || inputs.mode == 'post_us' || inputs.mode == 'auto' || inputs.mode == ''
+        run: |
+          MKT="all"
+          if [ "${{ inputs.mode }}" = "post_tw" ]; then MKT="tw"; fi
+          if [ "${{ inputs.mode }}" = "post_us" ]; then MKT="us"; fi
+          python3 scripts/daily_settle.py --market "$MKT"
 
       - name: Refresh global news & social sentiment radar
         run: python3 scripts/fetch_news_social.py

@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """
 Daily Automated NAV Settlement & Rule Execution Engine for Alpha Stock Division's
-NT$1,000,000 Paper-Trading Desk.
-Runs via GitHub Actions every weekday ($0 cost, 0 AI quota needed):
-1. Fetches real closing prices & USD/TWD FX from Yahoo Finance.
-2. Enforces automatic Stop-Loss and Target Take-Profit rules (with realistic TW/US fees & taxes).
-3. Triggers pending right-side conditional buy orders when price conditions are met & cash allows.
-4. Updates portfolio.json and generates daily-reports/YYYY-MM-DD.md.
+NT$1,000,000 Paper-Trading Desk (`daily_settle.py`).
+Runs strictly on market-close slots (`post_tw --market tw`, `post_us --market us`) ($0, 0 AI quota):
+1. Fetches official prices (`regularMarketPrice` first, never overnight cached daily bar rollbacks).
+2. Market-scoped SL/TP & conditional order matching (with CRO macro & anti-FOMO 20MA bias <= 15% gates).
+3. Uses US ET trading date when `--market us` settles Sat 05:30 TWT (= Fri US close).
+4. Updates `portfolio.json` and writes `daily-reports/YYYY-MM-DD.md`.
 """
 
+import argparse
 import json
+import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import datetime
 from pathlib import Path
+
+try:
+    from us_market_clock import TZ_ET, TZ_TW
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from us_market_clock import TZ_ET, TZ_TW
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTFOLIO_PATH = ROOT / "portfolio.json"
@@ -25,16 +33,44 @@ TW_ETF_TAX_RATE = 0.001
 US_FRICTION_RATE = 0.001
 
 
-def fetch_latest_price(symbol: str) -> float | None:
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=5d&interval=1d"
+def fetch_price_and_ma20(symbol: str) -> tuple[float | None, float | None]:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=2mo&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
-            d = json.loads(r.read().decode())
-        closes = [c for c in d["chart"]["result"][0]["indicators"]["quote"][0]["close"] if c is not None]
-        return round(float(closes[-1]), 2) if closes else None
+            d = json.loads(r.read().decode("utf-8"))
+        res = d["chart"]["result"][0]
+        meta = res.get("meta", {})
+        closes = [float(c) for c in (res["indicators"]["quote"][0].get("close") or []) if c is not None]
+
+        reg_px = meta.get("regularMarketPrice")
+        if reg_px is not None and float(reg_px) > 0:
+            px = round(float(reg_px), 2)
+        elif closes:
+            px = round(float(closes[-1]), 2)
+        else:
+            return None, None
+
+        ma20 = round(sum(closes[-20:]) / min(20, len(closes)), 2) if closes else px
+        return px, ma20
     except Exception:
-        return None
+        return None, None
+
+
+def fetch_latest_price(symbol: str) -> float | None:
+    px, _ = fetch_price_and_ma20(symbol)
+    return px
+
+
+def market_matches(mkt: str, scope: str) -> bool:
+    if scope == "all":
+        return True
+    m = str(mkt or "").upper()
+    if scope == "tw":
+        return m.startswith("TW")
+    if scope == "us":
+        return m.startswith("US")
+    return True
 
 
 def calc_sell_proceeds_twd(pos: dict, exit_price: float, fx: float) -> tuple[int, int]:
@@ -57,58 +93,65 @@ def calc_buy_cost_twd(market: str, shares: int, price: float, fx: float) -> tupl
     return round(gross_twd) + fee_int, fee_int
 
 
-def main() -> None:
-    DAILY_DIR.mkdir(parents=True, exist_ok=True)
-    pf = json.loads(PORTFOLIO_PATH.read_text(encoding="utf-8"))
-    tz_tw = timezone(timedelta(hours=8))
-    now_tw = datetime.now(tz_tw)
-    today_str = now_tw.strftime("%Y-%m-%d")
+def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = None, dry_run: bool = False) -> dict:
+    if now_tw is None:
+        now_tw = datetime.now(TZ_TW)
+    settlement_date = (
+        now_tw.astimezone(TZ_ET).strftime("%Y-%m-%d")
+        if scope == "us"
+        else now_tw.strftime("%Y-%m-%d")
+    )
     ts_str = now_tw.strftime("%Y-%m-%d %H:%M:%S (台灣時間)")
 
     fx = fetch_latest_price("TWD=X") or pf.get("fxUsdTwd", 32.94)
+    twii_px = fetch_latest_price("^TWII") or 0.0
+    vix_px = fetch_latest_price("^VIX") or 0.0
+    tnx_px = fetch_latest_price("^TNX") or 0.0
     pf["fxUsdTwd"] = fx
-    curve_today_label = f"{today_str} (收盤)"
-    prior_curves = [c for c in pf.get("equityCurve", []) if c.get("date") != curve_today_label]
-    prev_nav = prior_curves[-1]["navTwd"] if prior_curves else pf["initialCapitalTwd"]
-    actions = []
 
-    # 1. Update open positions & check Stop-Loss / Target Take-Profit
+    curve_today_label = f"{settlement_date} (收盤)"
+    prior_curves = [c for c in pf.get("equityCurve", []) if str(c.get("date", "")) < curve_today_label]
+    prev_nav = prior_curves[-1]["navTwd"] if prior_curves else pf["initialCapitalTwd"]
+    actions: list[str] = []
+
+    # 1. Update positions (fetch & evaluate SL/TP ONLY for scoped market)
     remaining_positions = []
     for pos in pf["positions"]:
-        px = fetch_latest_price(pos["symbol"])
-        if px is not None:
-            pos["currentPrice"] = px
-        else:
-            px = pos["currentPrice"]
+        in_scope = market_matches(pos.get("market", ""), scope)
+        if in_scope:
+            fetched_px = fetch_latest_price(pos["symbol"])
+            if fetched_px is not None:
+                pos["currentPrice"] = fetched_px
+            px = float(pos["currentPrice"])
 
-        # Check Stop-Loss
-        if px <= pos["stopLoss"]:
-            proceeds, fee = calc_sell_proceeds_twd(pos, px, fx)
-            pnl = proceeds - pos["costBasisTwd"]
-            pf["summary"]["cashTwd"] += proceeds
-            pf["summary"]["realizedPnlTwd"] += pnl
-            pf["summary"]["totalFeesPaidTwd"] += fee
-            if pnl >= 0:
+            if px <= pos["stopLoss"]:
+                proceeds, fee = calc_sell_proceeds_twd(pos, px, fx)
+                pnl = proceeds - pos["costBasisTwd"]
+                pf["summary"]["cashTwd"] += proceeds
+                pf["summary"]["realizedPnlTwd"] += pnl
+                pf["summary"]["totalFeesPaidTwd"] += fee
+                if pnl >= 0:
+                    pf["summary"]["winCount"] += 1
+                else:
+                    pf["summary"]["lossCount"] += 1
+                closed = {**pos, "exitDate": settlement_date, "exitPrice": px, "realizedPnlTwd": pnl, "exitReason": "STOP_LOSS"}
+                pf["closedTrades"].insert(0, closed)
+                actions.append(f"🛑【觸發停損出場】賣出 {pos['symbol']} {pos['name']} {pos['shares']}股 @ {px}（已實現損益 NT${pnl:+,}）")
+                continue
+
+            if px >= pos["targetPrice"]:
+                proceeds, fee = calc_sell_proceeds_twd(pos, px, fx)
+                pnl = proceeds - pos["costBasisTwd"]
+                pf["summary"]["cashTwd"] += proceeds
+                pf["summary"]["realizedPnlTwd"] += pnl
+                pf["summary"]["totalFeesPaidTwd"] += fee
                 pf["summary"]["winCount"] += 1
-            else:
-                pf["summary"]["lossCount"] += 1
-            closed = {**pos, "exitDate": today_str, "exitPrice": px, "realizedPnlTwd": pnl, "exitReason": "STOP_LOSS"}
-            pf["closedTrades"].insert(0, closed)
-            actions.append(f"🛑【觸發停損出場】賣出 {pos['symbol']} {pos['name']} {pos['shares']}股 @ {px}（已實現損益 NT${pnl:+,}）")
-            continue
-
-        # Check Target Take-Profit
-        if px >= pos["targetPrice"]:
-            proceeds, fee = calc_sell_proceeds_twd(pos, px, fx)
-            pnl = proceeds - pos["costBasisTwd"]
-            pf["summary"]["cashTwd"] += proceeds
-            pf["summary"]["realizedPnlTwd"] += pnl
-            pf["summary"]["totalFeesPaidTwd"] += fee
-            pf["summary"]["winCount"] += 1
-            closed = {**pos, "exitDate": today_str, "exitPrice": px, "realizedPnlTwd": pnl, "exitReason": "TARGET_HIT"}
-            pf["closedTrades"].insert(0, closed)
-            actions.append(f"🎯【達標停利出場】賣出 {pos['symbol']} {pos['name']} {pos['shares']}股 @ {px}（已實現獲利 NT${pnl:+,}）")
-            continue
+                closed = {**pos, "exitDate": settlement_date, "exitPrice": px, "realizedPnlTwd": pnl, "exitReason": "TARGET_HIT"}
+                pf["closedTrades"].insert(0, closed)
+                actions.append(f"🎯【達標停利出場】賣出 {pos['symbol']} {pos['name']} {pos['shares']}股 @ {px}（已實現獲利 NT${pnl:+,}）")
+                continue
+        else:
+            px = float(pos["currentPrice"])
 
         mkt_val = round(pos["shares"] * px * (fx if pos["currency"] == "USD" else 1.0))
         pos["marketValueTwd"] = mkt_val
@@ -118,24 +161,49 @@ def main() -> None:
 
     pf["positions"] = remaining_positions
 
-    # 2. Check pending conditional orders (with CRO NT$120,000 cash floor & TW AI correlation cap)
+    # 2. Check pending conditional orders (market-scoped + CRO macro & anti-FOMO 20MA bias gates)
     cash_floor = pf.get("cashReserveFloorTwd", 120000)
     still_pending = []
     for po in pf.get("pendingOrders", []):
-        px = fetch_latest_price(po["symbol"])
+        if not market_matches(po.get("market", ""), scope):
+            still_pending.append(po)
+            continue
+
+        px, ma20 = fetch_price_and_ma20(po["symbol"])
         if px is None:
             still_pending.append(po)
             continue
-        triggered = False
-        if po["ruleType"] == "PULLBACK_OR_BREAKOUT":
-            triggered = (px <= po.get("pullbackBuyBelow", -1)) or (px >= po.get("breakoutBuyAbove", 1e12))
-        elif po["ruleType"] == "BREAKOUT_ABOVE":
-            triggered = px >= po.get("breakoutBuyAbove", 1e12)
+
+        pull_lvl = po.get("pullbackBuyBelow")
+        brk_lvl = po.get("breakoutBuyAbove")
+        pull_hit = bool(pull_lvl is not None and px <= float(pull_lvl))
+        brk_hit = bool(brk_lvl is not None and px >= float(brk_lvl))
+
+        if po.get("ruleType") == "PULLBACK_OR_BREAKOUT":
+            triggered = pull_hit or brk_hit
+        else:
+            triggered = brk_hit
+
+        # CRO macro filters (parity with intraday_advisor.py)
+        macro_ok = True
+        sym = po["symbol"]
+        if sym == "3711.TW" and fx >= 32.90:
+            macro_ok = False
+        elif sym == "ANET" and vix_px > 0 and vix_px >= 25.0:
+            macro_ok = False
+        elif sym == "6223.TWO" and twii_px > 0 and twii_px < 40200:
+            macro_ok = False
+
+        # Anti-FOMO guard for breakout entries: block if > +15% above 20MA
+        bias20_pct = ((px - ma20) / ma20) * 100.0 if ma20 and ma20 > 0 else 0.0
+        anti_fomo_ok = True
+        if brk_hit and not pull_hit and bias20_pct > 15.0:
+            anti_fomo_ok = False
 
         tw_count = sum(1 for p in pf["positions"] if p["market"].startswith("TW"))
         is_tw = po["market"].startswith("TW")
 
-        if triggered:
+        if triggered and macro_ok and anti_fomo_ok:
             cost_twd, fee = calc_buy_cost_twd(po["market"], po["shares"], px, fx)
             if is_tw and tw_count >= 6:
                 still_pending.append(po)
@@ -145,12 +213,12 @@ def main() -> None:
                 pf["summary"]["totalFeesPaidTwd"] += fee
                 mkt_val = cost_twd - fee
                 new_pos = {
-                    "id": f"POS-{today_str}-{po['symbol']}",
+                    "id": f"POS-{settlement_date}-{po['symbol']}",
                     "symbol": po["symbol"],
                     "name": po["name"],
                     "market": po["market"],
                     "category": "條件單右側觸發",
-                    "entryDate": today_str,
+                    "entryDate": settlement_date,
                     "shares": po["shares"],
                     "entryPrice": px,
                     "currentPrice": px,
@@ -194,17 +262,30 @@ def main() -> None:
     init_net_0050 = float(bm.get("tw0050InitNetTwd", 998575))
     base_sp500 = float(bm.get("sp500BasePrice", 7182.78))
 
-    px_0050 = fetch_latest_price("0050.TW")
-    if px_0050 is None:
-        px_0050 = next((p["currentPrice"] for p in pf["positions"] if p["symbol"] == "0050.TW"), base_0050)
-    px_sp500 = fetch_latest_price("^GSPC")
-    if px_sp500 is None:
-        prev_sp_ret = float(pf["summary"].get("sp500ReturnPct", 0.0))
-        px_sp500 = base_sp500 * (1.0 + prev_sp_ret / 100.0)
+    if scope in ("all", "tw"):
+        px_0050 = fetch_latest_price("0050.TW")
+        if px_0050 is None:
+            px_0050 = next((float(p["currentPrice"]) for p in pf["positions"] if p["symbol"] == "0050.TW"), base_0050)
+        tw0050_nav_twd = round(init_net_0050 * (px_0050 / base_0050))
+        tw0050_ret_pct = round(((tw0050_nav_twd - init_cap) / init_cap) * 100, 2)
+    else:
+        pos_0050 = next((float(p["currentPrice"]) for p in pf["positions"] if p["symbol"] == "0050.TW"), None)
+        if pos_0050:
+            tw0050_nav_twd = round(init_net_0050 * (pos_0050 / base_0050))
+            tw0050_ret_pct = round(((tw0050_nav_twd - init_cap) / init_cap) * 100, 2)
+        else:
+            tw0050_nav_twd = int(pf["summary"].get("tw0050NavTwd", init_cap))
+            tw0050_ret_pct = float(pf["summary"].get("tw0050ReturnPct", 0.0))
 
-    tw0050_nav_twd = round(init_net_0050 * (px_0050 / base_0050))
-    tw0050_ret_pct = round(((tw0050_nav_twd - init_cap) / init_cap) * 100, 2)
-    sp500_ret_pct = round(((px_sp500 / base_sp500) - 1) * 100, 2)
+    if scope in ("all", "us"):
+        px_sp500 = fetch_latest_price("^GSPC")
+        if px_sp500 is None:
+            prev_sp_ret = float(pf["summary"].get("sp500ReturnPct", 0.0))
+            px_sp500 = base_sp500 * (1.0 + prev_sp_ret / 100.0)
+        sp500_ret_pct = round(((px_sp500 / base_sp500) - 1) * 100, 2)
+    else:
+        sp500_ret_pct = float(pf["summary"].get("sp500ReturnPct", 0.0))
+
     alpha_vs_0050_pct = round(total_ret_pct - tw0050_ret_pct, 2)
 
     pf["lastUpdated"] = ts_str
@@ -219,13 +300,21 @@ def main() -> None:
     pf["summary"]["alphaVs0050Pct"] = alpha_vs_0050_pct
     pf["summary"]["investedRatioPct"] = round((total_mkt_val / nav) * 100, 1) if nav else 0.0
     pf["summary"]["cashRatioPct"] = round((pf["summary"]["cashTwd"] / nav) * 100, 1) if nav else 0.0
+    if tnx_px > 0 and vix_px > 0:
+        pf["summary"]["marketRegime"] = f"10Y美債 {tnx_px:.2f}% × VIX {vix_px:.1f} · 右側分批風控運作中"
 
-    if not actions:
-        actions.append("今日無觸發停損/停利或新條件單，現有 6 檔核心與對沖部位續抱追蹤中。")
+    existing_rep = next((r for r in pf.get("dailyReports", []) if r.get("date") == settlement_date), None)
+    prior_day_actions = (
+        [a for a in existing_rep.get("actions", []) if "無觸發" not in str(a)]
+        if existing_rep
+        else []
+    )
+    combined_actions = list(actions) + [a for a in prior_day_actions if a not in actions]
+    if not combined_actions:
+        combined_actions = [f"今日無觸發停損/停利或新條件單，現有 {len(pf['positions'])} 檔核心與對沖部位續抱追蹤中。"]
 
-    # Update or append today's equityCurve & dailyReport
-    curve_label = f"{today_str} (收盤)"
-    existing_curve = next((c for c in pf["equityCurve"] if c["date"] == curve_label), None)
+    # Update or append trading day's equityCurve & dailyReport
+    existing_curve = next((c for c in pf["equityCurve"] if c["date"] == curve_today_label), None)
     curve_payload = {
         "navTwd": nav,
         "cashTwd": pf["summary"]["cashTwd"],
@@ -236,15 +325,17 @@ def main() -> None:
     }
     if existing_curve:
         existing_curve.update(curve_payload)
+        existing_curve["note"] = combined_actions[0]
     else:
         pf["equityCurve"].append({
-            "date": curve_label,
+            "date": curve_today_label,
             **curve_payload,
-            "note": actions[0],
+            "note": combined_actions[0],
         })
+        pf["equityCurve"].sort(key=lambda c: str(c.get("date", "")))
 
     report_entry = {
-        "date": today_str,
+        "date": settlement_date,
         "navTwd": nav,
         "dailyChangeTwd": daily_chg_twd,
         "dailyChangePct": daily_chg_pct,
@@ -253,31 +344,30 @@ def main() -> None:
         "sp500ReturnPct": sp500_ret_pct,
         "alphaVs0050Pct": alpha_vs_0050_pct,
         "cashTwd": pf["summary"]["cashTwd"],
-        "actions": actions,
+        "actions": combined_actions,
         "commentary": (
-            f"自動收盤結算完成（USD/TWD={fx}）：總淨值 NT${nav:,}（累計報酬 {total_ret_pct:+.2f}%），"
+            f"自動收盤結算完成（market={scope}, USD/TWD={fx}）：總淨值 NT${nav:,}（累計報酬 {total_ret_pct:+.2f}%），"
             f"對決無腦買 0050（{tw0050_ret_pct:+.2f}%）超額報酬 Alpha {alpha_vs_0050_pct:+.2f}%；"
             f"S&P 500 同期 {sp500_ret_pct:+.2f}%；持倉市值 NT${total_mkt_val:,}，現金儲備 NT${pf['summary']['cashTwd']:,}。"
         ),
     }
-    if pf["dailyReports"] and pf["dailyReports"][0]["date"] == today_str and today_str != pf["inceptionDate"]:
-        pf["dailyReports"][0] = report_entry
-    elif not pf["dailyReports"] or pf["dailyReports"][0]["date"] != today_str:
+    if existing_rep and settlement_date != pf["inceptionDate"]:
+        idx = pf["dailyReports"].index(existing_rep)
+        pf["dailyReports"][idx] = report_entry
+    elif not existing_rep:
         pf["dailyReports"].insert(0, report_entry)
+        pf["dailyReports"].sort(key=lambda r: str(r.get("date", "")), reverse=True)
 
-    PORTFOLIO_PATH.write_text(json.dumps(pf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    # Write Daily Markdown Report
     md_lines = [
-        f"# 百萬實盤模擬基金 · 每日投資結算報告（{today_str}）",
-        f"- **結算時間**：`{ts_str}`（Asia/Taipei）",
+        f"# 百萬實盤模擬基金 · 每日投資結算報告（{settlement_date}）",
+        f"- **結算時間**：`{ts_str}`（Asia/Taipei · 市場範圍 `{scope}`）",
         f"- **初始本金**：`NT$1,000,000` ｜ **今日總淨值（NAV）**：**`NT${nav:,}`**（累計 `{total_ret_pct:+.2f}%` / `NT${total_ret_twd:+,}`）",
         f"- **大盤基準對決**：`0050.TW` 無腦買進 `{tw0050_ret_pct:+.2f}%`（淨值 `NT${tw0050_nav_twd:,}`）➔ **超額報酬 Alpha `{alpha_vs_0050_pct:+.2f}%`** ｜ `S&P 500` `{sp500_ret_pct:+.2f}%`",
         f"- **持倉總市值**：`NT${total_mkt_val:,}`（`{pf['summary']['investedRatioPct']}%`） ｜ **機動現金**：`NT${pf['summary']['cashTwd']:,}`（`{pf['summary']['cashRatioPct']}%`）",
         f"- **匯率基準**：`USD/TWD = {fx}`",
         "",
         "## 一、今日交易與風控執行紀錄",
-        *[f"- {a}" for a in actions],
+        *[f"- {a}" for a in combined_actions],
         "",
         "## 二、當前持倉明細（預期結果 vs 實際結果對照）",
         "| 代號 | 名稱 | 股數 | 進場價 | 最新價 | 預期目標價 | 強制停損價 | 市值 (TWD) | 未實現損益 |",
@@ -287,9 +377,40 @@ def main() -> None:
             for p in pf["positions"]
         ],
     ]
-    (DAILY_DIR / f"{today_str}.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
-    print(f"[SETTLED] {today_str} | NAV=NT${nav:,} ({total_ret_pct:+.2f}%) | 0050={tw0050_ret_pct:+.2f}% | Alpha={alpha_vs_0050_pct:+.2f}% | SPX={sp500_ret_pct:+.2f}%")
+
+    if not dry_run:
+        DAILY_DIR.mkdir(parents=True, exist_ok=True)
+        PORTFOLIO_PATH.write_text(json.dumps(pf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (DAILY_DIR / f"{settlement_date}.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+
+    return {
+        "settlementDate": settlement_date,
+        "scope": scope,
+        "navTwd": nav,
+        "totalReturnPct": total_ret_pct,
+        "tw0050ReturnPct": tw0050_ret_pct,
+        "alphaVs0050Pct": alpha_vs_0050_pct,
+        "sp500ReturnPct": sp500_ret_pct,
+        "actions": combined_actions,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Market-scoped Paper Fund Closing Settlement Engine")
+    parser.add_argument("--market", choices=["all", "tw", "us"], default="all")
+    parser.add_argument("--dry-run", action="store_true", help="Compute settlement without modifying files")
+    args = parser.parse_args()
+
+    pf = json.loads(PORTFOLIO_PATH.read_text(encoding="utf-8"))
+    now_tw = datetime.now(TZ_TW)
+    res = settle_portfolio(pf, scope=args.market, now_tw=now_tw, dry_run=args.dry_run)
+    prefix = "[SETTLE-DRY-RUN]" if args.dry_run else "[SETTLED]"
+    print(
+        f"{prefix} {res['settlementDate']} ({res['scope']}) | NAV=NT${res['navTwd']:,} ({res['totalReturnPct']:+.2f}%) | "
+        f"0050={res['tw0050ReturnPct']:+.2f}% | Alpha={res['alphaVs0050Pct']:+.2f}% | SPX={res['sp500ReturnPct']:+.2f}%"
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -177,6 +177,24 @@ def main() -> int:
     tw_rows, tw_alerts, tw_sum = analyze_group(bw.get("items", []), twii["ret1m"])
     us_rows, us_alerts, us_sum = analyze_group(bw.get("usItems", []), spx["ret1m"])
 
+    # Refresh themeWatchlists (Quantum & Physical AI Robotics) live prices & MAs too
+    tw_themes = bw.get("themeWatchlists")
+    if isinstance(tw_themes, dict):
+        theme_cnt = 0
+        for th in tw_themes.get("themes", []):
+            for tk in th.get("tickers", []):
+                st = fetch_1y_stats(tk.get("symbol", ""))
+                if not st:
+                    continue
+                tk["lastPrice"] = st["price"]
+                tk["ma20"] = st["ma20"]
+                tk["ma50"] = st["ma50"]
+                if st["ma200"] > 0:
+                    tk["ma200"] = st["ma200"]
+                theme_cnt += 1
+        if theme_cnt > 0:
+            tw_themes["updatedAt"] = f"{date_str} ({shift_name}均線自動重算)"
+
     bw["updatedAt"] = f"{date_str} ({shift_name}均線自動重算)"
     bw["usUpdatedAt"] = f"{date_str} ({shift_name}均線自動重算)"
 
