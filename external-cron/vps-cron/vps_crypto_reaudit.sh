@@ -53,10 +53,11 @@ build_prompt() {
 
 執行步驟：
 1. 確保本目錄下 crypto-alpha-warroom、alpha-stock-warroom、project-lifeblood-rpg-office 皆為最新 main。
-2. 完整評估本次觸發訊號對現有持倉（PAXG/NEAR/BTC 等）與待命條件單的影響，必要時調整 crypto_portfolio.json 的條件單觸發價、停損或 croVerdict。
-3. 將本次重審報告寫入 crypto-alpha-warroom/daily-reports/crypto-ai-reaudit-YYYY-MM-DD.md，並更新 project-lifeblood-rpg-office/state.json 置頂打卡回報。
-4. Commit 並 Push 至 origin main。
-5. 若環境變數 DISCORD_WEBHOOK_DIV3 已設定，請透過 alpha-stock-warroom/scripts/notify_discord.py 推播精簡結論至 Discord「三部」頻道（channel="div3", persona="cro_guard"）。
+2. 同步讀取 crypto-alpha-warroom/crypto_calibration_log.json（策略復盤校準官近 7~14 天記錄的誤差與 ruleProposals，僅反思並紀錄建議觀察方向，未經大 Boss 指示不得擅自修改基礎風控鐵律）。
+3. 完整評估本次觸發訊號對現有持倉（PAXG/ETH/NEAR/BTC 等）與待命條件單的影響，必要時調整 crypto_portfolio.json 的條件單觸發價、停損或 croVerdict。
+4. 將本次重審報告寫入 crypto-alpha-warroom/daily-reports/crypto-ai-reaudit-YYYY-MM-DD.md（須含「🧭 復盤校準反思」章節），並更新 project-lifeblood-rpg-office/state.json 置頂打卡回報。
+5. Commit 並 Push 至 origin main。
+6. 若環境變數 DISCORD_WEBHOOK_DIV3 已設定，請透過 alpha-stock-warroom/scripts/notify_discord.py 推播精簡結論至 Discord「三部」頻道（channel="div3", persona="cro_guard"）；若有重要復盤校準反思且 DISCORD_WEBHOOK_CALIBRATOR 已設定，亦可同步傳送至 channel="calibrator", persona="calibrator"。
 EOF
 }
 

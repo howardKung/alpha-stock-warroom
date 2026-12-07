@@ -8,9 +8,11 @@ with per-role RPG persona names & custom hosted avatars!
 Channels -> Environment Variables:
   div1    -> DISCORD_WEBHOOK_DIV1     (第一事業部：金流與流量監控)
   div2    -> DISCORD_WEBHOOK_DIV2     (第二事業部：總戰情 / 每週深度體檢)
-  div2_tw -> DISCORD_WEBHOOK_DIV2_TW  (第二事業部：台股盤前 / 盤中 20m / 盤後)
-  div2_us -> DISCORD_WEBHOOK_DIV2_US  (第二事業部：美股盤前 / 盤中 20m / 盤後)
-  div3    -> DISCORD_WEBHOOK_DIV3     (第三事業部：加密貨幣戰情部)
+  div2_tw -> DISCORD_WEBHOOK_DIV2_TW     (第二事業部：台股盤前 / 盤中 20m / 盤後)
+  div2_us -> DISCORD_WEBHOOK_DIV2_US     (第二事業部：美股盤前 / 盤中 20m / 盤後)
+  div3    -> DISCORD_WEBHOOK_DIV3        (第三事業部：加密貨幣戰情部)
+  intel   -> DISCORD_WEBHOOK_INTEL       (跨部門全球情報總監)
+  calibrator -> DISCORD_WEBHOOK_CALIBRATOR (策略復盤校準官：二三部誤差檢討與規則提案)
 """
 
 import html as html_lib
@@ -28,6 +30,7 @@ CHANNEL_META = {
     "div2_us": ("DISCORD_WEBHOOK_DIV2_US", "🇺🇸 Alpha 二部・美股戰情官", 0x38BDF8, f"{AVATAR_BASE}/intraday_sniper.jpg"),
     "div3": ("DISCORD_WEBHOOK_DIV3", "🪙 三部・加密貨幣戰情官", 0xFBBF24, f"{AVATAR_BASE}/paper_trader.jpg"),
     "intel": ("DISCORD_WEBHOOK_INTEL", "🌍 全球情報總監", 0x6366F1, f"{AVATAR_BASE}/intel_director.jpg"),
+    "calibrator": ("DISCORD_WEBHOOK_CALIBRATOR", "🧭 策略復盤校準官", 0x14B8A6, f"{AVATAR_BASE}/strategy_calibrator.jpg"),
 }
 
 PERSONA_META = {
@@ -37,6 +40,7 @@ PERSONA_META = {
     "intraday_sniper": ("⚡ 盤中 20m 狙擊雷達", 0xF59E0B, f"{AVATAR_BASE}/intraday_sniper.jpg"),
     "div1_cashflow": ("💰 金流一部・收銀台雷達", 0xF59E0B, f"{AVATAR_BASE}/div1_cashflow.jpg"),
     "intel_director": ("🌍 全球情報總監", 0x6366F1, f"{AVATAR_BASE}/intel_director.jpg"),
+    "calibrator": ("🧭 策略復盤校準官", 0x14B8A6, f"{AVATAR_BASE}/strategy_calibrator.jpg"),
 }
 
 

@@ -49,11 +49,11 @@ build_prompt() {
 1. 確保本目錄下有最新的兩個倉庫（若無則用 gh repo clone，有則 git pull --ff-only）：
    - howardKung/alpha-stock-warroom
    - howardKung/project-lifeblood-rpg-office
-2. 完整讀取 alpha-stock-warroom/boss_watchlist.json（台股 10 檔＋美股 15 檔＋主題追蹤雷達 themeWatchlists：量子電腦 ＆ 物理機器人核心零件）、portfolio.json（百萬模擬倉）、news_feed.json（新聞與 PTT/Reddit 社群輿情）及近期 daily-reports/ 歷史紀錄。
-3. 針對本次觸發原因與本週劇烈變動、跌破防守死線、觸及反彈減碼區或強勢突破月季線之標的，結合過去走勢、基本面與新聞社群情緒進行冷靜重審；並同步檢視【量子電腦】與【物理機器人／核心零件】主題雷達，必要時更新 boss_watchlist.json。
-4. 將本次深度重審重點報告寫入 alpha-stock-warroom/daily-reports/ai-reaudit-YYYY-MM-DD.md（須包含觸發原因、新聞／社群情緒交叉判讀與 Bear Case 風險提醒），並更新 project-lifeblood-rpg-office/state.json 的 reports 置頂打卡回報（以台灣時間記錄）。
+2. 完整讀取 alpha-stock-warroom/boss_watchlist.json（台股 10 檔＋美股 15 檔＋主題追蹤雷達 themeWatchlists：量子電腦 ＆ 物理機器人核心零件）、portfolio.json（百萬模擬倉）、news_feed.json（新聞與 PTT/Reddit 社群輿情）、calibration_log.json（策略復盤校準帳本與誤差提案）及近期 daily-reports/ 歷史紀錄。
+3. 針對本次觸發原因與本週劇烈變動、跌破防守死線、觸及反彈減碼區或強勢突破月季線之標的，結合過去走勢、基本面與新聞社群情緒進行冷靜重審；同步檢視「策略復盤校準官」近 7~14 天記錄的誤差案例與 ruleProposals（若有提案請於報告反思，但嚴禁在未經大 Boss 明確批准下擅自更改停損/濾網規則門檻）；並檢視【量子電腦】與【物理機器人／核心零件】主題雷達，必要時更新 boss_watchlist.json。
+4. 將本次深度重審重點報告寫入 alpha-stock-warroom/daily-reports/ai-reaudit-YYYY-MM-DD.md（須包含觸發原因、新聞／社群情緒交叉判讀、Bear Case 風險提醒與「🧭 復盤校準反思」章節），並更新 project-lifeblood-rpg-office/state.json 的 reports 置頂打卡回報（以台灣時間記錄）。
 5. Commit 並 Push 兩個倉庫至 origin main。
-6. 若環境變數 DISCORD_WEBHOOK_DIV2 已設定，請呼叫 alpha-stock-warroom/scripts/notify_discord.py 的 send_discord_message("div2", ..., is_html=False, persona="cro_guard")，將本次重審精簡結論推播到 Discord 二部頻道！
+6. 若環境變數 DISCORD_WEBHOOK_DIV2 已設定，請呼叫 alpha-stock-warroom/scripts/notify_discord.py 的 send_discord_message("div2", ..., is_html=False, persona="cro_guard")，將本次重審精簡結論推播到 Discord 二部頻道；若 DISCORD_WEBHOOK_CALIBRATOR 已設定且有重要復盤反思，亦可用 persona="calibrator" 推播一則簡短復盤反思摘錄至 channel="calibrator"。
 7. 最後輸出一段精簡中文總結（含台股 10 檔、美股 15 檔與模擬倉重點動作）。
 EOF
 }
@@ -71,7 +71,7 @@ check_env() {
   else
     echo "[WARN] gh CLI not authenticated — git push may fail."
   fi
-  echo "[INFO] Emergency Cooldown: ${COOLDOWN_SECONDS}s | Discord DIV2 set: $([[ -n "${DISCORD_WEBHOOK_DIV2:-}" ]] && echo 'yes' || echo 'no')"
+  echo "[INFO] Emergency Cooldown: ${COOLDOWN_SECONDS}s | Discord DIV2 set: $([[ -n "${DISCORD_WEBHOOK_DIV2:-}" ]] && echo 'yes' || echo 'no') | Discord CALIBRATOR set: $([[ -n "${DISCORD_WEBHOOK_CALIBRATOR:-}" ]] && echo 'yes' || echo 'no')"
 }
 
 sync_warroom_repo() {

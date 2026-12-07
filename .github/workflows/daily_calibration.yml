@@ -1,0 +1,63 @@
+name: Division 2 Strategy Calibrator (0-Quota Post-Mortem)
+
+on:
+  # 由 Contabo VPS (alpha_cron.sh) 於 08:25 TWT（每日對答案）＆ 週日 09:00 TWT（週復盤成績單）準點觸發
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Calibration mode (daily / weekly)'
+        required: false
+        default: 'daily'
+        type: choice
+        options:
+          - daily
+          - weekly
+      force_notify:
+        description: 'Force Discord notification even when grade is GREEN'
+        required: false
+        default: false
+        type: boolean
+      trigger_source:
+        description: 'Trigger source (manual / external_cron)'
+        required: false
+        default: 'manual'
+
+concurrency:
+  group: div2-strategy-calibrator
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  calibrate-div2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Division 2 Post-Mortem Calibration (0-Quota)
+        env:
+          DISCORD_WEBHOOK_CALIBRATOR: ${{ secrets.DISCORD_WEBHOOK_CALIBRATOR }}
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_notify }}" = "true" ]; then
+            FORCE_FLAG="--force-notify"
+          fi
+          python3 scripts/daily_calibration.py --mode "${{ inputs.mode || 'daily' }}" $FORCE_FLAG
+
+      - name: Commit calibration log & post-mortem report
+        run: |
+          git config user.name "Strategy Calibrator Bot"
+          git config user.email "calibrator-bot@project-lifeblood.local"
+          git add calibration_log.json daily-reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "🧭 Div2 strategy calibration (${{ inputs.mode || 'daily' }}) $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M TWT')"
+            git pull --rebase -X ours origin main
+            git push origin main
+          fi

@@ -228,6 +228,20 @@ run_tick() {
       nohup "$crypto_runner" auto-check >> "${HOME}/alpha-cron/cron.log" 2>&1 &
     fi
   fi
+
+  # 10. 策略復盤校準官（0 AI 額度，跨二部＆三部每日對答案＋週日週復盤成績單）
+  if [[ "$dow" != "Sun" && "$hhmm" == "08:05" ]]; then
+    dispatch "Div3 Crypto Daily Calibration (08:05 TWT)" "$CRYPTO_REPO" "crypto_calibration.yml" '{"mode":"daily","force_notify":false,"trigger_source":"external_cron"}'
+  fi
+  if [[ "$dow" =~ ^(Tue|Wed|Thu|Fri|Sat)$ && "$hhmm" == "08:25" ]]; then
+    dispatch "Div2 Stocks Daily Calibration (08:25 TWT)" "$WARROOM_REPO" "daily_calibration.yml" '{"mode":"daily","force_notify":false,"trigger_source":"external_cron"}'
+  fi
+  if [[ "$dow" == "Sun" && "$hhmm" == "09:00" ]]; then
+    dispatch "Div2 Weekly Calibration Scorecard (Sun 09:00 TWT)" "$WARROOM_REPO" "daily_calibration.yml" '{"mode":"weekly","force_notify":true,"trigger_source":"external_cron"}'
+  fi
+  if [[ "$dow" == "Sun" && "$hhmm" == "09:05" ]]; then
+    dispatch "Div3 Weekly Calibration Scorecard (Sun 09:05 TWT)" "$CRYPTO_REPO" "crypto_calibration.yml" '{"mode":"weekly","force_notify":true,"trigger_source":"external_cron"}'
+  fi
 }
 
 check_pat() {
