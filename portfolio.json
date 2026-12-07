@@ -3,7 +3,7 @@
   "inceptionDate": "2026-11-26",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2026-12-08 05:00:13 (台灣時間)",
+  "lastUpdated": "2026-12-08 05:30:11 (台灣時間)",
   "fxUsdTwd": 32.95,
   "benchmarks": {
     "tw0050BasePrice": 92.85,
@@ -11,23 +11,23 @@
     "sp500BasePrice": 7182.78
   },
   "summary": {
-    "navTwd": 1023311,
+    "navTwd": 1023340,
     "cashTwd": 492033,
-    "marketValueTwd": 531278,
-    "totalReturnTwd": 23311,
+    "marketValueTwd": 531307,
+    "totalReturnTwd": 23340,
     "totalReturnPct": 2.33,
     "tw0050NavTwd": 985669,
     "tw0050ReturnPct": -1.43,
-    "sp500ReturnPct": 1.59,
+    "sp500ReturnPct": 0.55,
     "alphaVs0050Pct": 3.76,
     "realizedPnlTwd": 12775,
-    "unrealizedPnlTwd": 10536,
+    "unrealizedPnlTwd": 10565,
     "totalFeesPaidTwd": 3296,
     "investedRatioPct": 51.9,
     "cashRatioPct": 48.1,
     "winCount": 2,
     "lossCount": 3,
-    "marketRegime": "10Y美債 5.02% × VIX 21.7 · 右側分批風控運作中"
+    "marketRegime": "10Y美債 5.00% × VIX 23.3 · 右側分批風控運作中"
   },
   "positions": [
     {
@@ -154,13 +154,13 @@
       "entryDate": "2026-12-02",
       "shares": 9,
       "entryPrice": 190.5,
-      "currentPrice": 191.1,
+      "currentPrice": 191.2,
       "currency": "USD",
       "fxRateAtEntry": 32.9,
       "costBasisTwd": 56463,
-      "marketValueTwd": 56671,
-      "unrealizedPnlTwd": 208,
-      "unrealizedPnlPct": 0.37,
+      "marketValueTwd": 56700,
+      "unrealizedPnlTwd": 237,
+      "unrealizedPnlPct": 0.42,
       "targetPrice": 212.0,
       "expectedReturnPct": 11.29,
       "stopLoss": 170.0,
@@ -473,31 +473,31 @@
     },
     {
       "date": "2026-12-07 (收盤)",
-      "navTwd": 1019372,
+      "navTwd": 1023340,
       "cashTwd": 492033,
-      "returnPct": 1.94,
+      "returnPct": 2.33,
       "tw0050NavTwd": 985669,
       "tw0050ReturnPct": -1.43,
-      "sp500ReturnPct": 1.59,
+      "sp500ReturnPct": 0.55,
       "note": "🛑【尾盤確認破線停損成交】賣出 3017.TW 奇鋐 50股 @ 2570.0（已實現損益 NT$-12,018）"
     }
   ],
   "dailyReports": [
     {
       "date": "2026-12-07",
-      "navTwd": 1019372,
-      "dailyChangeTwd": -33240,
-      "dailyChangePct": -3.16,
-      "totalReturnPct": 1.94,
+      "navTwd": 1023340,
+      "dailyChangeTwd": -29272,
+      "dailyChangePct": -2.78,
+      "totalReturnPct": 2.33,
       "tw0050ReturnPct": -1.43,
-      "sp500ReturnPct": 1.59,
-      "alphaVs0050Pct": 3.37,
+      "sp500ReturnPct": 0.55,
+      "alphaVs0050Pct": 3.76,
       "cashTwd": 492033,
       "actions": [
         "🛑【尾盤確認破線停損成交】賣出 3017.TW 奇鋐 50股 @ 2570.0（已實現損益 NT$-12,018）",
         "🛑【尾盤確認破線停損成交】賣出 3665.TW 貿聯-KY 32股 @ 1500.0（已實現損益 NT$-5,087）"
       ],
-      "commentary": "自動收盤結算完成（market=tw, USD/TWD=33.02）：總淨值 NT$1,019,372（累計報酬 +1.94%），對決無腦買 0050（-1.43%）超額報酬 Alpha +3.37%；S&P 500 同期 +1.59%；持倉市值 NT$527,339，現金儲備 NT$492,033。"
+      "commentary": "自動收盤結算完成（market=us, USD/TWD=32.95）：總淨值 NT$1,023,340（累計報酬 +2.33%），對決無腦買 0050（-1.43%）超額報酬 Alpha +3.76%；S&P 500 同期 +0.55%；持倉市值 NT$531,307，現金儲備 NT$492,033。"
     },
     {
       "date": "2026-12-04",
