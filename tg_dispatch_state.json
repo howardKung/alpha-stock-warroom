@@ -1,8 +1,8 @@
 {
   "lastSent": {
     "post_us": {
-      "date": "2026-12-08",
-      "sentAt": "2026-12-08 05:30:23 (台灣時間)",
+      "date": "2026-12-09",
+      "sentAt": "2026-12-09 05:30:19 (台灣時間)",
       "source": "external_cron:discord:div2_us:paper_trader"
     },
     "pre_tw": {
@@ -31,5 +31,5 @@
       "source": "discord:intel:intel_director"
     }
   },
-  "updatedAt": "2026-12-08 21:00:25 (台灣時間)"
+  "updatedAt": "2026-12-09 05:30:19 (台灣時間)"
 }
