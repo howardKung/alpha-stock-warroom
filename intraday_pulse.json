@@ -1,58 +1,80 @@
 {
-  "updatedAt": "2026-12-10 05:00:19 (台灣時間)",
-  "updatedEpochMs": 1796850019030,
+  "updatedAt": "2026-12-10 09:00:12 (台灣時間)",
+  "updatedEpochMs": 1796864412833,
   "intervalMinutes": 20,
-  "sessionCode": "US_PRECLOSE",
-  "checkpointLabel": "⚡ 美股尾盤收盤前決策＆買賣執行哨",
-  "overallStrategy": "🟢 盤中持續追蹤 6 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
+  "sessionCode": "TW_QUIET_SCAN",
+  "checkpointLabel": "🔎 台股盤中 20m 巡檢撮合 (09:00)",
+  "overallStrategy": "🎯 盤中浮現 8 檔大 Boss 可執行買賣／防守訊號，請查看建議明細！",
   "executedTrades": [],
   "bossActionableSignals": [
     {
-      "key": "BOSS_US:BE:STOP_BREACH",
-      "type": "🚨 美股跌破防守線建議",
+      "key": "BOSS:2329:STOP_BREACH",
+      "type": "🚨 持股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
-      "title": "BE (Bloom Energy) 現價 193.53 <= 防守價 208.0",
-      "detail": "現價 193.53 跌破關鍵防守線 208.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
+      "title": "2329 華泰 現價 30.85 <= 防守價 31.5",
+      "detail": "現價 30.85 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
     },
     {
-      "key": "BOSS_US:NVDA:STOP_BREACH",
-      "type": "🚨 美股跌破防守線建議",
+      "key": "BOSS:8110:STOP_BREACH",
+      "type": "🚨 持股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
-      "title": "NVDA (NVIDIA) 現價 132.82 <= 防守價 142.0",
-      "detail": "現價 132.82 跌破關鍵防守線 142.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
+      "title": "8110 華東 現價 30.7 <= 防守價 31.5",
+      "detail": "現價 30.7 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
     },
     {
-      "key": "BOSS_US:AXTI:NEAR_DEFENSE",
-      "type": "🟠 美股貼近防守底線",
-      "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
-      "title": "AXTI (AXT Inc.) 現價 34.62（逼近防守死線 34.0）",
-      "detail": "現價 34.62 距防守價 34.0 僅 1.79%，暫以觀望為主、切勿提前接刀。"
+      "key": "BOSS:8422:TRIM_ZONE",
+      "type": "💰 持股達減碼／停利區",
+      "actionVerdict": "🟠 已達減碼區・建議分批賣出",
+      "title": "8422 可寧衛 現價 22.7 觸及觀察區 22.8",
+      "detail": "現價 22.7（-2.16%）逼近／觸及壓力觀察價 22.8，若量縮留上影線可逢彈分批賣出減碼降風險。"
     },
     {
-      "key": "BOSS_US:OKLO:NEAR_DEFENSE",
-      "type": "🟠 美股貼近防守底線",
-      "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
-      "title": "OKLO (Oklo Inc.) 現價 19.71（逼近防守死線 19.5）",
-      "detail": "現價 19.71 距防守價 19.5 僅 1.07%，暫以觀望為主、切勿提前接刀。"
+      "key": "BOSS:00991A:STOP_BREACH",
+      "type": "🚨 持股跌破防守線建議",
+      "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
+      "title": "00991A 復華未來50主動ETF 現價 12.0 <= 防守價 12.3",
+      "detail": "現價 12.0 跌破關鍵防守線 12.3！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
     },
     {
-      "key": "BOSS_US:QCOM:NEAR_DEFENSE",
-      "type": "🟠 美股貼近防守底線",
-      "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
-      "title": "QCOM (Qualcomm) 現價 160.97（逼近防守死線 158.0）",
-      "detail": "現價 160.97 距防守價 158.0 僅 1.85%，暫以觀望為主、切勿提前接刀。"
+      "key": "BOSS:3037:STOP_BREACH",
+      "type": "🚨 持股跌破防守線建議",
+      "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
+      "title": "3037 欣興 現價 670.0 <= 防守價 710.0",
+      "detail": "現價 670.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
     },
     {
-      "key": "BOSS_US:APLD:NEAR_DEFENSE",
-      "type": "🟠 美股貼近防守底線",
+      "key": "BOSS:2449:STOP_BREACH",
+      "type": "🚨 持股跌破防守線建議",
+      "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
+      "title": "2449 京元電子 現價 176.5 <= 防守價 182.0",
+      "detail": "現價 176.5 跌破關鍵防守線 182.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
+    },
+    {
+      "key": "BOSS:8112:NEAR_DEFENSE",
+      "type": "🟠 持股貼近防守底線",
       "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
-      "title": "APLD (Applied Digital) 現價 13.05（逼近防守死線 13.0）",
-      "detail": "現價 13.05 距防守價 13.0 僅 0.38%，暫以觀望為主、切勿提前接刀。"
+      "title": "8112 至上 現價 76.3（逼近防守死線 76.0）",
+      "detail": "現價 76.3 距防守價 76.0 僅 0.39%，暫以觀望為主、切勿提前接刀。"
+    },
+    {
+      "key": "BOSS:1527:NEAR_DEFENSE",
+      "type": "🟠 持股貼近防守底線",
+      "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
+      "title": "1527 鑽全 現價 26.5（逼近防守死線 26.0）",
+      "detail": "現價 26.5 距防守價 26.0 僅 1.89%，暫以觀望為主、切勿提前接刀。"
     }
   ],
   "alertedToday": {
     "date": "2026-12-10",
     "keys": [
+      "BOSS:00991A:STOP_BREACH",
+      "BOSS:1527:NEAR_DEFENSE",
+      "BOSS:2329:STOP_BREACH",
+      "BOSS:2449:STOP_BREACH",
+      "BOSS:3037:STOP_BREACH",
+      "BOSS:8110:STOP_BREACH",
+      "BOSS:8112:NEAR_DEFENSE",
+      "BOSS:8422:TRIM_ZONE",
       "BOSS_US:APLD:NEAR_DEFENSE",
       "BOSS_US:APLD:STOP_BREACH",
       "BOSS_US:AXTI:NEAR_DEFENSE",
@@ -66,9 +88,9 @@
     ]
   },
   "fundLiveSummary": {
-    "navTwd": 1018759,
-    "totalReturnPct": 1.88,
-    "alphaVs0050Pct": 4.6,
+    "navTwd": 1018627,
+    "totalReturnPct": 1.86,
+    "alphaVs0050Pct": 4.58,
     "cashTwd": 542444
   },
   "marketPulse": {
@@ -76,13 +98,38 @@
     "twiiChangePct": -0.65,
     "tw0050Price": 90.45,
     "tw0050ChangePct": -0.93,
-    "spxPrice": 7258.05,
+    "spxPrice": 7258.07,
     "spxChangePct": 0.01,
-    "soxPrice": 9228.19,
+    "soxPrice": 9228.15,
     "soxChangePct": 3.29,
-    "usdTwd": 33.02,
-    "vix": 21.42,
-    "usOvernightBar": []
+    "usdTwd": 33.0,
+    "vix": 20.73,
+    "usOvernightBar": [
+      {
+        "symbol": "NVDA",
+        "regPrice": 132.82,
+        "extPrice": 134.39,
+        "extChangePct": 1.18,
+        "extSession": "POST",
+        "extTimeEt": "19:59 ET"
+      },
+      {
+        "symbol": "QQQ",
+        "regPrice": 653.69,
+        "extPrice": 651.9,
+        "extChangePct": -0.27,
+        "extSession": "POST",
+        "extTimeEt": "19:59 ET"
+      },
+      {
+        "symbol": "TSM",
+        "regPrice": 341.43,
+        "extPrice": 342.64,
+        "extChangePct": 0.35,
+        "extSession": "POST",
+        "extTimeEt": "19:59 ET"
+      }
+    ]
   },
   "positionAdvices": [
     {
@@ -175,14 +222,14 @@
       "name": "Arista Networks",
       "market": "US",
       "entryPrice": 190.5,
-      "intradayPrice": 194.98,
-      "dayChangePct": 0.7,
-      "pnlFromEntryPct": 2.35,
+      "intradayPrice": 195.0,
+      "dayChangePct": 0.71,
+      "pnlFromEntryPct": 2.36,
       "stopLoss": 170.0,
       "targetPrice": 212.0,
-      "distToStopPct": 12.81,
+      "distToStopPct": 12.82,
       "badge": "🟢 強於大盤・安心續抱",
-      "advice": "盤中 +0.70% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 170.0）。",
+      "advice": "盤中 +0.71% 表現優於／穩於大盤，多方結構穩健，續抱讓獲利奔跑（防守線守 170.0）。",
       "actionStatus": "HOLD",
       "actionLabel": "⚪ 暫不買賣・續抱",
       "priority": 4
@@ -226,7 +273,7 @@
       "defenseStop": 31.5,
       "resistanceOrTrim": 34.2,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 30.85 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
+      "advice": "現價 30.85 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -249,7 +296,7 @@
       "defenseStop": 31.5,
       "resistanceOrTrim": 33.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 30.7 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
+      "advice": "現價 30.7 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -295,7 +342,7 @@
       "defenseStop": 12.3,
       "resistanceOrTrim": 15.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 12.0 跌破關鍵防守線 12.3！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
+      "advice": "現價 12.0 跌破關鍵防守線 12.3！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -318,7 +365,7 @@
       "defenseStop": 710.0,
       "resistanceOrTrim": 780.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 670.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
+      "advice": "現價 670.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -341,7 +388,7 @@
       "defenseStop": 182.0,
       "resistanceOrTrim": 200.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 176.5 跌破關鍵防守線 182.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
+      "advice": "現價 176.5 跌破關鍵防守線 182.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -448,22 +495,25 @@
       "name": "Bloom Energy",
       "quadrant": "Q1",
       "sector": "AI 資料中心固態氧化物燃料電池電力（SOFC）",
-      "intradayPrice": 193.53,
-      "dayChangePct": 2.54,
+      "intradayPrice": 193.59,
+      "dayChangePct": 2.57,
       "ma20": 187.21,
       "ma50": 216.76,
       "ma200": 226.2,
-      "vsMa20Pct": 3.38,
-      "vsMa200Pct": -14.44,
+      "vsMa20Pct": 3.41,
+      "vsMa200Pct": -14.42,
       "defenseStop": 208.0,
       "resistanceOrTrim": 255.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 193.53 跌破關鍵防守線 208.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
+      "advice": "現價 193.59 跌破關鍵防守線 208.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
       "actionSide": "SELL",
-      "priority": 1
+      "priority": 1,
+      "extPrice": 197.13,
+      "extChangePct": 1.83,
+      "extSession": "POST"
     },
     {
       "symbol": "NVDA",
@@ -481,12 +531,15 @@
       "defenseStop": 142.0,
       "resistanceOrTrim": 180.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 132.82 跌破關鍵防守線 142.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
+      "advice": "現價 132.82 跌破關鍵防守線 142.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
       "actionSide": "SELL",
-      "priority": 1
+      "priority": 1,
+      "extPrice": 134.39,
+      "extChangePct": 1.18,
+      "extSession": "POST"
     },
     {
       "symbol": "MUU",
@@ -509,7 +562,10 @@
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 13.51,
+      "extChangePct": -0.95,
+      "extSession": "POST"
     },
     {
       "symbol": "KMEM",
@@ -517,17 +573,17 @@
       "name": "Kurv Memory Select ETF",
       "quadrant": "Q3",
       "sector": "記憶體主題精選 ETF（與 DRAM 高度重疊）",
-      "intradayPrice": 13.74,
-      "dayChangePct": 6.02,
+      "intradayPrice": 13.75,
+      "dayChangePct": 6.1,
       "ma20": 13.08,
       "ma50": 15.45,
       "ma200": 17.35,
-      "vsMa20Pct": 5.05,
-      "vsMa200Pct": -20.81,
+      "vsMa20Pct": 5.12,
+      "vsMa200Pct": -20.75,
       "defenseStop": 12.2,
       "resistanceOrTrim": 15.8,
       "badge": "🟢 站上月線強勢續抱",
-      "advice": "現價 13.74 強勢站上月線 13.08（+5.05%），結構領先群組；上檔觀察 15.8、防守 12.2。",
+      "advice": "現價 13.75 強勢站上月線 13.08（+5.12%），結構領先群組；上檔觀察 15.8、防守 12.2。",
       "actionStatus": "HOLD",
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
@@ -540,22 +596,25 @@
       "name": "Roundhill Memory ETF",
       "quadrant": "Q3",
       "sector": "記憶體產業原型 ETF（與 KMEM/MUU 重疊）",
-      "intradayPrice": 42.1,
-      "dayChangePct": 5.73,
+      "intradayPrice": 42.08,
+      "dayChangePct": 5.68,
       "ma20": 40.03,
       "ma50": 46.85,
       "ma200": 52.28,
-      "vsMa20Pct": 5.17,
-      "vsMa200Pct": -19.47,
+      "vsMa20Pct": 5.12,
+      "vsMa200Pct": -19.51,
       "defenseStop": 37.5,
       "resistanceOrTrim": 48.5,
       "badge": "🟢 站上月線強勢續抱",
-      "advice": "現價 42.1 強勢站上月線 40.03（+5.17%），結構領先群組；上檔觀察 48.5、防守 37.5。",
+      "advice": "現價 42.08 強勢站上月線 40.03（+5.12%），結構領先群組；上檔觀察 48.5、防守 37.5。",
       "actionStatus": "HOLD",
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 41.66,
+      "extChangePct": -1.0,
+      "extSession": "POST"
     },
     {
       "symbol": "MRVL",
@@ -578,7 +637,10 @@
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 154.35,
+      "extChangePct": 0.31,
+      "extSession": "POST"
     },
     {
       "symbol": "LITE",
@@ -601,7 +663,10 @@
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 590.3,
+      "extChangePct": 1.32,
+      "extSession": "POST"
     },
     {
       "symbol": "AXTI",
@@ -624,7 +689,10 @@
       "actionLabel": "⚠️暫不賣(近死線)",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 35.4,
+      "extChangePct": 2.25,
+      "extSession": "POST"
     },
     {
       "symbol": "OKLO",
@@ -632,22 +700,25 @@
       "name": "Oklo Inc.",
       "quadrant": "Q4",
       "sector": "小型模組化核反應爐（SMR，尚未商轉營收）",
-      "intradayPrice": 19.71,
-      "dayChangePct": 3.3,
+      "intradayPrice": 19.7,
+      "dayChangePct": 3.25,
       "ma20": 21.75,
       "ma50": 26.39,
       "ma200": 46.74,
-      "vsMa20Pct": -9.38,
-      "vsMa200Pct": -57.83,
+      "vsMa20Pct": -9.43,
+      "vsMa200Pct": -57.85,
       "defenseStop": 19.5,
       "resistanceOrTrim": 27.5,
       "badge": "🟠 貼近前低支撐・嚴禁攤平",
-      "advice": "現價 19.71 距防守價 19.5 僅 1.07%，暫以觀望為主、切勿提前接刀。",
+      "advice": "現價 19.7 距防守價 19.5 僅 1.02%，暫以觀望為主、切勿提前接刀。",
       "actionStatus": "WATCH_NEAR_STOP",
       "actionLabel": "⚠️暫不賣(近死線)",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 19.52,
+      "extChangePct": -0.91,
+      "extSession": "POST"
     },
     {
       "symbol": "QCOM",
@@ -670,7 +741,10 @@
       "actionLabel": "⚠️暫不賣(近死線)",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 159.99,
+      "extChangePct": -0.61,
+      "extSession": "POST"
     },
     {
       "symbol": "SPCX",
@@ -693,7 +767,10 @@
       "actionLabel": "🟢建議低接買進",
       "shouldActNow": true,
       "actionSide": "BUY",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 138.35,
+      "extChangePct": 0.27,
+      "extSession": "POST"
     },
     {
       "symbol": "NOK",
@@ -701,22 +778,25 @@
       "name": "Nokia",
       "quadrant": "Q3",
       "sector": "電信設備與光網路（含 Infinera 光通訊）",
-      "intradayPrice": 8.0,
-      "dayChangePct": 1.98,
+      "intradayPrice": 7.99,
+      "dayChangePct": 1.91,
       "ma20": 7.79,
       "ma50": 8.68,
       "ma200": 10.43,
-      "vsMa20Pct": 2.7,
-      "vsMa200Pct": -23.3,
+      "vsMa20Pct": 2.57,
+      "vsMa200Pct": -23.39,
       "defenseStop": 7.3,
       "resistanceOrTrim": 8.9,
       "badge": "🟢 站上月線強勢續抱",
-      "advice": "現價 8.0 強勢站上月線 7.79（+2.70%），結構領先群組；上檔觀察 8.9、防守 7.3。",
+      "advice": "現價 7.99 強勢站上月線 7.79（+2.57%），結構領先群組；上檔觀察 8.9、防守 7.3。",
       "actionStatus": "HOLD",
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 8.06,
+      "extChangePct": 0.88,
+      "extSession": "POST"
     },
     {
       "symbol": "NASA",
@@ -724,22 +804,25 @@
       "name": "Tema Space Innovators ETF",
       "quadrant": "Q2",
       "sector": "太空與衛星產業主題 ETF",
-      "intradayPrice": 20.03,
-      "dayChangePct": 1.32,
+      "intradayPrice": 20.0,
+      "dayChangePct": 1.16,
       "ma20": 19.66,
       "ma50": 21.03,
       "ma200": 26.09,
-      "vsMa20Pct": 1.88,
-      "vsMa200Pct": -23.23,
+      "vsMa20Pct": 1.73,
+      "vsMa200Pct": -23.34,
       "defenseStop": 18.2,
       "resistanceOrTrim": 22.0,
       "badge": "🟢 站上月線強勢續抱",
-      "advice": "現價 20.03 強勢站上月線 19.66（+1.88%），結構領先群組；上檔觀察 22.0、防守 18.2。",
+      "advice": "現價 20.0 強勢站上月線 19.66（+1.73%），結構領先群組；上檔觀察 22.0、防守 18.2。",
       "actionStatus": "HOLD",
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 20.16,
+      "extChangePct": 0.8,
+      "extSession": "POST"
     },
     {
       "symbol": "APLD",
@@ -762,7 +845,10 @@
       "actionLabel": "⚠️暫不賣(近死線)",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 2
+      "priority": 2,
+      "extPrice": 13.2,
+      "extChangePct": 1.15,
+      "extSession": "POST"
     },
     {
       "symbol": "PL",
@@ -770,28 +856,45 @@
       "name": "Planet Labs",
       "quadrant": "Q4",
       "sector": "地球觀測衛星影像商（虧損小盤股）",
-      "intradayPrice": 11.85,
-      "dayChangePct": 9.72,
+      "intradayPrice": 11.82,
+      "dayChangePct": 9.44,
       "ma20": 12.02,
       "ma50": 13.66,
       "ma200": 25.12,
-      "vsMa20Pct": -1.41,
-      "vsMa200Pct": -52.83,
+      "vsMa20Pct": -1.66,
+      "vsMa200Pct": -52.95,
       "defenseStop": 10.5,
       "resistanceOrTrim": 14.0,
       "badge": "📈 跌深強彈・看月線反壓",
-      "advice": "盤中強彈 +9.72% 至 11.85，但距月線 12.02 仍有距離（-1.41%），反彈先看 14.0 壓力反應。",
+      "advice": "盤中強彈 +9.44% 至 11.82，但距月線 12.02 仍有距離（-1.66%），反彈先看 14.0 壓力反應。",
       "actionStatus": "HOLD",
       "actionLabel": "⚪暫不買賣・續抱",
       "shouldActNow": false,
       "actionSide": "HOLD",
-      "priority": 3
+      "priority": 3,
+      "extPrice": 12.2,
+      "extChangePct": 3.21,
+      "extSession": "POST"
     }
   ],
   "scanHistoryToday": {
     "date": "2026-12-10",
-    "totalRuns": 16,
+    "totalRuns": 17,
     "runs": [
+      {
+        "time": "09:00:12",
+        "label": "🔎 台股盤中 20m 巡檢撮合 (09:00)",
+        "twiiPrice": 38633.29,
+        "twiiChangePct": -0.65,
+        "navTwd": 1018627,
+        "alphaPct": 4.58,
+        "quotesChecked": 39,
+        "tradesCount": 0,
+        "activeBossSignals": 8,
+        "newBossSignals": 8,
+        "tgPushed": true,
+        "note": "🎯 觸發 8 筆新買賣建議（2329 華泰 現價 30.85 <= 防守價 31.5）"
+      },
       {
         "time": "05:00:19",
         "label": "⚡ 美股尾盤收盤前決策＆買賣執行哨",
