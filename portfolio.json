@@ -3,7 +3,7 @@
   "inceptionDate": "2026-11-26",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2026-12-12 05:00:21 (台灣時間)",
+  "lastUpdated": "2026-12-12 05:30:11 (台灣時間)",
   "fxUsdTwd": 33.05,
   "benchmarks": {
     "tw0050BasePrice": 92.85,
@@ -11,23 +11,23 @@
     "sp500BasePrice": 7182.78
   },
   "summary": {
-    "navTwd": 1004459,
+    "navTwd": 1004471,
     "cashTwd": 775069,
-    "marketValueTwd": 229390,
-    "totalReturnTwd": 4459,
+    "marketValueTwd": 229402,
+    "totalReturnTwd": 4471,
     "totalReturnPct": 0.45,
     "tw0050NavTwd": 926518,
     "tw0050ReturnPct": -7.35,
-    "sp500ReturnPct": -1.9,
+    "sp500ReturnPct": -1.62,
     "alphaVs0050Pct": 7.8,
     "realizedPnlTwd": -11480,
-    "unrealizedPnlTwd": 15939,
+    "unrealizedPnlTwd": 15951,
     "totalFeesPaidTwd": 4380,
     "investedRatioPct": 22.8,
     "cashRatioPct": 77.2,
     "winCount": 2,
     "lossCount": 7,
-    "marketRegime": "10Y美債 4.93% × VIX 26.2 · 右側分批風控運作中"
+    "marketRegime": "10Y美債 4.88% × VIX 23.2 · 右側分批風控運作中"
   },
   "positions": [
     {
@@ -85,13 +85,13 @@
       "entryDate": "2026-12-02",
       "shares": 9,
       "entryPrice": 190.5,
-      "currentPrice": 189.52,
+      "currentPrice": 189.56,
       "currency": "USD",
       "fxRateAtEntry": 32.9,
       "costBasisTwd": 56463,
-      "marketValueTwd": 56373,
-      "unrealizedPnlTwd": -90,
-      "unrealizedPnlPct": -0.16,
+      "marketValueTwd": 56385,
+      "unrealizedPnlTwd": -78,
+      "unrealizedPnlPct": -0.14,
       "targetPrice": 212.0,
       "expectedReturnPct": 11.29,
       "stopLoss": 170.0,
@@ -529,32 +529,32 @@
     },
     {
       "date": "2026-12-11 (收盤)",
-      "navTwd": 998226,
+      "navTwd": 1004471,
       "cashTwd": 775069,
-      "returnPct": -0.18,
+      "returnPct": 0.45,
       "tw0050NavTwd": 926518,
       "tw0050ReturnPct": -7.35,
-      "sp500ReturnPct": -1.9,
+      "sp500ReturnPct": -1.62,
       "note": "🛑【尾盤確認破線停損成交】賣出 8299.TWO 群聯 60股 @ 1545.0（已實現損益 NT$-5,649）"
     }
   ],
   "dailyReports": [
     {
       "date": "2026-12-11",
-      "navTwd": 998226,
-      "dailyChangeTwd": -17910,
-      "dailyChangePct": -1.76,
-      "totalReturnPct": -0.18,
+      "navTwd": 1004471,
+      "dailyChangeTwd": -11665,
+      "dailyChangePct": -1.15,
+      "totalReturnPct": 0.45,
       "tw0050ReturnPct": -7.35,
-      "sp500ReturnPct": -1.9,
-      "alphaVs0050Pct": 7.17,
+      "sp500ReturnPct": -1.62,
+      "alphaVs0050Pct": 7.8,
       "cashTwd": 775069,
       "actions": [
         "🛑【尾盤確認破線停損成交】賣出 8299.TWO 群聯 60股 @ 1545.0（已實現損益 NT$-5,649）",
         "🛑【尾盤確認破線停損成交】賣出 1560.TW 中砂 85股 @ 641.0（已實現損益 NT$-7,043）",
         "🛑【盤中閃崩硬停損成交】賣出 0050.TW 元大台灣50 1000股 @ 86.3（已實現損益 NT$-6,891）"
       ],
-      "commentary": "自動收盤結算完成（market=tw, USD/TWD=33.07）：總淨值 NT$998,226（累計報酬 -0.18%），對決無腦買 0050（-7.35%）超額報酬 Alpha +7.17%；S&P 500 同期 -1.90%；持倉市值 NT$223,157，現金儲備 NT$775,069。"
+      "commentary": "自動收盤結算完成（market=us, USD/TWD=33.05）：總淨值 NT$1,004,471（累計報酬 +0.45%），對決無腦買 0050（-7.35%）超額報酬 Alpha +7.80%；S&P 500 同期 -1.62%；持倉市值 NT$229,402，現金儲備 NT$775,069。"
     },
     {
       "date": "2026-12-10",
