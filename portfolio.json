@@ -3,7 +3,7 @@
   "inceptionDate": "2026-11-26",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2026-12-14 13:20:13 (台灣時間)",
+  "lastUpdated": "2026-12-14 13:50:14 (台灣時間)",
   "fxUsdTwd": 33.08,
   "benchmarks": {
     "tw0050BasePrice": 92.85,
@@ -16,10 +16,10 @@
     "marketValueTwd": 229610,
     "totalReturnTwd": 4679,
     "totalReturnPct": 0.47,
-    "tw0050NavTwd": 938349,
-    "tw0050ReturnPct": -6.17,
+    "tw0050NavTwd": 936198,
+    "tw0050ReturnPct": -6.38,
     "sp500ReturnPct": -1.62,
-    "alphaVs0050Pct": 6.64,
+    "alphaVs0050Pct": 6.85,
     "realizedPnlTwd": -11480,
     "unrealizedPnlTwd": 16159,
     "totalFeesPaidTwd": 4380,
@@ -536,9 +536,34 @@
       "tw0050ReturnPct": -7.35,
       "sp500ReturnPct": -1.62,
       "note": "🛑【尾盤確認破線停損成交】賣出 8299.TWO 群聯 60股 @ 1545.0（已實現損益 NT$-5,649）"
+    },
+    {
+      "date": "2026-12-14 (收盤)",
+      "navTwd": 1004679,
+      "cashTwd": 775069,
+      "returnPct": 0.47,
+      "tw0050NavTwd": 936198,
+      "tw0050ReturnPct": -6.38,
+      "sp500ReturnPct": -1.62,
+      "note": "今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
     }
   ],
   "dailyReports": [
+    {
+      "date": "2026-12-14",
+      "navTwd": 1004679,
+      "dailyChangeTwd": 208,
+      "dailyChangePct": 0.02,
+      "totalReturnPct": 0.47,
+      "tw0050ReturnPct": -6.38,
+      "sp500ReturnPct": -1.62,
+      "alphaVs0050Pct": 6.85,
+      "cashTwd": 775069,
+      "actions": [
+        "今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
+      ],
+      "commentary": "自動收盤結算完成（market=tw, USD/TWD=33.08）：總淨值 NT$1,004,679（累計報酬 +0.47%），對決無腦買 0050（-6.38%）超額報酬 Alpha +6.85%；S&P 500 同期 -1.62%；持倉市值 NT$229,610，現金儲備 NT$775,069。"
+    },
     {
       "date": "2026-12-11",
       "navTwd": 1004471,
