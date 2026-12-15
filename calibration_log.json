@@ -2,12 +2,12 @@
   "division": "div2",
   "roleName": "🧭 策略復盤校準官",
   "policy": "只客觀記帳與提出規則誤差觀察提案，絕不自動修改策略參數或下單。",
-  "updatedAt": "2026-12-13 09:00:14 TWT",
-  "latestDate": "2026-12-13",
+  "updatedAt": "2026-12-15 08:25:08 TWT",
+  "latestDate": "2026-12-15",
   "latestGrade": "GREEN",
   "rolling14d": {
-    "runs": 7,
-    "greenCount": 4,
+    "runs": 8,
+    "greenCount": 5,
     "yellowCount": 2,
     "redCount": 1,
     "ruleCounts": {
@@ -1653,9 +1653,288 @@
           "title": "OKLO (Oklo Inc.) 現價 18.14 <= 防守價 19.5"
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "navTwd": 998477,
+      "alphaVs0050Pct": 6.23,
+      "watchPrices": {
+        "8112.TW": {
+          "code": "8112",
+          "name": "至上",
+          "quadrant": "Q1",
+          "price": 74.4,
+          "ma20": 77.38
+        },
+        "2449.TW": {
+          "code": "2449",
+          "name": "京元電子",
+          "quadrant": "Q2",
+          "price": 159.0,
+          "ma20": 182.32
+        },
+        "2420.TW": {
+          "code": "2420",
+          "name": "新巨",
+          "quadrant": "Q2",
+          "price": 47.05,
+          "ma20": 48.29
+        },
+        "8422.TW": {
+          "code": "8422",
+          "name": "可寧衛",
+          "quadrant": "Q3",
+          "price": 22.8,
+          "ma20": 22.04
+        },
+        "00991A.TW": {
+          "code": "00991A",
+          "name": "復華未來50主動ETF",
+          "quadrant": "Q3",
+          "price": 11.2,
+          "ma20": 12.33
+        },
+        "3037.TW": {
+          "code": "3037",
+          "name": "欣興",
+          "quadrant": "Q3",
+          "price": 605.0,
+          "ma20": 669.0
+        },
+        "8110.TW": {
+          "code": "8110",
+          "name": "華東",
+          "quadrant": "Q4",
+          "price": 29.05,
+          "ma20": 31.74
+        },
+        "2329.TW": {
+          "code": "2329",
+          "name": "華泰",
+          "quadrant": "Q4",
+          "price": 28.15,
+          "ma20": 32.08
+        },
+        "2428.TW": {
+          "code": "2428",
+          "name": "興勤",
+          "quadrant": "Q4",
+          "price": 146.0,
+          "ma20": 155.53
+        },
+        "1527.TW": {
+          "code": "1527",
+          "name": "鑽全",
+          "quadrant": "Q4",
+          "price": 26.25,
+          "ma20": 27.08
+        },
+        "BE": {
+          "code": "BE",
+          "name": "Bloom Energy",
+          "quadrant": "Q1",
+          "price": 176.62,
+          "ma20": 184.33
+        },
+        "SPCX": {
+          "code": "SPCX",
+          "name": "SpaceX / Space Exploration",
+          "quadrant": "Q1",
+          "price": 146.95,
+          "ma20": 135.97
+        },
+        "QCOM": {
+          "code": "QCOM",
+          "name": "Qualcomm",
+          "quadrant": "Q1",
+          "price": 148.35,
+          "ma20": 163.9
+        },
+        "NVDA": {
+          "code": "NVDA",
+          "name": "NVIDIA",
+          "quadrant": "Q2",
+          "price": 123.62,
+          "ma20": 145.71
+        },
+        "NASA": {
+          "code": "NASA",
+          "name": "Tema Space Innovators ETF",
+          "quadrant": "Q2",
+          "price": 19.22,
+          "ma20": 19.4
+        },
+        "LITE": {
+          "code": "LITE",
+          "name": "Lumentum Holdings",
+          "quadrant": "Q3",
+          "price": 575.05,
+          "ma20": 550.02
+        },
+        "MRVL": {
+          "code": "MRVL",
+          "name": "Marvell Technology",
+          "quadrant": "Q3",
+          "price": 147.51,
+          "ma20": 145.61
+        },
+        "DRAM": {
+          "code": "DRAM",
+          "name": "Roundhill Memory ETF",
+          "quadrant": "Q3",
+          "price": 39.37,
+          "ma20": 39.67
+        },
+        "KMEM": {
+          "code": "KMEM",
+          "name": "Kurv Memory Select ETF",
+          "quadrant": "Q3",
+          "price": 12.86,
+          "ma20": 12.95
+        },
+        "NOK": {
+          "code": "NOK",
+          "name": "Nokia",
+          "quadrant": "Q3",
+          "price": 7.49,
+          "ma20": 7.69
+        },
+        "AXTI": {
+          "code": "AXTI",
+          "name": "AXT Inc.",
+          "quadrant": "Q3",
+          "price": 32.41,
+          "ma20": 35.91
+        },
+        "MUU": {
+          "code": "MUU",
+          "name": "Direxion Daily MU Bull 2X",
+          "quadrant": "Q4",
+          "price": 13.04,
+          "ma20": 12.83
+        },
+        "PL": {
+          "code": "PL",
+          "name": "Planet Labs",
+          "quadrant": "Q4",
+          "price": 11.77,
+          "ma20": 11.69
+        },
+        "OKLO": {
+          "code": "OKLO",
+          "name": "Oklo Inc.",
+          "quadrant": "Q4",
+          "price": 18.39,
+          "ma20": 20.79
+        },
+        "APLD": {
+          "code": "APLD",
+          "name": "Applied Digital",
+          "quadrant": "Q4",
+          "price": 10.34,
+          "ma20": 13.65
+        }
+      },
+      "pendingOrders": [
+        {
+          "symbol": "6223.TWO",
+          "name": "旺矽",
+          "market": "TW",
+          "ruleType": "BREAKOUT_ABOVE",
+          "triggerPrice": 4200.0
+        }
+      ],
+      "signals": [
+        {
+          "key": "BOSS_US:QCOM:STOP_BREACH",
+          "code": "QCOM",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "QCOM (Qualcomm) 現價 148.35 <= 防守價 158.0"
+        },
+        {
+          "key": "BOSS_US:AXTI:STOP_BREACH",
+          "code": "AXTI",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "AXTI (AXT Inc.) 現價 32.41 <= 防守價 34.0"
+        },
+        {
+          "key": "BOSS_US:NVDA:STOP_BREACH",
+          "code": "NVDA",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "NVDA (NVIDIA) 現價 123.62 <= 防守價 142.0"
+        },
+        {
+          "key": "BOSS_US:APLD:STOP_BREACH",
+          "code": "APLD",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "APLD (Applied Digital) 現價 10.34 <= 防守價 13.0"
+        },
+        {
+          "key": "BOSS_US:SPCX:TRIM_ZONE",
+          "code": "SPCX",
+          "kind": "TRIM_ZONE",
+          "type": "💰 美股達反彈減碼／觀察區",
+          "title": "SPCX (SpaceX / Space Exploration) 現價 146.95 觸及目標/壓力區 148.0"
+        },
+        {
+          "key": "BOSS_US:OKLO:STOP_BREACH",
+          "code": "OKLO",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "OKLO (Oklo Inc.) 現價 18.39 <= 防守價 19.5"
+        },
+        {
+          "key": "BOSS_US:BE:STOP_BREACH",
+          "code": "BE",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "BE (Bloom Energy) 現價 176.62 <= 防守價 208.0"
+        }
+      ]
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-15",
+      "timestamp": "2026-12-15 08:25:08 TWT",
+      "grade": "GREEN",
+      "baselineInitialized": false,
+      "navTwd": 998477,
+      "alphaVs0050Pct": 6.23,
+      "findingCount": 0,
+      "goodCallCount": 6,
+      "findings": [],
+      "goodCalls": [
+        {
+          "symbol": "8299.TWO",
+          "detail": "✅ 停損正確：8299.TWO@1545.0 出場後最新 1495.0（-3.24%），成功避開後續續跌。"
+        },
+        {
+          "symbol": "1560.TW",
+          "detail": "✅ 停損正確：1560.TW@641.0 出場後最新 628.0（-2.03%），成功避開後續續跌。"
+        },
+        {
+          "symbol": "0050.TW",
+          "detail": "⚪ 停損後震盪持平：0050.TW@86.3 出場後最新 87.05（+0.87%），尚未達洗盤警戒線（+4%）。"
+        },
+        {
+          "symbol": "3711.TW",
+          "detail": "✅ 停損正確：3711.TW@533.0 出場後最新 504.0（-5.44%），成功避開後續續跌。"
+        },
+        {
+          "symbol": "3665.TW",
+          "detail": "✅ 停損正確：3665.TW@1500.0 出場後最新 1315.0（-12.33%），成功避開後續續跌。"
+        },
+        {
+          "symbol": "3017.TW",
+          "detail": "✅ 停損正確：3017.TW@2570.0 出場後最新 2335.0（-9.14%），成功避開後續續跌。"
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "timestamp": "2026-12-13 09:00:14 TWT",
@@ -1972,7 +2251,7 @@
       ],
       "suggestedObservation": "大盤或匯率濾網擋下突破單後標的續漲，累計多次可評估微調濾網門檻或改為半倉試單。",
       "createdAt": "2026-12-08",
-      "lastSeenAt": "2026-12-13"
+      "lastSeenAt": "2026-12-15"
     },
     {
       "id": "PROP-DIV2-DIV2_BAD_ENTRY-20261208",
@@ -1987,7 +2266,7 @@
       ],
       "suggestedObservation": "檢視該進場條件單的量比、20MA 乖離或大盤逆風過濾條件是否過寬。",
       "createdAt": "2026-12-08",
-      "lastSeenAt": "2026-12-13"
+      "lastSeenAt": "2026-12-15"
     }
   ]
 }
