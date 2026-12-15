@@ -274,10 +274,32 @@ def build_market_action_verdict_block(
     )
 
 
+def build_theme_radar_lines(news: dict, max_items: int = 3) -> list[str]:
+    """Renders compact auto-detected hot theme radar lines for pre/post market Discord/TG briefs."""
+    radar = news.get("themeRadar") or {}
+    hot = radar.get("hotThemes") or []
+    if not hot:
+        return []
+    out = ["<b>🔥【二部自動題材挖掘雷達（0 額度跨媒體熱度）】</b>"]
+    for th in hot[:max_items]:
+        name = html.escape(str(th.get("name", "")))
+        badge = html.escape(str(th.get("heatBadge", "🔥")))
+        score = int(th.get("score") or 0)
+        surge = int(th.get("surgeHits") or 0)
+        flag = " <b>[🚨未建檔新題材]</b>" if th.get("newThemeAlert") else (" [✅已追蹤]" if th.get("tracked") else "")
+        hl_txt = ""
+        hls = th.get("topHeadlines") or []
+        if hls:
+            t0 = html.escape(str(hls[0].get("title", ""))[:42])
+            hl_txt = f" — {t0}"
+        out.append(f"• {badge} <b>{name}</b>{flag} (熱度<code>{score}</code>/強攻<code>{surge}</code>){hl_txt}")
+    return out
+
+
 def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool = False) -> str:
     brief = news.get("executiveBrief", {})
-    t_items = brief.get("takeawayItems", [])[:5]
-    takeaways = brief.get("boss3MinTakeaways", [])[:5]
+    t_items = brief.get("takeawayItems", [])[:6]
+    takeaways = brief.get("boss3MinTakeaways", [])[:6]
     social = news.get("social", {})
     ptt = social.get("pttStock", {})
     reddit = social.get("redditHotTickers", [])
@@ -308,6 +330,10 @@ def build_premarket_message(pf: dict, news: dict, now_tw: datetime, is_us: bool 
             lines.append(f"{idx}. {html.escape(str(t))}")
     else:
         lines.append("• 暫無重點摘要，請開啟戰情網檢視即時雷達。")
+
+    theme_lines = build_theme_radar_lines(news, max_items=3)
+    if theme_lines:
+        lines.extend(["", *theme_lines])
 
     lines.append("")
     if not is_us:
@@ -681,6 +707,10 @@ def build_settle_message(pf: dict, news: dict, now_tw: datetime, mode: str = "po
             else (f" ［來源：{html.escape(str(top_src))}］" if top_src else "")
         )
         lines.extend(["", f"📰 <b>最新市場頭條</b>：{html.escape(str(top_headline))}{src_html}"])
+
+    theme_lines = build_theme_radar_lines(news, max_items=3)
+    if theme_lines:
+        lines.extend(["", *theme_lines])
 
     if mode == "post_us":
         if us_lines_post:

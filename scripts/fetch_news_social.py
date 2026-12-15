@@ -80,6 +80,125 @@ PORTFOLIO_KEYWORDS = [
     ("8422.TW", ["可寧衛", "8422"]),
 ]
 
+SURGE_TRIGGER_WORDS = ["漲停", "亮燈", "噴出", "強攻", "逆勢", "暴衝", "點火", "飆漲", "創高", "大漲", "爆量", "題材發威", "漲價潮"]
+
+# 14 大跨市場主流與新興題材自動偵測詞庫（0 AI 額度，每日 4 次自動掃描新聞＋PTT＋Reddit）
+THEME_SURGE_CATALOG = [
+    ("pqc_ai_cybersecurity", "🛡️ 後量子密碼(PQC)＆AI資安", ["後量子", "PQC", "資安", "網攻", "駭客", "力旺", "3529", "億而得", "6423", "資通", "2471", "中華資安", "7765", "資拓宏宇", "安碁", "關貿", "訊連", "CrowdStrike", "Palo Alto", "cybersecurity", "post-quantum"]),
+    ("leo_satellite_space_ai", "🛰️ 低軌衛星＆太空AI運算", ["低軌衛星", "太空法", "SpaceX", "Starmind", "Starlink", "星艦", "昇達科", "3491", "穩懋", "3105", "啟碁", "6285", "華通", "2313", "Rocket Lab", "RKLB", "ASTS", "satellite"]),
+    ("drone_defense_supply_chain", "✈️ 無人機＆國防軍工", ["無人機", "軍工", "航太", "雷虎", "8033", "亞航", "2630", "正達", "3149", "漢翔", "2634", "中光電", "國防", "教召", "AVAV", "Kratos", "drone", "defense"]),
+    ("silicon_photonics_cpo", "💡 矽光子＆CPO光通訊", ["矽光子", "CPO", "光通訊", "光焱", "聯亞", "3081", "上詮", "波若威", "華星光", "光聖", "Co-Packaged", "photonics"]),
+    ("memory_dram_price_hike", "💾 記憶體/DRAM/儲存漲價潮", ["DRAM", "HBM", "記憶體", "NAND", "缺貨", "漲價潮", "美光", "Micron", "群聯", "8299", "南亞科", "華邦電", "威剛", "十銓"]),
+    ("physical_ai_robotics", "🤖 物理AI＆人形機器人", ["機器人", "人形機器人", "物理AI", "Optimus", "研華", "2395", "上銀", "2049", "大銀微", "所羅門", "直得", "robotics", "humanoid"]),
+    ("quantum_computing", "⚛️ 量子電腦", ["量子電腦", "量子晶片", "Willow", "QTUM", "IONQ", "QBTS", "RGTI", "quantum computing"]),
+    ("nuclear_ai_power_grid", "⚡ 核能/SMR/AI電力基建", ["核能", "SMR", "重電", "電網", "電力", "變壓器", "華城", "中興電", "士電", "OKLO", "CEG", "VST", "nuclear"]),
+    ("custom_asic_ip", "🧠 CSP自研ASIC＆矽智財IP", ["ASIC", "TPU", "自研晶片", "矽智財", "世芯", "3661", "創意", "3443", "智原", "聯發科", "2454", "博通", "Broadcom", "AVGO"]),
+    ("liquid_cooling_power", "🧊 液冷散熱＆48V高壓電源", ["液冷", "水冷", "散熱", "奇鋐", "3017", "雙鴻", "台達電", "2308", "光寶科", "Vertiv", "VRT"]),
+    ("passive_wafer_price_hike", "🔌 被動元件/矽晶圓/載板漲價", ["被動元件", "MLCC", "國巨", "華新科", "矽晶圓", "玻纖布", "ABF", "欣興", "3037", "南電", "景碩", "庫藏股"]),
+    ("smart_glasses_edge_ai", "🕶️ 智慧眼鏡＆邊緣AI", ["智慧眼鏡", "AI眼鏡", "AI耳機", "邊緣AI", "Edge AI", "蘋果眼鏡", "Meta眼鏡"]),
+    ("biotech_pharma", "🧬 生技新藥＆醫療AI", ["生技", "新藥", "藥華藥", "北極星", "保瑞", "美時", "FDA", "biotech"]),
+    ("shipping_aviation_oil", "🚢 航運/航空/原油受惠", ["油價破底", "航空", "長榮航", "華航", "貨櫃", "散裝", "油輪", "運價", "停火"]),
+]
+
+
+def detect_hot_themes(all_items: list[dict], ptt_posts: list[dict], reddit_tickers: list[dict]) -> dict:
+    """Zero-cost cross-source surging theme detector. Flags untracked themes when heat spikes."""
+    tracked_ids: set[str] = set()
+    bw_path = ROOT / "boss_watchlist.json"
+    if bw_path.exists():
+        try:
+            bw = json.loads(bw_path.read_text(encoding="utf-8"))
+            for t in (bw.get("themeWatchlists") or {}).get("themes", []):
+                if t.get("id"):
+                    tracked_ids.add(t["id"])
+        except Exception:
+            pass
+
+    results = []
+    for tid, tname, kws in THEME_SURGE_CATALOG:
+        kws_lower = [k.lower() for k in kws]
+        news_hits = []
+        ptt_hits = []
+        surge_hits = 0
+        seen_t = set()
+
+        for it in all_items:
+            txt = f"{it.get('title', '')} {it.get('summary', '')}"
+            tl = txt.lower()
+            if any(k in tl for k in kws_lower):
+                tk = it.get("title", "")[:24]
+                if tk in seen_t:
+                    continue
+                seen_t.add(tk)
+                is_surge = any(sw in txt for sw in SURGE_TRIGGER_WORDS)
+                if is_surge:
+                    surge_hits += 1
+                news_hits.append({
+                    "title": it.get("title", ""),
+                    "source": it.get("source", "財經媒體"),
+                    "url": it.get("url", ""),
+                    "time": it.get("time", ""),
+                    "isSurge": is_surge,
+                })
+
+        for p in ptt_posts:
+            title = p.get("title", "")
+            tl = title.lower()
+            if any(k in tl for k in kws_lower):
+                is_surge = any(sw in title for sw in SURGE_TRIGGER_WORDS)
+                if is_surge:
+                    surge_hits += 1
+                ptt_hits.append({
+                    "title": title,
+                    "push": p.get("push", "0"),
+                    "url": p.get("url", ""),
+                    "isSurge": is_surge,
+                })
+
+        reddit_bonus = 0
+        for r in reddit_tickers:
+            sym = str(r.get("ticker", "")).lower()
+            if sym and sym in kws_lower:
+                reddit_bonus += 3
+
+        score = len(news_hits) * 2 + len(ptt_hits) * 3 + surge_hits * 4 + reddit_bonus
+        if score <= 0:
+            continue
+
+        tracked = tid in tracked_ids
+        is_new_alert = (not tracked) and (score >= 6 or surge_hits >= 1)
+        if surge_hits >= 2 or score >= 12:
+            heat_badge = "🔥🔥 極熱噴出"
+        elif surge_hits >= 1 or score >= 6:
+            heat_badge = "🔥 升溫點火"
+        else:
+            heat_badge = "👀 零星提及"
+
+        results.append({
+            "id": tid,
+            "name": tname,
+            "score": score,
+            "newsCount": len(news_hits),
+            "pttCount": len(ptt_hits),
+            "surgeHits": surge_hits,
+            "tracked": tracked,
+            "newThemeAlert": is_new_alert,
+            "heatBadge": heat_badge,
+            "topHeadlines": (
+                sorted(news_hits, key=lambda x: (not x["isSurge"],))[:3]
+                + [{"title": f"[PTT {p['push']}推] {p['title']}", "source": "PTT Stock 股版", "url": p["url"], "time": "", "isSurge": p["isSurge"]} for p in ptt_hits[:2]]
+            )[:3],
+        })
+
+    results.sort(key=lambda x: (x["score"], x["surgeHits"]), reverse=True)
+    untracked_alerts = [r for r in results if r["newThemeAlert"]]
+    return {
+        "totalDetected": len(results),
+        "untrackedAlertCount": len(untracked_alerts),
+        "hotThemes": results[:6],
+        "untrackedAlerts": untracked_alerts[:4],
+    }
+
 
 def http_get(url: str, extra_headers: dict | None = None, timeout: int = 10) -> str:
     headers = {"User-Agent": UA, **(extra_headers or {})}
@@ -468,8 +587,30 @@ def main() -> None:
         "財經新聞彙整",
         6,
     )
+    # 主動題材挖掘爬蟲：專門掃描台股漲停族群、逆勢抗跌主流、PQC資安、低軌衛星、無人機軍工、矽光子CPO、記憶體漲價潮
+    tw_limit_up_themes = fetch_rss_items(
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote("台股 漲停 題材 族群")
+        + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "台股強勢題材快訊",
+        10,
+    )
+    emerging_tech_themes = fetch_rss_items(
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote("資安 OR 後量子 OR 低軌衛星 OR 無人機 OR 軍工 台股")
+        + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "新興題材供應鏈",
+        10,
+    )
+    cpo_mem_themes = fetch_rss_items(
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote("矽光子 OR CPO OR 記憶體漲價 OR 機器人 OR 核能 概念股")
+        + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "科技趨勢題材",
+        8,
+    )
 
-    ptt = fetch_ptt_stock(pages=3)
+    ptt = fetch_ptt_stock(pages=4)
     reddit = fetch_reddit_apewisdom()
     hn = fetch_hacker_news()
 
@@ -481,6 +622,20 @@ def main() -> None:
         if key not in seen_titles:
             seen_titles.add(key)
             market_ai.append(item)
+
+    seen_theme_t = set()
+    surging_theme_news = []
+    for item in tw_limit_up_themes + emerging_tech_themes + cpo_mem_themes:
+        tk = item["title"][:20]
+        if tk and tk not in seen_theme_t:
+            seen_theme_t.add(tk)
+            surging_theme_news.append(item)
+
+    all_news_pool = (
+        tw_stock + us_stock + headlines + macro_geo + ai_indie
+        + portfolio_news + surging_theme_news + x_threads_buzz
+    )
+    theme_radar = detect_hot_themes(all_news_pool, ptt.get("hotPosts", []), reddit)
 
     # Preserve curated div2StockImpact / div1CashflowIdea if present, while refreshing live sourced takeaways!
     prev_impact_div2 = "自動監測百萬模擬倉核心持股、7 檔右側條件單與大 Boss 台股 10 檔供應鏈新聞與法人風向。"
@@ -496,6 +651,25 @@ def main() -> None:
             pass
 
     takeaway_items = build_sourced_takeaways(market_ai, macro_geo, ai_indie, ptt, reddit, hn)
+    if theme_radar.get("hotThemes"):
+        top_th = theme_radar["hotThemes"][0]
+        top_hl = top_th["topHeadlines"][0] if top_th.get("topHeadlines") else {}
+        untracked_note = "【🚨未建檔新題材！】" if top_th.get("newThemeAlert") else ""
+        takeaway_items.insert(
+            1,
+            {
+                "icon": "🔥",
+                "category": "二部自動題材雷達",
+                "text": (
+                    f"{top_th['heatBadge']} {top_th['name']}{untracked_note}"
+                    f"（熱度 {top_th['score']}｜漲停/強攻關鍵字 {top_th['surgeHits']} 則）"
+                    + (f" — {top_hl.get('title', '')[:65]}" if top_hl.get("title") else "")
+                ),
+                "source": top_hl.get("source", "跨媒體題材雷達"),
+                "url": top_hl.get("url", "https://howardkung.github.io/alpha-stock-warroom/"),
+                "time": top_hl.get("time", "即時偵測"),
+            },
+        )
     plain_takeaways = [
         f"{t['icon']} 【{t['category']}】{t['text']}（來源：{t['source']}）"
         for t in takeaway_items
@@ -530,7 +704,7 @@ def main() -> None:
         "lastUpdated": ts_str,
         "sourcesRegistry": [
             {"name": "鉅亨網 cnyes", "url": "https://news.cnyes.com/"},
-            {"name": "Google 新聞台灣 (經濟/工商/中央社等)", "url": "https://news.google.com/?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
+            {"name": "Google 新聞台灣 (經濟/工商/中央社/漲停題材)", "url": "https://news.google.com/?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"},
             {"name": "科技新報 TechNews", "url": "https://technews.tw/"},
             {"name": "iThome 科技新聞", "url": "https://www.ithome.com.tw/"},
             {"name": "CoinDesk Crypto News", "url": "https://www.coindesk.com/"},
@@ -540,8 +714,10 @@ def main() -> None:
             {"name": "Hacker News (Y Combinator)", "url": "https://news.ycombinator.com/"},
         ],
         "executiveBrief": auto_brief,
+        "themeRadar": theme_radar,
         "sections": {
             "marketAndAi": market_ai[:12],
+            "surgingThemes": surging_theme_news[:12],
             "globalMacroTariff": macro_geo[:8],
             "aiToolsCashflow": ai_indie[:8],
             "twTrendingCrypto": (tw_general[:5] + crypto_intel[:4]),
@@ -559,10 +735,11 @@ def main() -> None:
     if IDEA_COPY.parent.exists():
         IDEA_COPY.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    top_th_names = ", ".join(f"{t['name']}({t['score']})" for t in theme_radar.get("hotThemes", [])[:3])
     print(
-        f"[NEWS-RADAR] Updated {ts_str} | Market={len(market_ai)} | Macro={len(macro_geo)} "
-        f"| AI={len(ai_indie)} | CryptoIntel={len(crypto_intel[:12])} "
-        f"| PTT={len(ptt['hotPosts'])} ({ptt['sentimentLabel']}) | Reddit={len(reddit)} | HN={len(hn)}"
+        f"[NEWS-RADAR] Updated {ts_str} | Market={len(market_ai)} | SurgingThemes={len(surging_theme_news)} "
+        f"| HotThemes=[{top_th_names}] | UntrackedAlerts={theme_radar['untrackedAlertCount']} "
+        f"| PTT={len(ptt['hotPosts'])} | Reddit={len(reddit)} | HN={len(hn)}"
     )
 
 
