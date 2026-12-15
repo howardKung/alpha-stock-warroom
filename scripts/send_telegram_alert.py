@@ -275,24 +275,49 @@ def build_market_action_verdict_block(
 
 
 def build_theme_radar_lines(news: dict, max_items: int = 3) -> list[str]:
-    """Renders compact auto-detected hot theme radar lines for pre/post market Discord/TG briefs."""
+    """Renders compact auto-detected hot theme radar + newly auto-tracked theme notifications."""
     radar = news.get("themeRadar") or {}
+    newly = radar.get("newlyAutoTracked") or []
     hot = radar.get("hotThemes") or []
-    if not hot:
+    if not hot and not newly:
         return []
-    out = ["<b>🔥【二部自動題材挖掘雷達（0 額度跨媒體熱度）】</b>"]
-    for th in hot[:max_items]:
-        name = html.escape(str(th.get("name", "")))
-        badge = html.escape(str(th.get("heatBadge", "🔥")))
-        score = int(th.get("score") or 0)
-        surge = int(th.get("surgeHits") or 0)
-        flag = " <b>[🚨未建檔新題材]</b>" if th.get("newThemeAlert") else (" [✅已追蹤]" if th.get("tracked") else "")
-        hl_txt = ""
-        hls = th.get("topHeadlines") or []
-        if hls:
-            t0 = html.escape(str(hls[0].get("title", ""))[:42])
-            hl_txt = f" — {t0}"
-        out.append(f"• {badge} <b>{name}</b>{flag} (熱度<code>{score}</code>/強攻<code>{surge}</code>){hl_txt}")
+    out: list[str] = []
+    if newly:
+        out.append("<b>🆕【二部已自動立案追蹤新題材（有異議請告知移除）】</b>")
+        for nt in newly[:3]:
+            name = html.escape(str(nt.get("name", "")))
+            cnt = int(nt.get("tickerCount") or 0)
+            score = int(nt.get("score") or 0)
+            hp = "、".join(nt.get("healthyPicks") or [])
+            op = "、".join(nt.get("overheatedPicks") or [])
+            extra = ""
+            if hp:
+                extra += f"｜🟢健康多頭：{html.escape(hp)}"
+            if op:
+                extra += f"｜🚨過熱禁追：{html.escape(op)}"
+            out.append(f"• <b>{name}</b>（熱度<code>{score}</code>｜已自動寫入 <code>{cnt}</code> 檔報價與均線{extra}）")
+        out.append("")
+    if hot:
+        out.append("<b>🔥【二部自動題材挖掘雷達（0 額度跨媒體熱度）】</b>")
+        for th in hot[:max_items]:
+            name = html.escape(str(th.get("name", "")))
+            badge = html.escape(str(th.get("heatBadge", "🔥")))
+            score = int(th.get("score") or 0)
+            surge = int(th.get("surgeHits") or 0)
+            if th.get("autoTrackedNow"):
+                flag = " <b>[🆕剛剛自動立案]</b>"
+            elif th.get("newThemeAlert"):
+                flag = " <b>[🚨未建檔新題材]</b>"
+            elif th.get("tracked"):
+                flag = " [✅已追蹤]"
+            else:
+                flag = ""
+            hl_txt = ""
+            hls = th.get("topHeadlines") or []
+            if hls:
+                t0 = html.escape(str(hls[0].get("title", ""))[:42])
+                hl_txt = f" — {t0}"
+            out.append(f"• {badge} <b>{name}</b>{flag} (熱度<code>{score}</code>/強攻<code>{surge}</code>){hl_txt}")
     return out
 
 

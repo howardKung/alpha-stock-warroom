@@ -101,8 +101,229 @@ THEME_SURGE_CATALOG = [
 ]
 
 
-def detect_hot_themes(all_items: list[dict], ptt_posts: list[dict], reddit_tickers: list[dict]) -> dict:
-    """Zero-cost cross-source surging theme detector. Flags untracked themes when heat spikes."""
+# 各大題材對應之台美核心供應鏈藍圖（供 0-額度自動立案追蹤引擎直接抓取報價與均線，大 Boss 若有異議可加入 boss_watchlist.json 的 dismissedThemes 移除）
+THEME_SUPPLY_CHAIN_BLUEPRINTS: dict[str, dict] = {
+    "silicon_photonics_cpo": {
+        "croRule": "矽光子/CPO 具長線高速傳輸剛性需求，但中小型光通訊股常出現連續漲停與 >15% 正乖離；嚴禁追高，優先鎖定站穩月/年線且乖離 <15% 之龍頭（聯亞、上詮、光聖、COHR）。",
+        "tickers": [
+            ("3081.TWO", "聯亞", "矽光子雷射磊晶片(LD)上游龍頭"),
+            ("3363.TWO", "上詮", "台積電 CPO 光纖陣列封裝核心夥伴"),
+            ("6442.TW", "光聖", "美系資料中心光被動元件主力"),
+            ("3163.TWO", "波若威", "CPO 光纖套件與分波多工器"),
+            ("4979.TWO", "華星光", "800G/1.6T 光收發模組代工"),
+            ("6530.TWO", "創威", "工業與 AI 光收發模組"),
+            ("COHR", "Coherent", "美股高速光模組與雷射晶片龍頭"),
+            ("LITE", "Lumentum", "美股資料中心雷射光源大廠"),
+        ],
+    },
+    "memory_dram_price_hike": {
+        "croRule": "AI 算力排擠傳統 DRAM/NAND 產能引爆漲價循環，但記憶體屬強景氣循環股；嚴守右側突破與 >15% 反 FOMO 乖離紅線，優先看站穩三線之龍頭（美光 MU、群聯、南亞科）。",
+        "tickers": [
+            ("8299.TWO", "群聯", "NAND 控制 IC 與企業級 AI SSD 龍頭"),
+            ("2408.TW", "南亞科", "台股利基型 DRAM 製造指標"),
+            ("2344.TW", "華邦電", "NOR Flash 與客製化 DRAM (CUBE)"),
+            ("3260.TWO", "威剛", "記憶體模組大廠（低價庫存受惠）"),
+            ("4967.TW", "十銓", "高頻電競與 AI PC 記憶體模組"),
+            ("MU", "Micron Technology", "美股 HBM3E/DRAM 記憶體霸主"),
+            ("WDC", "Western Digital", "美股資料中心大容量儲存龍頭"),
+        ],
+    },
+    "nuclear_ai_power_grid": {
+        "croRule": "AI 資料中心缺電帶動核能 SMR 與重電電網長週期訂單，但重電與核能股波動大；嚴禁追高，等量縮回測 20MA 支撐再介入。",
+        "tickers": [
+            ("1519.TW", "華城", "外銷北美變壓器重電龍頭"),
+            ("1513.TW", "中興電", "台灣 GIS 氣體絕緣開關霸主"),
+            ("1503.TW", "士電", "重電設備與綠能變壓器大廠"),
+            ("CEG", "Constellation Energy", "美股最大核電營運商（AI 資料中心供電）"),
+            ("VST", "Vistra Corp", "美股 AI 電力與核能發電龍頭"),
+            ("OKLO", "Oklo Inc.", "美股小型模組化核反應爐(SMR)新星"),
+        ],
+    },
+    "custom_asic_ip": {
+        "croRule": "CSP 加速自研 ASIC 與 AI 客製化晶片，優先鎖定大客戶量產能見度高且站穩均線之龍頭（世芯-KY、創意、AVGO、MRVL）。",
+        "tickers": [
+            ("3661.TW", "世芯-KY", "AWS/雲端巨頭 AI ASIC 設計服務龍頭"),
+            ("3443.TW", "創意", "台積電轉投資 ASIC 與 HBM 封裝設計"),
+            ("2454.TW", "聯發科", "AI 手機晶片與雲端 ASIC 新勢力"),
+            ("AVGO", "Broadcom", "美股客製化 AI ASIC(TPU) 與網通霸主"),
+            ("MRVL", "Marvell Technology", "美股雲端 ASIC 與光互連晶片大廠"),
+        ],
+    },
+    "liquid_cooling_power": {
+        "croRule": "AI 伺服器功耗飆升推動液冷與 48V 電源升級，嚴禁追高 >15% 正乖離，等站回 20MA 右側確認。",
+        "tickers": [
+            ("3017.TW", "奇鋐", "AI 伺服器 3D VC 與水冷板散熱龍頭"),
+            ("3324.TWO", "雙鴻", "液冷散熱模組與分歧管主力"),
+            ("2308.TW", "台達電", "AI 電源與液冷系統整合霸主"),
+            ("VRT", "Vertiv Holdings", "美股資料中心液冷與電力基建龍頭"),
+        ],
+    },
+    "passive_wafer_price_hike": {
+        "croRule": "高階 MLCC/被動元件與矽晶圓具漲價與營收創高支撐，優先鎖定站穩月/年線且基本面驗證者（國巨、華新科、欣興）。",
+        "tickers": [
+            ("2327.TW", "國巨", "全球被動元件與高規 AI 電容龍頭"),
+            ("2492.TW", "華新科", "被動元件與車用/AI MLCC 主力"),
+            ("3037.TW", "欣興", "AI 伺服器高階 ABF 載板龍頭"),
+            ("6488.TWO", "環球晶", "全球矽晶圓前三大廠"),
+        ],
+    },
+    "smart_glasses_edge_ai": {
+        "croRule": "智慧眼鏡與邊緣 AI 屬新品催化題材，短線易受發表會消息波動，嚴守反 FOMO 乖離紅線。",
+        "tickers": [
+            ("3008.TW", "大立光", "高階光學鏡頭與智慧眼鏡光學龍頭"),
+            ("3406.TW", "玉晶光", "蘋果光學與 AR/VR 鏡片主力"),
+            ("2498.TW", "宏達電", "XR/AI 智慧眼鏡軟硬體生態"),
+            ("META", "Meta Platforms", "AI 智慧眼鏡(Ray-Ban Meta)領航者"),
+            ("AAPL", "Apple Inc.", "2027 智慧眼鏡與裝置端 AI 生態霸主"),
+        ],
+    },
+    "biotech_pharma": {
+        "croRule": "生技新藥受 FDA 藥證與臨床數據二元風險極高，嚴禁重壓單一新藥股，僅能小倉位嚴守停損。",
+        "tickers": [
+            ("6446.TW", "藥華藥", "台灣罕見血癌新藥商業化龍頭"),
+            ("6472.TW", "保瑞", "CDMO 藥品代工併購成長王"),
+            ("1795.TW", "美時", "血癌學名藥與戒毒藥獲利王"),
+            ("LLY", "Eli Lilly", "美股減重藥與 AI 製藥巨頭"),
+        ],
+    },
+    "shipping_aviation_oil": {
+        "croRule": "航運與航空高度受油價、運價與地緣停火消息左右，僅於趨勢轉強且乖離健康時短波段操作。",
+        "tickers": [
+            ("2618.TW", "長榮航", "油價破底受惠之航空雙雄龍頭"),
+            ("2610.TW", "華航", "客貨運與低油價受惠航空股"),
+            ("2603.TW", "長榮", "全球貨櫃海運獲利指標"),
+            ("2606.TW", "裕民", "散裝航運與戰後重建運價受惠"),
+        ],
+    },
+}
+
+
+def _fetch_yahoo_ma_snapshot(symbol: str) -> dict | None:
+    """Fetches 1y daily Yahoo Finance OHLCV to compute real price, 20/50/200MA, bias20 and volume ratio."""
+    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+        url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1y&interval=1d"
+        try:
+            data = json.loads(http_get(url, extra_headers={"User-Agent": "Mozilla/5.0"}, timeout=8))
+            res = (data.get("chart", {}).get("result") or [None])[0]
+            if not res:
+                continue
+            q = (res.get("indicators", {}).get("quote") or [{}])[0]
+            closes = [float(c) for c in (q.get("close") or []) if c is not None]
+            vols = [float(v) for v in (q.get("volume") or []) if v is not None]
+            if len(closes) < 20:
+                continue
+            p = round(closes[-1], 2)
+            ma20 = round(sum(closes[-20:]) / 20.0, 2)
+            ma50 = round(sum(closes[-50:]) / 50.0, 2) if len(closes) >= 50 else ma20
+            ma200 = round(sum(closes[-200:]) / 200.0, 2) if len(closes) >= 200 else 0.0
+            bias20 = round(((p / ma20) - 1.0) * 100.0, 2) if ma20 > 0 else 0.0
+            ret1d = round(((p / closes[-2]) - 1.0) * 100.0, 2) if len(closes) >= 2 and closes[-2] > 0 else 0.0
+            vr = round(vols[-1] / (sum(vols[-21:-1]) / 20.0), 2) if len(vols) >= 21 and sum(vols[-21:-1]) > 0 else 1.0
+            return {"lastPrice": p, "ma20": ma20, "ma50": ma50, "ma200": ma200, "bias20": bias20, "ret1d": ret1d, "vr": vr}
+        except Exception:
+            continue
+    return None
+
+
+def _build_cro_watch_trigger(snap: dict) -> str:
+    p, m20, m50, m200 = snap["lastPrice"], snap["ma20"], snap["ma50"], snap["ma200"]
+    b20, r1d, vr = snap["bias20"], snap["ret1d"], snap["vr"]
+    if b20 > 15.0:
+        return f"🚨 報 {p} 正乖離達 {b20:+.1f}%（超標 >15% 反 FOMO 紅線！），今日 {r1d:+.1f}% / 量比 {vr:.1f}x，嚴禁追高，等量縮回測月線 {m20}"
+    if p > m20 and p > m50 and (m200 <= 0 or p > m200):
+        return f"🟢 報 {p} ({r1d:+.1f}%) 站穩 20/50/200MA 三線且乖離 {b20:+.1f}% 健康（紅線內！），列多頭優先追蹤"
+    if p > m20:
+        return f"🟡 報 {p} ({r1d:+.1f}%) 站上月線 {m20} (乖離 {b20:+.1f}%)，待突破季線 {m50}" + (f" / 年線 {m200}" if m200 > 0 else "")
+    return f"⚪ 報 {p} ({r1d:+.1f}%) 壓在月線 {m20} 下方整理，暫觀望不接刀"
+
+
+def auto_track_surging_themes(results: list[dict], ts_str: str) -> list[dict]:
+    """
+    Auto-onboards newly surging untracked themes directly into boss_watchlist.json (0 AI quota).
+    Respects `themeWatchlists.dismissedThemes` so Boss objections are permanently honored.
+    """
+    bw_path = ROOT / "boss_watchlist.json"
+    if not bw_path.exists():
+        return []
+    try:
+        bw = json.loads(bw_path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+    tw = bw.setdefault("themeWatchlists", {"updatedAt": "", "themes": []})
+    existing_ids = {t.get("id") for t in tw.get("themes", []) if t.get("id")}
+    dismissed_ids = set(tw.get("dismissedThemes") or [])
+
+    newly_tracked: list[dict] = []
+    for r in results:
+        tid = r["id"]
+        if tid in existing_ids or tid in dismissed_ids:
+            continue
+        # Trigger auto-tracking when heat >= 8 (and at least 1 surge hit OR heat >= 12)
+        if not (r["score"] >= 12 or (r["score"] >= 8 and r["surgeHits"] >= 1)):
+            continue
+        bp = THEME_SUPPLY_CHAIN_BLUEPRINTS.get(tid)
+        if not bp:
+            continue
+
+        built_tickers = []
+        healthy_picks = []
+        overheated_picks = []
+        for sym, name, role in bp["tickers"]:
+            snap = _fetch_yahoo_ma_snapshot(sym)
+            if not snap:
+                continue
+            trig = _build_cro_watch_trigger(snap)
+            built_tickers.append({
+                "symbol": sym,
+                "name": name,
+                "role": role,
+                "lastPrice": snap["lastPrice"],
+                "ma20": snap["ma20"],
+                "ma50": snap["ma50"],
+                "ma200": snap["ma200"],
+                "watchTrigger": trig,
+            })
+            if trig.startswith("🟢"):
+                healthy_picks.append(f"{name}({sym.split('.')[0]},乖離{snap['bias20']:+.1f}%)")
+            elif trig.startswith("🚨"):
+                overheated_picks.append(f"{name}({sym.split('.')[0]},乖離{snap['bias20']:+.1f}%)")
+
+        if not built_tickers:
+            continue
+
+        tw["themes"].append({
+            "id": tid,
+            "name": r["name"],
+            "autoTrackedAt": ts_str,
+            "croRule": bp["croRule"],
+            "tickers": built_tickers,
+        })
+        existing_ids.add(tid)
+        r["tracked"] = True
+        r["newThemeAlert"] = False
+        r["autoTrackedNow"] = True
+        newly_tracked.append({
+            "id": tid,
+            "name": r["name"],
+            "score": r["score"],
+            "surgeHits": r["surgeHits"],
+            "tickerCount": len(built_tickers),
+            "healthyPicks": healthy_picks[:3],
+            "overheatedPicks": overheated_picks[:3],
+            "topHeadline": (r["topHeadlines"][0]["title"] if r.get("topHeadlines") else ""),
+        })
+
+    if newly_tracked:
+        tw["updatedAt"] = f"{ts_str[:16]} (自動雷達新立案 +{len(newly_tracked)} 題材)"
+        bw["themeWatchlists"] = tw
+        bw_path.write_text(json.dumps(bw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    return newly_tracked
+
+
+def detect_hot_themes(all_items: list[dict], ptt_posts: list[dict], reddit_tickers: list[dict], ts_str: str = "") -> dict:
+    """Zero-cost cross-source surging theme detector + automatic tracker into boss_watchlist.json."""
     tracked_ids: set[str] = set()
     bw_path = ROOT / "boss_watchlist.json"
     if bw_path.exists():
@@ -183,6 +404,7 @@ def detect_hot_themes(all_items: list[dict], ptt_posts: list[dict], reddit_ticke
             "surgeHits": surge_hits,
             "tracked": tracked,
             "newThemeAlert": is_new_alert,
+            "autoTrackedNow": False,
             "heatBadge": heat_badge,
             "topHeadlines": (
                 sorted(news_hits, key=lambda x: (not x["isSurge"],))[:3]
@@ -191,11 +413,14 @@ def detect_hot_themes(all_items: list[dict], ptt_posts: list[dict], reddit_ticke
         })
 
     results.sort(key=lambda x: (x["score"], x["surgeHits"]), reverse=True)
+    # Auto-onboard newly surging themes directly into boss_watchlist.json & record for Boss notification
+    newly_auto_tracked = auto_track_surging_themes(results, ts_str)
     untracked_alerts = [r for r in results if r["newThemeAlert"]]
     return {
         "totalDetected": len(results),
         "untrackedAlertCount": len(untracked_alerts),
-        "hotThemes": results[:6],
+        "newlyAutoTracked": newly_auto_tracked,
+        "hotThemes": results[:8],
         "untrackedAlerts": untracked_alerts[:4],
     }
 
@@ -635,7 +860,7 @@ def main() -> None:
         tw_stock + us_stock + headlines + macro_geo + ai_indie
         + portfolio_news + surging_theme_news + x_threads_buzz
     )
-    theme_radar = detect_hot_themes(all_news_pool, ptt.get("hotPosts", []), reddit)
+    theme_radar = detect_hot_themes(all_news_pool, ptt.get("hotPosts", []), reddit, ts_str=ts_str)
 
     # Preserve curated div2StockImpact / div1CashflowIdea if present, while refreshing live sourced takeaways!
     prev_impact_div2 = "自動監測百萬模擬倉核心持股、7 檔右側條件單與大 Boss 台股 10 檔供應鏈新聞與法人風向。"
