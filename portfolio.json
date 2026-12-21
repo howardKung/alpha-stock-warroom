@@ -3,7 +3,7 @@
   "inceptionDate": "2026-11-26",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2026-12-22 05:00:18 (台灣時間)",
+  "lastUpdated": "2026-12-22 05:30:14 (台灣時間)",
   "fxUsdTwd": 33.01,
   "benchmarks": {
     "tw0050BasePrice": 92.85,
@@ -18,7 +18,7 @@
     "totalReturnPct": 3.22,
     "tw0050NavTwd": 1001801,
     "tw0050ReturnPct": 0.18,
-    "sp500ReturnPct": -4.03,
+    "sp500ReturnPct": 2.32,
     "alphaVs0050Pct": 3.04,
     "realizedPnlTwd": 32221,
     "unrealizedPnlTwd": 0,
@@ -27,7 +27,7 @@
     "cashRatioPct": 100.0,
     "winCount": 5,
     "lossCount": 7,
-    "marketRegime": "10Y美債 4.98% × VIX 17.4 · 右側分批風控運作中"
+    "marketRegime": "10Y美債 5.01% × VIX 17.0 · 右側分批風控運作中"
   },
   "positions": [],
   "pendingOrders": [
@@ -580,32 +580,32 @@
     },
     {
       "date": "2026-12-21 (收盤)",
-      "navTwd": 1027671,
-      "cashTwd": 775069,
-      "returnPct": 2.77,
+      "navTwd": 1032221,
+      "cashTwd": 1032221,
+      "returnPct": 3.22,
       "tw0050NavTwd": 1001801,
       "tw0050ReturnPct": 0.18,
-      "sp500ReturnPct": -4.03,
-      "note": "今日無觸發停損/停利或新條件單，現有 3 檔核心與對沖部位續抱追蹤中。"
+      "sp500ReturnPct": 2.32,
+      "note": "🎯【盤中限價達標停利成交】賣出 META Meta Platforms 5股 @ 726.73（已實現獲利 NT$+19,387）"
     }
   ],
   "dailyReports": [
     {
       "date": "2026-12-21",
       "navTwd": 1032221,
-      "dailyChangeTwd": 28032,
-      "dailyChangePct": 2.8,
+      "dailyChangeTwd": 32582,
+      "dailyChangePct": 3.26,
       "totalReturnPct": 3.22,
       "tw0050ReturnPct": 0.18,
-      "sp500ReturnPct": -4.03,
-      "alphaVs0050Pct": 2.59,
+      "sp500ReturnPct": 2.32,
+      "alphaVs0050Pct": 3.04,
       "cashTwd": 1032221,
       "actions": [
         "🎯【盤中限價達標停利成交】賣出 META Meta Platforms 5股 @ 726.73（已實現獲利 NT$+19,387）",
         "🎯【盤中限價達標停利成交】賣出 PLTR Palantir Technologies 10股 @ 210.12（已實現獲利 NT$+12,916）",
         "🎯【盤中限價達標停利成交】賣出 ANET Arista Networks 9股 @ 228.44（已實現獲利 NT$+11,398）"
       ],
-      "commentary": "自動收盤結算完成（market=tw, USD/TWD=33.06）：總淨值 NT$1,027,671（累計報酬 +2.77%），對決無腦買 0050（+0.18%）超額報酬 Alpha +2.59%；S&P 500 同期 -4.03%；持倉市值 NT$252,602，現金儲備 NT$775,069。"
+      "commentary": "自動收盤結算完成（market=us, USD/TWD=33.01）：總淨值 NT$1,032,221（累計報酬 +3.22%），對決無腦買 0050（+0.18%）超額報酬 Alpha +3.04%；S&P 500 同期 +2.32%；持倉市值 NT$0，現金儲備 NT$1,032,221。"
     },
     {
       "date": "2026-12-16",
