@@ -3,8 +3,8 @@
   "inceptionDate": "2026-11-26",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2026-12-23 05:00:15 (台灣時間)",
-  "fxUsdTwd": 33.11,
+  "lastUpdated": "2026-12-23 05:30:14 (台灣時間)",
+  "fxUsdTwd": 33.09,
   "benchmarks": {
     "tw0050BasePrice": 92.85,
     "tw0050InitNetTwd": 998575,
@@ -18,7 +18,7 @@
     "totalReturnPct": 3.22,
     "tw0050NavTwd": 972764,
     "tw0050ReturnPct": -2.72,
-    "sp500ReturnPct": 2.32,
+    "sp500ReturnPct": 1.88,
     "alphaVs0050Pct": 5.94,
     "realizedPnlTwd": 32221,
     "unrealizedPnlTwd": 0,
@@ -27,7 +27,7 @@
     "cashRatioPct": 100.0,
     "winCount": 5,
     "lossCount": 7,
-    "marketRegime": "10Y美債 5.01% × VIX 17.0 · 右側分批風控運作中"
+    "marketRegime": "10Y美債 5.01% × VIX 17.4 · 右側分批風控運作中"
   },
   "positions": [],
   "pendingOrders": [
@@ -595,7 +595,7 @@
       "returnPct": 3.22,
       "tw0050NavTwd": 972764,
       "tw0050ReturnPct": -2.72,
-      "sp500ReturnPct": 2.32,
+      "sp500ReturnPct": 1.88,
       "note": "今日無觸發停損/停利或新條件單，現有 0 檔核心與對沖部位續抱追蹤中。"
     }
   ],
@@ -607,13 +607,13 @@
       "dailyChangePct": 0.0,
       "totalReturnPct": 3.22,
       "tw0050ReturnPct": -2.72,
-      "sp500ReturnPct": 2.32,
+      "sp500ReturnPct": 1.88,
       "alphaVs0050Pct": 5.94,
       "cashTwd": 1032221,
       "actions": [
         "今日無觸發停損/停利或新條件單，現有 0 檔核心與對沖部位續抱追蹤中。"
       ],
-      "commentary": "自動收盤結算完成（market=tw, USD/TWD=33.09）：總淨值 NT$1,032,221（累計報酬 +3.22%），對決無腦買 0050（-2.72%）超額報酬 Alpha +5.94%；S&P 500 同期 +2.32%；持倉市值 NT$0，現金儲備 NT$1,032,221。"
+      "commentary": "自動收盤結算完成（market=us, USD/TWD=33.09）：總淨值 NT$1,032,221（累計報酬 +3.22%），對決無腦買 0050（-2.72%）超額報酬 Alpha +5.94%；S&P 500 同期 +1.88%；持倉市值 NT$0，現金儲備 NT$1,032,221。"
     },
     {
       "date": "2026-12-21",
