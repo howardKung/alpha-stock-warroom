@@ -3,7 +3,7 @@
   "inceptionDate": "2026-11-26",
   "currency": "TWD",
   "initialCapitalTwd": 1000000,
-  "lastUpdated": "2026-12-22 13:20:15 (台灣時間)",
+  "lastUpdated": "2026-12-22 13:50:12 (台灣時間)",
   "fxUsdTwd": 33.09,
   "benchmarks": {
     "tw0050BasePrice": 92.85,
@@ -16,10 +16,10 @@
     "marketValueTwd": 0,
     "totalReturnTwd": 32221,
     "totalReturnPct": 3.22,
-    "tw0050NavTwd": 977603,
-    "tw0050ReturnPct": -2.24,
+    "tw0050NavTwd": 972764,
+    "tw0050ReturnPct": -2.72,
     "sp500ReturnPct": 2.32,
-    "alphaVs0050Pct": 5.46,
+    "alphaVs0050Pct": 5.94,
     "realizedPnlTwd": 32221,
     "unrealizedPnlTwd": 0,
     "totalFeesPaidTwd": 4637,
@@ -587,9 +587,34 @@
       "tw0050ReturnPct": 0.18,
       "sp500ReturnPct": 2.32,
       "note": "🎯【盤中限價達標停利成交】賣出 META Meta Platforms 5股 @ 726.73（已實現獲利 NT$+19,387）"
+    },
+    {
+      "date": "2026-12-22 (收盤)",
+      "navTwd": 1032221,
+      "cashTwd": 1032221,
+      "returnPct": 3.22,
+      "tw0050NavTwd": 972764,
+      "tw0050ReturnPct": -2.72,
+      "sp500ReturnPct": 2.32,
+      "note": "今日無觸發停損/停利或新條件單，現有 0 檔核心與對沖部位續抱追蹤中。"
     }
   ],
   "dailyReports": [
+    {
+      "date": "2026-12-22",
+      "navTwd": 1032221,
+      "dailyChangeTwd": 0,
+      "dailyChangePct": 0.0,
+      "totalReturnPct": 3.22,
+      "tw0050ReturnPct": -2.72,
+      "sp500ReturnPct": 2.32,
+      "alphaVs0050Pct": 5.94,
+      "cashTwd": 1032221,
+      "actions": [
+        "今日無觸發停損/停利或新條件單，現有 0 檔核心與對沖部位續抱追蹤中。"
+      ],
+      "commentary": "自動收盤結算完成（market=tw, USD/TWD=33.09）：總淨值 NT$1,032,221（累計報酬 +3.22%），對決無腦買 0050（-2.72%）超額報酬 Alpha +5.94%；S&P 500 同期 +2.32%；持倉市值 NT$0，現金儲備 NT$1,032,221。"
+    },
     {
       "date": "2026-12-21",
       "navTwd": 1032221,
