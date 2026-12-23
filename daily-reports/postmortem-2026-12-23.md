@@ -16,12 +16,7 @@
 - ✅ 減碼訊號準確：LITE 觸壓提示@688.41 後回落至 632.87（-8.07%）。
 
 ## 三、待大 Boss 審閱之規則調整提案（Pending Proposals）
-- 📋 **PROP-DIV2-DIV2_STALE_PENDING_ORDER-20261222**（`DIV2_STALE_PENDING_ORDER` · 近 14 日出現 `3` 次）
-  - 涉及檔案：`portfolio.json (pendingOrders)`
-  - 建議觀察方向：待命單觸發價與現價/20MA 差距過大，建議於下次週三/週日 AI 重審重校觸發與停損價。
-- 📋 **PROP-DIV2-DIV2_CRO_FILTER_STRICT-20261208**（`DIV2_CRO_FILTER_STRICT` · 近 14 日出現 `3` 次）
-  - 涉及檔案：`scripts/intraday_advisor.py / scripts/daily_settle.py`
-  - 建議觀察方向：大盤或匯率濾網擋下突破單後標的續漲，累計多次可評估微調濾網門檻或改為半倉試單。
-- 📋 **PROP-DIV2-DIV2_BAD_ENTRY-20261208**（`DIV2_BAD_ENTRY` · 近 14 日出現 `2` 次）
-  - 涉及檔案：`scripts/daily_settle.py / scripts/intraday_advisor.py`
-  - 建議觀察方向：檢視該進場條件單的量比、20MA 乖離或大盤逆風過濾條件是否過寬。
+- 目前無待決規則提案（大 Boss 已於 `2026-12-23` 全部拍板結案）：
+  - ✅ **PROP-DIV2-DIV2_STALE_PENDING_ORDER-20261222**（`approved`）：已撤銷 `6223.TWO`（旺矽）過時待命單。
+  - 🛑 **PROP-DIV2-DIV2_CRO_FILTER_STRICT-20261208**（`rejected`）：正式駁回放寬提案，永久保留 `^TWII >= 40,200` 鐵血濾網。
+  - ✅ **PROP-DIV2-DIV2_BAD_ENTRY-20261208**（`approved`）：已於 `daily_settle.py` / `intraday_advisor.py` 落地逆風防線（`VIX > 20` 且 `USD/TWD > 32.90` 時禁止季線 `50MA` 下方突破單成交）。

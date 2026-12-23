@@ -192,13 +192,20 @@ def execute_intraday_paper_trades(
         pull = po.get("pullbackBuyBelow")
         brk = po.get("breakoutBuyAbove")
 
-        # CRO macro filter gates
+        is_tw = po["market"].startswith("TW")
+
+        # CRO macro filter gates (Boss-approved 2026-12-23)
         macro_ok = True
         if sym == "3711.TW" and fx >= 32.90:
             macro_ok = False
         elif sym == "ANET" and vix >= 25.0:
             macro_ok = False
         elif sym == "6223.TWO" and twii_px < 40200:
+            macro_ok = False
+        if is_tw and brk and twii_px > 0 and twii_px < 40200 and not po.get("allowBelowTwiiFilter"):
+            macro_ok = False
+        ma50_val = po.get("ma50") or q.get("ma50")
+        if brk and vix > 20.0 and fx > 32.90 and ma50_val and px < float(ma50_val):
             macro_ok = False
 
         fill_px = None
@@ -211,7 +218,6 @@ def execute_intraday_paper_trades(
             fill_label = "尾盤確認突破買進成交"
 
         tw_count = sum(1 for p in pf["positions"] if p["market"].startswith("TW"))
-        is_tw = po["market"].startswith("TW")
 
         if fill_px is not None:
             if is_tw and tw_count >= 6:
@@ -433,7 +439,7 @@ def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: f
         is_us_mkt = str(o.get("market") or "").startswith("US")
         close_win = "15:40 ET 尾盤" if is_us_mkt else "13:10 尾盤"
 
-        # Extra CRO macro filter check
+        # Extra CRO macro filter check (Boss-approved 2026-12-23)
         macro_warn = ""
         if sym == "3711.TW" and fx >= 32.90:
             macro_warn = f"（⚠️ 注意台幣目前 {fx} 尚未升破 <32.90 濾網）"
@@ -441,6 +447,10 @@ def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: f
             macro_warn = f"（⚠️ 注意 VIX 目前 {vix} 尚未降至 <25 濾網）"
         elif sym == "6223.TWO" and twii_px < 40200:
             macro_warn = f"（⚠️ 注意大盤 {twii_px:,.0f} 尚未站上 40,200 濾網）"
+        elif (not is_us_mkt) and brk and twii_px > 0 and twii_px < 40200 and not o.get("allowBelowTwiiFilter"):
+            macro_warn = f"（⚠️ 系統性濾網：大盤 {twii_px:,.0f} 尚未站上 40,200 濾網）"
+        elif brk and vix > 20.0 and fx > 32.90 and (o.get("ma50") or q.get("ma50")) and px < float(o.get("ma50") or q.get("ma50")):
+            macro_warn = f"（⚠️ 逆風濾網：VIX {vix} > 20 且台幣 {fx} > 32.90，禁季線下突破單）"
         macro_blocked = bool(macro_warn)
 
         buy_v = classify_pending_buy_action(

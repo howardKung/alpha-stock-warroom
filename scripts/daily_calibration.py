@@ -509,12 +509,40 @@ def update_proposals_and_rolling(cal_log: dict, entry: dict, now_tw: datetime) -
 
     proposals = cal_log.get("ruleProposals", [])
     prop_by_code = {p.get("ruleCode"): p for p in proposals if p.get("status") == "pending_boss_review"}
+    resolved_at_by_code: dict[str, str] = {}
+    for p in proposals:
+        rc_p = p.get("ruleCode")
+        res_at = str(p.get("resolvedAt") or "")
+        if rc_p and p.get("status") in ("approved", "rejected", "resolved") and res_at:
+            if res_at > resolved_at_by_code.get(rc_p, ""):
+                resolved_at_by_code[rc_p] = res_at
+
+    post_res_counts: dict[str, int] = {}
+    post_res_evidence: dict[str, list[str]] = {}
+    post_res_red: dict[str, bool] = {}
+    for e in recent_14d:
+        e_date = str(e.get("date") or "")
+        seen_post: set[str] = set()
+        for f in e.get("findings", []):
+            rc = f.get("ruleCode", "")
+            if not rc:
+                continue
+            cutoff_date = resolved_at_by_code.get(rc, "")
+            if cutoff_date and e_date <= cutoff_date:
+                continue
+            if rc not in seen_post:
+                post_res_counts[rc] = post_res_counts.get(rc, 0) + 1
+                seen_post.add(rc)
+            post_res_evidence.setdefault(rc, []).append(f"[{e_date}] {f.get('detail','')}")
+            if f.get("severity") == "RED":
+                post_res_red[rc] = True
+
     escalated: list[dict] = []
 
-    for rc, cnt in rule_counts.items():
-        if cnt >= 2 or rule_has_red.get(rc):
+    for rc, cnt in post_res_counts.items():
+        if cnt >= 2 or post_res_red.get(rc):
             meta = RULE_META.get(rc, {})
-            evs = rule_latest_evidence.get(rc, [])[:5]
+            evs = post_res_evidence.get(rc, [])[:5]
             if rc in prop_by_code:
                 p = prop_by_code[rc]
                 prev_cnt = int(p.get("occurrences14d") or 0)

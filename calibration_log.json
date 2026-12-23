@@ -3088,7 +3088,7 @@
       "ruleCode": "DIV2_STALE_PENDING_ORDER",
       "ruleName": "待命條件單觸發價偏離最新均線",
       "targetFile": "portfolio.json (pendingOrders)",
-      "status": "pending_boss_review",
+      "status": "approved",
       "occurrences14d": 3,
       "evidence": [
         "[2026-12-23] 待命單 6223.TWO(旺矽) 觸發價 4200.0 距現價 3295.0 達 +27.5%，建議於下次重審重新校準價位。",
@@ -3097,14 +3097,16 @@
       ],
       "suggestedObservation": "待命單觸發價與現價/20MA 差距過大，建議於下次週三/週日 AI 重審重校觸發與停損價。",
       "createdAt": "2026-12-22",
-      "lastSeenAt": "2026-12-23"
+      "lastSeenAt": "2026-12-23",
+      "resolvedAt": "2026-12-23",
+      "bossDecision": "大 Boss 批准 AI 建議：已撤銷 6223.TWO（旺矽）過時待命單（portfolio.json pendingOrders 已清空）。"
     },
     {
       "id": "PROP-DIV2-DIV2_CRO_FILTER_STRICT-20261208",
       "ruleCode": "DIV2_CRO_FILTER_STRICT",
       "ruleName": "CRO 風控濾網過嚴／踏空強勢段",
       "targetFile": "scripts/intraday_advisor.py / scripts/daily_settle.py",
-      "status": "pending_boss_review",
+      "status": "rejected",
       "occurrences14d": 3,
       "evidence": [
         "[2026-12-11] 6223.TWO 突破觸發 4200.0 仍處未成交待命（受大盤/量比/CRO濾網 TWII=38880.12/VIX=25.55 擋單），現已漲至 4420.0（+5.2%）。",
@@ -3113,14 +3115,16 @@
       ],
       "suggestedObservation": "大盤或匯率濾網擋下突破單後標的續漲，累計多次可評估微調濾網門檻或改為半倉試單。",
       "createdAt": "2026-12-08",
-      "lastSeenAt": "2026-12-16"
+      "lastSeenAt": "2026-12-16",
+      "resolvedAt": "2026-12-23",
+      "bossDecision": "大 Boss 批准 AI 建議：正式駁回放寬濾網提案，永久保留 ^TWII >= 40,200 鐵血防線（已實證避開 6223.TWO -32.7% 崩跌）。"
     },
     {
       "id": "PROP-DIV2-DIV2_BAD_ENTRY-20261208",
       "ruleCode": "DIV2_BAD_ENTRY",
       "ruleName": "新進場即套牢／假突破風險",
       "targetFile": "scripts/daily_settle.py / scripts/intraday_advisor.py",
-      "status": "pending_boss_review",
+      "status": "approved",
       "occurrences14d": 2,
       "evidence": [
         "[2026-12-08] 3711.TW(日月光投控) 新進場(2026-12-04) 即回撤 -6.52%，懷疑假突破或大盤濾網不足。",
@@ -3128,7 +3132,9 @@
       ],
       "suggestedObservation": "檢視該進場條件單的量比、20MA 乖離或大盤逆風過濾條件是否過寬。",
       "createdAt": "2026-12-08",
-      "lastSeenAt": "2026-12-16"
+      "lastSeenAt": "2026-12-16",
+      "resolvedAt": "2026-12-23",
+      "bossDecision": "大 Boss 批准 AI 建議：已於 daily_settle.py / intraday_advisor.py 寫入逆風濾網（VIX > 20 且 USD/TWD > 32.90 時禁止季線 50MA 下方突破單成交）。"
     }
   ]
 }

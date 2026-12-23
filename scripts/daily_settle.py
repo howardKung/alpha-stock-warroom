@@ -33,8 +33,8 @@ TW_ETF_TAX_RATE = 0.001
 US_FRICTION_RATE = 0.001
 
 
-def fetch_price_and_ma20(symbol: str) -> tuple[float | None, float | None]:
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=2mo&interval=1d"
+def fetch_price_and_mas(symbol: str) -> tuple[float | None, float | None, float | None]:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=4mo&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
@@ -49,12 +49,18 @@ def fetch_price_and_ma20(symbol: str) -> tuple[float | None, float | None]:
         elif closes:
             px = round(float(closes[-1]), 2)
         else:
-            return None, None
+            return None, None, None
 
         ma20 = round(sum(closes[-20:]) / min(20, len(closes)), 2) if closes else px
-        return px, ma20
+        ma50 = round(sum(closes[-50:]) / min(50, len(closes)), 2) if len(closes) >= 20 else None
+        return px, ma20, ma50
     except Exception:
-        return None, None
+        return None, None, None
+
+
+def fetch_price_and_ma20(symbol: str) -> tuple[float | None, float | None]:
+    px, ma20, _ = fetch_price_and_mas(symbol)
+    return px, ma20
 
 
 def fetch_latest_price(symbol: str) -> float | None:
@@ -169,7 +175,7 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
             still_pending.append(po)
             continue
 
-        px, ma20 = fetch_price_and_ma20(po["symbol"])
+        px, ma20, ma50 = fetch_price_and_mas(po["symbol"])
         if px is None:
             still_pending.append(po)
             continue
@@ -184,7 +190,11 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         else:
             triggered = brk_hit
 
-        # CRO macro filters (parity with intraday_advisor.py)
+        is_tw = po["market"].startswith("TW")
+
+        # CRO macro filters (parity with intraday_advisor.py; Boss-approved 2026-12-23):
+        # 1. Permanent TW systemic filter: ^TWII >= 40,200 for TW breakout entries
+        # 2. Macro headwind filter: when VIX > 20 and USD/TWD > 32.90, block sub-50MA breakout entries
         macro_ok = True
         sym = po["symbol"]
         if sym == "3711.TW" and fx >= 32.90:
@@ -192,6 +202,10 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         elif sym == "ANET" and vix_px > 0 and vix_px >= 25.0:
             macro_ok = False
         elif sym == "6223.TWO" and twii_px > 0 and twii_px < 40200:
+            macro_ok = False
+        if is_tw and brk_hit and not pull_hit and twii_px > 0 and twii_px < 40200 and not po.get("allowBelowTwiiFilter"):
+            macro_ok = False
+        if brk_hit and not pull_hit and vix_px > 20.0 and fx > 32.90 and ma50 and px < ma50:
             macro_ok = False
 
         # Anti-FOMO guard for breakout entries: block if > +15% above 20MA
@@ -201,7 +215,6 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
             anti_fomo_ok = False
 
         tw_count = sum(1 for p in pf["positions"] if p["market"].startswith("TW"))
-        is_tw = po["market"].startswith("TW")
 
         if triggered and macro_ok and anti_fomo_ok:
             cost_twd, fee = calc_buy_cost_twd(po["market"], po["shares"], px, fx)

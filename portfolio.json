@@ -30,19 +30,7 @@
     "marketRegime": "10Y美債 5.01% × VIX 17.4 · 右側分批風控運作中"
   },
   "positions": [],
-  "pendingOrders": [
-    {
-      "symbol": "6223.TWO",
-      "name": "旺矽",
-      "market": "TW",
-      "ruleType": "BREAKOUT_ABOVE",
-      "breakoutBuyAbove": 4200.0,
-      "shares": 13,
-      "targetPrice": 4950.0,
-      "stopLoss": 3950.0,
-      "note": "【CRO 降級次順位】探針卡龍頭但破年線 -17.7%，強制加掛大盤 ^TWII >= 40,200 與量比 >= 1.25x 濾網。"
-    }
-  ],
+  "pendingOrders": [],
   "cashReserveFloorTwd": 120000,
   "insiderRadar": [
     {
