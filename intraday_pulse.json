@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-25 02:20:13 (台灣時間)",
-  "updatedEpochMs": 1798136413164,
+  "updatedAt": "2026-12-25 02:40:13 (台灣時間)",
+  "updatedEpochMs": 1798137613561,
   "intervalMinutes": 20,
   "sessionCode": "US_QUIET_SCAN",
-  "checkpointLabel": "🔎 美股盤中 20m 巡檢撮合 (02:20)",
-  "overallStrategy": "🟢 盤中持續追蹤 3 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
+  "checkpointLabel": "🔎 美股盤中 20m 巡檢撮合 (02:40)",
+  "overallStrategy": "🟢 盤中持續追蹤 4 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
   "executedTrades": [],
   "bossActionableSignals": [
     {
@@ -27,6 +27,13 @@
       "actionVerdict": "🟠 已達減碼區・建議分批賣出",
       "title": "SPCX (SpaceX / Space Exploration) 現價 155.15 觸及目標/壓力區 148.0",
       "detail": "現價 155.15（+0.15%）逼近／觸及壓力觀察價 148.0，若量縮留上影線可逢彈分批賣出減碼降風險。"
+    },
+    {
+      "key": "BOSS_US:BE:NEAR_DEFENSE",
+      "type": "🟠 美股貼近防守底線",
+      "actionVerdict": "⚠️ 尚未破線・暫不賣亦不攤平",
+      "title": "BE (Bloom Energy) 現價 212.42（逼近防守死線 208.0）",
+      "detail": "現價 212.42 強勢站上月線 192.25（+10.49%），結構領先群組；上檔觀察 255.0、防守 208.0。"
     }
   ],
   "alertedToday": {
@@ -56,7 +63,7 @@
     "soxPrice": 9743.25,
     "soxChangePct": -0.9,
     "usdTwd": 32.98,
-    "vix": 14.81,
+    "vix": 14.82,
     "usOvernightBar": []
   },
   "positionAdvices": [],
@@ -410,6 +417,29 @@
       "priority": 2
     },
     {
+      "symbol": "BE",
+      "code": "BE",
+      "name": "Bloom Energy",
+      "quadrant": "Q1",
+      "sector": "AI 資料中心固態氧化物燃料電池電力（SOFC）",
+      "intradayPrice": 212.42,
+      "dayChangePct": -2.34,
+      "ma20": 192.25,
+      "ma50": 200.17,
+      "ma200": 227.64,
+      "vsMa20Pct": 10.49,
+      "vsMa200Pct": -6.69,
+      "defenseStop": 208.0,
+      "resistanceOrTrim": 255.0,
+      "badge": "🟢 站上月線強勢續抱",
+      "advice": "現價 212.42 強勢站上月線 192.25（+10.49%），結構領先群組；上檔觀察 255.0、防守 208.0。",
+      "actionStatus": "WATCH_NEAR_STOP",
+      "actionLabel": "⚠️暫不賣(近死線)",
+      "shouldActNow": false,
+      "actionSide": "HOLD",
+      "priority": 2
+    },
+    {
       "symbol": "OKLO",
       "code": "OKLO",
       "name": "Oklo Inc.",
@@ -451,29 +481,6 @@
       "advice": "現價 632.33 強勢站上月線 581.06（+8.82%），結構領先群組；上檔觀察 680.0、防守 510.0。",
       "actionStatus": "HOLD",
       "actionLabel": "⚪暫不買賣・續抱",
-      "shouldActNow": false,
-      "actionSide": "HOLD",
-      "priority": 2
-    },
-    {
-      "symbol": "BE",
-      "code": "BE",
-      "name": "Bloom Energy",
-      "quadrant": "Q1",
-      "sector": "AI 資料中心固態氧化物燃料電池電力（SOFC）",
-      "intradayPrice": 213.98,
-      "dayChangePct": -1.62,
-      "ma20": 192.25,
-      "ma50": 200.17,
-      "ma200": 227.64,
-      "vsMa20Pct": 11.3,
-      "vsMa200Pct": -6.0,
-      "defenseStop": 208.0,
-      "resistanceOrTrim": 255.0,
-      "badge": "🟢 站上月線強勢續抱",
-      "advice": "現價 213.98 強勢站上月線 192.25（+11.30%），結構領先群組；上檔觀察 255.0、防守 208.0。",
-      "actionStatus": "WATCH_NEAR_STOP",
-      "actionLabel": "⚠️暫不賣(近死線)",
       "shouldActNow": false,
       "actionSide": "HOLD",
       "priority": 2
@@ -642,8 +649,22 @@
   ],
   "scanHistoryToday": {
     "date": "2026-12-25",
-    "totalRuns": 8,
+    "totalRuns": 9,
     "runs": [
+      {
+        "time": "02:40:13",
+        "label": "🔎 美股盤中 20m 巡檢撮合 (02:40)",
+        "twiiPrice": 38040.02,
+        "twiiChangePct": -3.75,
+        "navTwd": 1032221,
+        "alphaPct": 7.23,
+        "quotesChecked": 33,
+        "tradesCount": 0,
+        "activeBossSignals": 4,
+        "newBossSignals": 0,
+        "tgPushed": false,
+        "note": "✅ 巡檢 33 檔報價正常｜無新增訊號（靜默更新網頁，不洗版 TG）"
+      },
       {
         "time": "02:20:13",
         "label": "🔎 美股盤中 20m 巡檢撮合 (02:20)",
