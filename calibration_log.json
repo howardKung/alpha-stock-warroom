@@ -2,9 +2,9 @@
   "division": "div2",
   "roleName": "🧭 策略復盤校準官",
   "policy": "只客觀記帳與提出規則誤差觀察提案，絕不自動修改策略參數或下單。",
-  "updatedAt": "2026-12-23 08:25:13 TWT",
-  "latestDate": "2026-12-23",
-  "latestGrade": "YELLOW",
+  "updatedAt": "2026-12-24 08:25:13 TWT",
+  "latestDate": "2026-12-24",
+  "latestGrade": "GREEN",
   "rolling14d": {
     "runs": 8,
     "greenCount": 4,
@@ -2621,9 +2621,247 @@
           "title": "AXTI (AXT Inc.) 現價 34.58（逼近防守死線 34.0）"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "navTwd": 1032221,
+      "alphaVs0050Pct": 9.6,
+      "watchPrices": {
+        "8112.TW": {
+          "code": "8112",
+          "name": "至上",
+          "quadrant": "Q1",
+          "price": 78.1,
+          "ma20": 77.32
+        },
+        "2449.TW": {
+          "code": "2449",
+          "name": "京元電子",
+          "quadrant": "Q2",
+          "price": 162.5,
+          "ma20": 178.32
+        },
+        "2420.TW": {
+          "code": "2420",
+          "name": "新巨",
+          "quadrant": "Q2",
+          "price": 48.3,
+          "ma20": 48.02
+        },
+        "8422.TW": {
+          "code": "8422",
+          "name": "可寧衛",
+          "quadrant": "Q3",
+          "price": 22.7,
+          "ma20": 22.43
+        },
+        "00991A.TW": {
+          "code": "00991A",
+          "name": "復華未來50主動ETF",
+          "quadrant": "Q3",
+          "price": 10.37,
+          "ma20": 12.08
+        },
+        "3037.TW": {
+          "code": "3037",
+          "name": "欣興",
+          "quadrant": "Q3",
+          "price": 532.0,
+          "ma20": 665.45
+        },
+        "8110.TW": {
+          "code": "8110",
+          "name": "華東",
+          "quadrant": "Q4",
+          "price": 30.05,
+          "ma20": 31.31
+        },
+        "2329.TW": {
+          "code": "2329",
+          "name": "華泰",
+          "quadrant": "Q4",
+          "price": 27.45,
+          "ma20": 30.62
+        },
+        "2428.TW": {
+          "code": "2428",
+          "name": "興勤",
+          "quadrant": "Q4",
+          "price": 157.0,
+          "ma20": 156.3
+        },
+        "1527.TW": {
+          "code": "1527",
+          "name": "鑽全",
+          "quadrant": "Q4",
+          "price": 26.15,
+          "ma20": 26.38
+        },
+        "BE": {
+          "code": "BE",
+          "name": "Bloom Energy",
+          "quadrant": "Q1",
+          "price": 217.42,
+          "ma20": 192.25
+        },
+        "SPCX": {
+          "code": "SPCX",
+          "name": "SpaceX / Space Exploration",
+          "quadrant": "Q1",
+          "price": 154.91,
+          "ma20": 139.66
+        },
+        "QCOM": {
+          "code": "QCOM",
+          "name": "Qualcomm",
+          "quadrant": "Q1",
+          "price": 164.19,
+          "ma20": 162.6
+        },
+        "NVDA": {
+          "code": "NVDA",
+          "name": "NVIDIA",
+          "quadrant": "Q2",
+          "price": 140.81,
+          "ma20": 140.19
+        },
+        "NASA": {
+          "code": "NASA",
+          "name": "Tema Space Innovators ETF",
+          "quadrant": "Q2",
+          "price": 20.82,
+          "ma20": 19.64
+        },
+        "LITE": {
+          "code": "LITE",
+          "name": "Lumentum Holdings",
+          "quadrant": "Q3",
+          "price": 643.99,
+          "ma20": 581.06
+        },
+        "MRVL": {
+          "code": "MRVL",
+          "name": "Marvell Technology",
+          "quadrant": "Q3",
+          "price": 164.58,
+          "ma20": 151.88
+        },
+        "DRAM": {
+          "code": "DRAM",
+          "name": "Roundhill Memory ETF",
+          "quadrant": "Q3",
+          "price": 40.87,
+          "ma20": 40.48
+        },
+        "KMEM": {
+          "code": "KMEM",
+          "name": "Kurv Memory Select ETF",
+          "quadrant": "Q3",
+          "price": 13.49,
+          "ma20": 13.22
+        },
+        "NOK": {
+          "code": "NOK",
+          "name": "Nokia",
+          "quadrant": "Q3",
+          "price": 8.29,
+          "ma20": 7.8
+        },
+        "AXTI": {
+          "code": "AXTI",
+          "name": "AXT Inc.",
+          "quadrant": "Q3",
+          "price": 36.6,
+          "ma20": 36.02
+        },
+        "MUU": {
+          "code": "MUU",
+          "name": "Direxion Daily MU Bull 2X",
+          "quadrant": "Q4",
+          "price": 13.86,
+          "ma20": 13.15
+        },
+        "PL": {
+          "code": "PL",
+          "name": "Planet Labs",
+          "quadrant": "Q4",
+          "price": 12.81,
+          "ma20": 11.78
+        },
+        "OKLO": {
+          "code": "OKLO",
+          "name": "Oklo Inc.",
+          "quadrant": "Q4",
+          "price": 20.46,
+          "ma20": 20.16
+        },
+        "APLD": {
+          "code": "APLD",
+          "name": "Applied Digital",
+          "quadrant": "Q4",
+          "price": 11.58,
+          "ma20": 12.76
+        }
+      },
+      "pendingOrders": [],
+      "signals": [
+        {
+          "key": "BOSS_US:APLD:STOP_BREACH",
+          "code": "APLD",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "APLD (Applied Digital) 現價 11.58 <= 防守價 13.0"
+        },
+        {
+          "key": "BOSS_US:NVDA:STOP_BREACH",
+          "code": "NVDA",
+          "kind": "STOP_BREACH",
+          "type": "🚨 美股跌破防守線建議",
+          "title": "NVDA (NVIDIA) 現價 140.81 <= 防守價 142.0"
+        },
+        {
+          "key": "BOSS_US:SPCX:TRIM_ZONE",
+          "code": "SPCX",
+          "kind": "TRIM_ZONE",
+          "type": "💰 美股達反彈減碼／觀察區",
+          "title": "SPCX (SpaceX / Space Exploration) 現價 154.91 觸及目標/壓力區 148.0"
+        },
+        {
+          "key": "BOSS_US:MUU:TRIM_ZONE",
+          "code": "MUU",
+          "kind": "TRIM_ZONE",
+          "type": "💰 美股達反彈減碼／觀察區",
+          "title": "MUU (Direxion Daily MU Bull 2X) 現價 13.86 觸及目標/壓力區 14.0"
+        }
+      ]
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-24",
+      "timestamp": "2026-12-24 08:25:13 TWT",
+      "grade": "GREEN",
+      "baselineInitialized": false,
+      "navTwd": 1032221,
+      "alphaVs0050Pct": 9.6,
+      "findingCount": 0,
+      "goodCallCount": 3,
+      "findings": [],
+      "goodCalls": [
+        {
+          "symbol": "ANET",
+          "detail": "✅ 停利妥當：ANET@228.44 鎖利後最新 231.83（+1.48%），未明顯賣飛。"
+        },
+        {
+          "symbol": "PLTR",
+          "detail": "✅ 停利妥當：PLTR@210.12 鎖利後最新 207.83（-1.09%），未明顯賣飛。"
+        },
+        {
+          "symbol": "META",
+          "detail": "✅ 停利妥當：META@726.73 鎖利後最新 730.22（+0.48%），未明顯賣飛。"
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "timestamp": "2026-12-23 08:25:13 TWT",
