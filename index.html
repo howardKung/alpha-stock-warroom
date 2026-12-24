@@ -228,6 +228,7 @@
       <button class="tab-btn active" data-tab="holdings">🎯 分析結果 vs 預期目標 vs 實際績效</button>
       <button class="tab-btn tab-btn-news" data-tab="boss">🇹🇼 大 Boss 台股 10 檔</button>
       <button class="tab-btn tab-btn-news" data-tab="boss-us">🇺🇸 大 Boss 美股 15 檔</button>
+      <button class="tab-btn tab-btn-news" data-tab="themes" id="tab-btn-themes">🔥 二部追蹤題材清單</button>
       <button class="tab-btn" data-tab="daily">📅 每日投資結果報告 (Daily Reports)</button>
       <button class="tab-btn" data-tab="research">🏛️ 二部總經・供應鏈・風控研報摘要</button>
       <button class="tab-btn tab-btn-news" data-tab="news">📰 大 Boss 情報早報 ＆ 社群輿情站</button>
@@ -415,6 +416,28 @@
         </div>
         <div id="boss-us-activation-box" class="grid-2"></div>
       </div>
+    </section>
+
+    <!-- Tab: Division 2 Tracked Themes Watchlist -->
+    <section id="tab-themes" class="hidden">
+      <div class="card" style="border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(38, 28, 12, 0.92));">
+        <div class="card-title">
+          <span>🔥 二部題材追蹤總覽（自動雷達 0-額度即時立案 · 建立時間 / 均線乖離 / CRO 狀態一覽）</span>
+          <span id="themes-sync-badge" class="tag">載入題材清單中...</span>
+        </div>
+        <div id="themes-summary-pills" class="bench-pills" style="margin-bottom: 12px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+          <div id="themes-status-filters" style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="tab-btn active" data-tfilter="ALL" style="padding:6px 12px; font-size:12px;">📋 全部題材</button>
+            <button class="tab-btn" data-tfilter="HEALTHY" style="padding:6px 12px; font-size:12px;">🟢 只看健康多頭</button>
+            <button class="tab-btn" data-tfilter="OVERHEATED" style="padding:6px 12px; font-size:12px;">🚨 只看過熱禁追(&gt;15%)</button>
+            <button class="tab-btn" data-tfilter="AUTO" style="padding:6px 12px; font-size:12px;">🤖 自動雷達立案</button>
+            <button class="tab-btn" data-tfilter="HOT" style="padding:6px 12px; font-size:12px;">🔥 今日熱度上榜</button>
+          </div>
+          <input id="themes-search-input" type="search" placeholder="🔍 搜尋題材、代號或股名（例：力旺、CPO、3491）..." style="background:rgba(15,23,42,0.9); color:#f8fafc; border:1px solid rgba(148,163,184,0.35); border-radius:8px; padding:6px 12px; font-size:12.5px; min-width:260px;" />
+        </div>
+      </div>
+      <div id="themes-cards-container"></div>
     </section>
 
     <!-- Tab 2: Daily Investment Reports -->
@@ -1070,10 +1093,12 @@
       renderNewsList("news-macro-box", sec.globalMacroTariff);
       renderNewsList("news-ai-box", sec.aiToolsCashflow);
       renderNewsList("news-twcrypto-box", sec.twTrendingCrypto);
+      NEWS_DATA = NEWS;
+      if (typeof renderThemeWatchlists === "function") renderThemeWatchlists();
     }
 
     function activateMainTab(target) {
-      const tabs = ["holdings", "boss", "boss-us", "daily", "research", "news", "traffic"];
+      const tabs = ["holdings", "boss", "boss-us", "themes", "daily", "research", "news", "traffic"];
       if (!tabs.includes(target)) return;
       document.querySelectorAll(".tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
       tabs.forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== target));
@@ -1088,8 +1113,27 @@
 
     let BOSS_CFG = null;
     let PULSE_DATA = null;
+    let NEWS_DATA = null;
     let selectedQuad = "ALL";
     let selectedUsQuad = "ALL";
+    let selectedThemeFilter = "ALL";
+    let themeSearchQuery = "";
+
+    document.querySelectorAll("#themes-status-filters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedThemeFilter = btn.dataset.tfilter || "ALL";
+        document.querySelectorAll("#themes-status-filters button").forEach(b => b.classList.toggle("active", b.dataset.tfilter === selectedThemeFilter));
+        renderThemeWatchlists();
+      });
+    });
+
+    const themeSearchEl = document.getElementById("themes-search-input");
+    if (themeSearchEl) {
+      themeSearchEl.addEventListener("input", () => {
+        themeSearchQuery = (themeSearchEl.value || "").trim().toLowerCase();
+        renderThemeWatchlists();
+      });
+    }
 
     document.querySelectorAll("#boss-quad-filters button").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1533,10 +1577,168 @@
       }
     }
 
+    function classifyThemeTicker(tk) {
+      const p = Number(tk.lastPrice || 0);
+      const m20 = Number(tk.ma20 || 0);
+      const m50 = Number(tk.ma50 || 0);
+      const m200 = Number(tk.ma200 || 0);
+      const bias20 = (p > 0 && m20 > 0) ? ((p / m20) - 1) * 100 : null;
+      const trig = String(tk.watchTrigger || "");
+      if ((bias20 !== null && bias20 > 15) || trig.includes("🚨")) {
+        return { key: "OVERHEATED", badge: "🚨 過熱禁追", color: "#f87171", bias20 };
+      }
+      if ((p > m20 && p > m50 && (m200 <= 0 || p > m200)) || trig.startsWith("🟢")) {
+        return { key: "HEALTHY", badge: "🟢 健康多頭", color: "#34d399", bias20 };
+      }
+      if ((m20 > 0 && p > m20) || trig.startsWith("🟡")) {
+        return { key: "ABOVE20", badge: "🟡 站上月線", color: "#fbbf24", bias20 };
+      }
+      return { key: "BELOW", badge: "⚪ 壓線觀望", color: "#94a3b8", bias20 };
+    }
+
+    function renderThemeWatchlists() {
+      const container = document.getElementById("themes-cards-container");
+      const pillsEl = document.getElementById("themes-summary-pills");
+      const badgeEl = document.getElementById("themes-sync-badge");
+      const tabBtn = document.getElementById("tab-btn-themes");
+      if (!container || !BOSS_CFG || !BOSS_CFG.themeWatchlists) return;
+
+      const tw = BOSS_CFG.themeWatchlists;
+      const themes = Array.isArray(tw.themes) ? tw.themes : [];
+      if (tabBtn) tabBtn.textContent = `🔥 二部追蹤題材清單 (${themes.length})`;
+      if (badgeEl) badgeEl.textContent = `最後更新：${tw.updatedAt || "--"}`;
+
+      // Map live heat scores from news_feed.json themeRadar if loaded
+      const heatMap = {};
+      const radarHot = (NEWS_DATA && NEWS_DATA.themeRadar && NEWS_DATA.themeRadar.hotThemes) || [];
+      radarHot.forEach(h => { if (h && h.id) heatMap[h.id] = h; });
+
+      let totalTickers = 0, healthyCnt = 0, above20Cnt = 0, overheatedCnt = 0, belowCnt = 0, autoCnt = 0;
+      themes.forEach(th => {
+        if (th.autoTrackedAt || th.trackSource === "自動雷達立案") autoCnt++;
+        (th.tickers || []).forEach(tk => {
+          totalTickers++;
+          const st = classifyThemeTicker(tk);
+          if (st.key === "HEALTHY") healthyCnt++;
+          else if (st.key === "OVERHEATED") overheatedCnt++;
+          else if (st.key === "ABOVE20") above20Cnt++;
+          else belowCnt++;
+        });
+      });
+
+      if (pillsEl) {
+        pillsEl.innerHTML = `
+          <span class="bench-pill">📋 追蹤題材：<strong>${themes.length}</strong> 大類（共 <strong>${totalTickers}</strong> 檔）</span>
+          <span class="bench-pill" style="border-color:rgba(56,189,248,0.45); color:#7dd3fc;">🤖 自動雷達立案：<strong>${autoCnt}</strong> 類</span>
+          <span class="bench-pill" style="border-color:rgba(16,185,129,0.45); color:#34d399;">🟢 站穩三線健康多頭：<strong>${healthyCnt}</strong> 檔</span>
+          <span class="bench-pill" style="border-color:rgba(251,191,36,0.45); color:#fde68a;">🟡 站上月線觀察：<strong>${above20Cnt}</strong> 檔</span>
+          <span class="bench-pill" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">🚨 乖離&gt;15% 過熱禁追：<strong>${overheatedCnt}</strong> 檔</span>
+          <span class="bench-pill" style="color:var(--muted);">⚪ 壓線觀望：<strong>${belowCnt}</strong> 檔</span>
+        `;
+      }
+
+      // Sort newest-created themes first so Boss immediately sees latest discoveries
+      const sortedThemes = [...themes].sort((a, b) => {
+        const ta = String(a.createdAt || a.autoTrackedAt || "");
+        const tb = String(b.createdAt || b.autoTrackedAt || "");
+        return tb.localeCompare(ta);
+      });
+
+      const q = themeSearchQuery;
+      const cardsHtml = sortedThemes.map(th => {
+        const isAuto = Boolean(th.autoTrackedAt || th.trackSource === "自動雷達立案");
+        const hotInfo = heatMap[th.id] || null;
+        if (selectedThemeFilter === "AUTO" && !isAuto) return "";
+        if (selectedThemeFilter === "HOT" && !hotInfo) return "";
+
+        const themeNameMatch = !q || String(th.name || "").toLowerCase().includes(q) || String(th.id || "").toLowerCase().includes(q);
+        const tickers = (th.tickers || []).filter(tk => {
+          const st = classifyThemeTicker(tk);
+          if (selectedThemeFilter === "HEALTHY" && st.key !== "HEALTHY") return false;
+          if (selectedThemeFilter === "OVERHEATED" && st.key !== "OVERHEATED") return false;
+          if (!themeNameMatch) {
+            const hay = `${tk.symbol || ""} ${tk.name || ""} ${tk.role || ""} ${tk.watchTrigger || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (tickers.length === 0) return "";
+
+        const createdLabel = th.createdAt || th.autoTrackedAt || "歷史建檔";
+        const srcLabel = th.trackSource || (isAuto ? "自動雷達立案" : "手動建檔");
+        const srcBadgeStyle = isAuto
+          ? "border:1px solid rgba(56,189,248,0.5); color:#7dd3fc; background:rgba(14,165,233,0.12);"
+          : "border:1px solid rgba(251,191,36,0.45); color:#fde68a; background:rgba(245,158,11,0.10);";
+        const hotBadgeHtml = hotInfo
+          ? `<span class="tag" style="border:1px solid rgba(248,113,113,0.6); color:#fca5a5; background:rgba(239,68,68,0.15);">${escHtml(hotInfo.heatBadge || "🔥 熱度上榜")} · 熱度 ${Number(hotInfo.score || 0)}</span>`
+          : "";
+
+        const rowsHtml = tickers.map(tk => {
+          const st = classifyThemeTicker(tk);
+          const p = Number(tk.lastPrice || 0);
+          const m20 = Number(tk.ma20 || 0);
+          const m50 = Number(tk.ma50 || 0);
+          const m200 = Number(tk.ma200 || 0);
+          const biasStr = st.bias20 !== null ? `${st.bias20 >= 0 ? "+" : ""}${st.bias20.toFixed(1)}%` : "--";
+          const biasColor = st.bias20 === null ? "var(--muted)" : (st.bias20 > 15 ? "#f87171" : (st.bias20 >= 0 ? "#34d399" : "#94a3b8"));
+          return `
+            <tr>
+              <td style="font-family:ui-monospace, monospace; font-weight:700; white-space:nowrap;">${escHtml(tk.symbol || "")}</td>
+              <td style="font-weight:700; white-space:nowrap;">${escHtml(tk.name || "")}</td>
+              <td style="font-size:12px; color:var(--muted);">${escHtml(tk.role || "")}</td>
+              <td style="text-align:right; font-family:ui-monospace, monospace; font-weight:700;">${p ? p.toLocaleString() : "--"}</td>
+              <td style="text-align:center; font-family:ui-monospace, monospace; font-size:11.5px; color:var(--muted); white-space:nowrap;">
+                ${m20 || "--"} / ${m50 || "--"} / ${m200 || "--"}
+              </td>
+              <td style="text-align:right; font-family:ui-monospace, monospace; font-weight:800; color:${biasColor}; white-space:nowrap;">${biasStr}</td>
+              <td style="white-space:nowrap;"><span style="font-size:11.5px; font-weight:800; color:${st.color};">${st.badge}</span></td>
+              <td style="font-size:12px; line-height:1.45;">${escHtml(tk.watchTrigger || "")}</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div class="card" style="margin-bottom:16px; border-color:${hotInfo ? "rgba(248,113,113,0.45)" : (isAuto ? "rgba(56,189,248,0.35)" : "rgba(148,163,184,0.28)")};">
+            <div class="card-title" style="flex-wrap:wrap; gap:8px;">
+              <span style="font-size:15px; font-weight:800;">${escHtml(th.name || th.id)}</span>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                ${hotBadgeHtml}
+                <span class="tag" style="${srcBadgeStyle}">${isAuto ? "🤖" : "📌"} ${escHtml(srcLabel)}</span>
+                <span class="tag" style="color:var(--muted);">🕒 建立：${escHtml(String(createdLabel).replace(" (台灣時間)", ""))}</span>
+                <span class="tag">共 ${tickers.length} 檔</span>
+              </div>
+            </div>
+            ${th.croRule ? `<div class="impact-box gold" style="margin-bottom:10px; font-size:12.5px;"><strong>🛡️ CRO 風控守門規則：</strong>${escHtml(th.croRule)}</div>` : ""}
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>代號</th>
+                    <th>名稱</th>
+                    <th>供應鏈角色</th>
+                    <th style="text-align:right;">最新價</th>
+                    <th style="text-align:center;">20MA / 50MA / 200MA</th>
+                    <th style="text-align:right;">20MA乖離</th>
+                    <th>狀態</th>
+                    <th>目前狀況與 CRO 操作判定</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).filter(Boolean).join("");
+
+      container.innerHTML = cardsHtml || `<div class="card" style="text-align:center; color:var(--muted); padding:28px;">目前篩選條件下無符合的題材標的，請切換篩選按鈕或清除搜尋關鍵字。</div>`;
+    }
+
     async function loadBossWatchlist() {
       try {
         BOSS_CFG = await fetchJsonWithFallback("boss_watchlist.json");
         renderBossRadar();
+        renderThemeWatchlists();
       } catch (e) {
         const badgeEl = document.getElementById("boss-sync-badge");
         if (badgeEl) badgeEl.textContent = "載入失敗：" + e.message;
