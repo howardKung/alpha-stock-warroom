@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25 12:20:11 (台灣時間)",
-  "updatedEpochMs": 1798172411507,
+  "updatedAt": "2026-12-25 12:40:10 (台灣時間)",
+  "updatedEpochMs": 1798173610995,
   "intervalMinutes": 20,
   "sessionCode": "TW_QUIET_SCAN",
-  "checkpointLabel": "🔎 台股盤中 20m 巡檢撮合 (12:20)",
+  "checkpointLabel": "🔎 台股盤中 20m 巡檢撮合 (12:40)",
   "overallStrategy": "🟢 盤中持續追蹤 8 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
   "executedTrades": [],
   "bossActionableSignals": [
@@ -90,7 +90,7 @@
     "cashTwd": 1032221
   },
   "marketPulse": {
-    "twiiPrice": 38040.0,
+    "twiiPrice": 38040.02,
     "twiiChangePct": 2.06,
     "tw0050Price": 89.25,
     "tw0050ChangePct": 2.53,
@@ -98,7 +98,7 @@
     "spxChangePct": 0.71,
     "soxPrice": 9743.25,
     "soxChangePct": -0.9,
-    "usdTwd": 32.98,
+    "usdTwd": 32.99,
     "vix": 14.82,
     "usOvernightBar": [
       {
@@ -749,8 +749,22 @@
   ],
   "scanHistoryToday": {
     "date": "2026-12-25",
-    "totalRuns": 27,
+    "totalRuns": 28,
     "runs": [
+      {
+        "time": "12:40:10",
+        "label": "🔎 台股盤中 20m 巡檢撮合 (12:40)",
+        "twiiPrice": 38040.02,
+        "twiiChangePct": 2.06,
+        "navTwd": 1032221,
+        "alphaPct": 7.23,
+        "quotesChecked": 33,
+        "tradesCount": 0,
+        "activeBossSignals": 8,
+        "newBossSignals": 0,
+        "tgPushed": false,
+        "note": "✅ 巡檢 33 檔報價正常｜無新增訊號（靜默更新網頁，不洗版 TG）"
+      },
       {
         "time": "12:20:11",
         "label": "🔎 台股盤中 20m 巡檢撮合 (12:20)",
