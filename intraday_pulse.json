@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-26 04:20:12 (台灣時間)",
-  "updatedEpochMs": 1798230012285,
+  "updatedAt": "2026-12-26 04:40:28 (台灣時間)",
+  "updatedEpochMs": 1798231228988,
   "intervalMinutes": 20,
-  "sessionCode": "US_QUIET_SCAN",
-  "checkpointLabel": "🔎 美股盤中 20m 巡檢撮合 (04:20)",
+  "sessionCode": "US_PRECLOSE",
+  "checkpointLabel": "⚡ 美股尾盤收盤前決策＆買賣執行哨",
   "overallStrategy": "🟢 盤中持續追蹤 4 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
   "executedTrades": [],
   "bossActionableSignals": [
@@ -12,14 +12,14 @@
       "type": "🚨 美股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
       "title": "APLD (Applied Digital) 現價 11.76 <= 防守價 13.0",
-      "detail": "現價 11.76 跌破關鍵防守線 13.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。"
+      "detail": "現價 11.76 跌破關鍵防守線 13.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
     },
     {
       "key": "BOSS_US:NVDA:STOP_BREACH",
       "type": "🚨 美股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
       "title": "NVDA (NVIDIA) 現價 141.83 <= 防守價 142.0",
-      "detail": "現價 141.83 跌破關鍵防守線 142.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。"
+      "detail": "現價 141.83 跌破關鍵防守線 142.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
     },
     {
       "key": "BOSS_US:SPCX:TRIM_ZONE",
@@ -108,7 +108,7 @@
       "defenseStop": 710.0,
       "resistanceOrTrim": 780.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 561.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 561.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -131,7 +131,7 @@
       "defenseStop": 12.3,
       "resistanceOrTrim": 15.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 10.78 跌破關鍵防守線 12.3！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 10.78 跌破關鍵防守線 12.3！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -177,7 +177,7 @@
       "defenseStop": 31.5,
       "resistanceOrTrim": 34.2,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 27.2 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 27.2 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -200,7 +200,7 @@
       "defenseStop": 182.0,
       "resistanceOrTrim": 200.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 162.0 跌破關鍵防守線 182.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 162.0 跌破關鍵防守線 182.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -223,7 +223,7 @@
       "defenseStop": 31.5,
       "resistanceOrTrim": 33.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 30.05 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 30.05 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -340,7 +340,7 @@
       "defenseStop": 13.0,
       "resistanceOrTrim": 19.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 11.76 跌破關鍵防守線 13.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 11.76 跌破關鍵防守線 13.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -366,7 +366,7 @@
       "defenseStop": 142.0,
       "resistanceOrTrim": 180.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 141.83 跌破關鍵防守線 142.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 141.83 跌破關鍵防守線 142.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -450,8 +450,8 @@
       "shouldActNow": false,
       "actionSide": "HOLD",
       "priority": 2,
-      "extPrice": 212.0,
-      "extChangePct": -0.2,
+      "extPrice": 211.9,
+      "extChangePct": -0.24,
       "extSession": "POST"
     },
     {
@@ -711,8 +711,22 @@
   ],
   "scanHistoryToday": {
     "date": "2026-12-26",
-    "totalRuns": 14,
+    "totalRuns": 15,
     "runs": [
+      {
+        "time": "04:40:28",
+        "label": "⚡ 美股尾盤收盤前決策＆買賣執行哨",
+        "twiiPrice": 38040.02,
+        "twiiChangePct": 2.06,
+        "navTwd": 1032221,
+        "alphaPct": 7.23,
+        "quotesChecked": 33,
+        "tradesCount": 0,
+        "activeBossSignals": 4,
+        "newBossSignals": 0,
+        "tgPushed": true,
+        "note": "📡 整點／關鍵哨推播完畢｜巡檢 33 檔即時報價"
+      },
       {
         "time": "04:20:12",
         "label": "🔎 美股盤中 20m 巡檢撮合 (04:20)",
