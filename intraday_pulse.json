@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25 23:00:16 (台灣時間)",
-  "updatedEpochMs": 1798210816163,
+  "updatedAt": "2026-12-25 23:20:13 (台灣時間)",
+  "updatedEpochMs": 1798212013539,
   "intervalMinutes": 20,
-  "sessionCode": "US_QUIET_SCAN",
-  "checkpointLabel": "🔎 美股盤中 20m 巡檢撮合 (23:00)",
+  "sessionCode": "US_INTRADAY",
+  "checkpointLabel": "🇺🇸 美股開盤 20m 盯盤＆買賣建議哨",
   "overallStrategy": "🟢 盤中持續追蹤 4 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
   "executedTrades": [],
   "bossActionableSignals": [
@@ -460,8 +460,8 @@
       "shouldActNow": false,
       "actionSide": "HOLD",
       "priority": 2,
-      "extPrice": 211.9,
-      "extChangePct": -0.24,
+      "extPrice": 212.0,
+      "extChangePct": -0.2,
       "extSession": "POST"
     },
     {
@@ -721,8 +721,22 @@
   ],
   "scanHistoryToday": {
     "date": "2026-12-25",
-    "totalRuns": 32,
+    "totalRuns": 33,
     "runs": [
+      {
+        "time": "23:20:13",
+        "label": "🇺🇸 美股開盤 20m 盯盤＆買賣建議哨",
+        "twiiPrice": 38040.02,
+        "twiiChangePct": 2.06,
+        "navTwd": 1032221,
+        "alphaPct": 7.23,
+        "quotesChecked": 33,
+        "tradesCount": 0,
+        "activeBossSignals": 4,
+        "newBossSignals": 0,
+        "tgPushed": true,
+        "note": "📡 整點／關鍵哨推播完畢｜巡檢 33 檔即時報價"
+      },
       {
         "time": "23:00:16",
         "label": "🔎 美股盤中 20m 巡檢撮合 (23:00)",
