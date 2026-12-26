@@ -46,11 +46,14 @@ jobs:
       - name: Refresh global news & social sentiment radar
         run: python3 scripts/fetch_news_social.py
 
+      - name: Scan 12-theme radar into candidate_queue.json
+        run: python3 scripts/scan_candidates.py
+
       - name: Commit updated settlement & news feed
         run: |
           git config user.name "Alpha Paper Fund Bot"
           git config user.email "alpha-bot@project-lifeblood.local"
-          git add portfolio.json news_feed.json boss_watchlist.json daily-reports/
+          git add portfolio.json news_feed.json boss_watchlist.json candidate_queue.json daily-reports/
           if ! git diff --cached --quiet; then
             git commit -m "📊 Pre/Post market report & settlement $(TZ=Asia/Taipei date +'%Y-%m-%d %H:%M TWT')"
             git pull --rebase -X ours origin main

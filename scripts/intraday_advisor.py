@@ -21,6 +21,13 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 try:
+    from risk_guard import (
+        apply_trailing_stop_and_partial_tp,
+        check_macro_rules,
+        evaluate_buy_risk_gates,
+        fetch_price_and_mas_full,
+        infer_corr_group,
+    )
     from trade_verdict import (
         build_action_verdict_summary_html,
         classify_boss_holding_action,
@@ -35,6 +42,13 @@ try:
     )
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from risk_guard import (
+        apply_trailing_stop_and_partial_tp,
+        check_macro_rules,
+        evaluate_buy_risk_gates,
+        fetch_price_and_mas_full,
+        infer_corr_group,
+    )
     from trade_verdict import (
         build_action_verdict_summary_html,
         classify_boss_holding_action,
@@ -167,10 +181,21 @@ def execute_intraday_paper_trades(
             executed_trades.append(msg)
             continue
 
+        # (C) Stepped Breakeven Trailing Stop (Stage 1) & 50% Partial Take-Profit (Stage 2)
+        if mkt_open:
+            ma20_pos = (q.get("ma20") if q else None) or pos.get("ma20")
+            trailing_events = apply_trailing_stop_and_partial_tp(
+                pf, pos, px, ma20_pos, fx, today_str, calc_sell_proceeds_twd
+            )
+            executed_trades.extend(trailing_events)
+
         mkt_val = round(pos["shares"] * px * (fx if pos["currency"] == "USD" else 1.0))
         pos["marketValueTwd"] = mkt_val
         pos["unrealizedPnlTwd"] = mkt_val - pos["costBasisTwd"]
-        pos["unrealizedPnlPct"] = round((pos["unrealizedPnlTwd"] / pos["costBasisTwd"]) * 100, 2)
+        pos["unrealizedPnlPct"] = round((pos["unrealizedPnlTwd"] / pos["costBasisTwd"]) * 100, 2) if pos.get("costBasisTwd") else 0.0
+        if not pos.get("corrGroup"):
+            pos["corrGroup"] = infer_corr_group(pos)
+        pos.setdefault("trailingStage", 0)
         remaining_positions.append(pos)
 
     pf["positions"] = remaining_positions
@@ -191,72 +216,83 @@ def execute_intraday_paper_trades(
         wick = q["upperWickPct"]
         pull = po.get("pullbackBuyBelow")
         brk = po.get("breakoutBuyAbove")
+        ma20_val = q.get("ma20") or po.get("ma20")
+        ma50_val = q.get("ma50") or po.get("ma50")
 
-        is_tw = po["market"].startswith("TW")
-
-        # CRO macro filter gates (Boss-approved 2026-12-23)
-        macro_ok = True
-        if sym == "3711.TW" and fx >= 32.90:
-            macro_ok = False
-        elif sym == "ANET" and vix >= 25.0:
-            macro_ok = False
-        elif sym == "6223.TWO" and twii_px < 40200:
-            macro_ok = False
-        if is_tw and brk and twii_px > 0 and twii_px < 40200 and not po.get("allowBelowTwiiFilter"):
-            macro_ok = False
-        ma50_val = po.get("ma50") or q.get("ma50")
-        if brk and vix > 20.0 and fx > 32.90 and ma50_val and px < float(ma50_val):
-            macro_ok = False
-
-        fill_px = None
-        fill_label = ""
-        if pull and (px <= pull or day_low <= pull) and macro_ok:
-            fill_px = round(min(px, float(pull)), 2)
-            fill_label = "盤中限價低接成交"
-        elif brk and mkt_preclose and px >= float(brk) and wick < 2.5 and macro_ok:
-            fill_px = px
-            fill_label = "尾盤確認突破買進成交"
-
-        tw_count = sum(1 for p in pf["positions"] if p["market"].startswith("TW"))
-
-        if fill_px is not None:
-            if is_tw and tw_count >= 6:
-                still_pending.append(po)
-                continue
-            cost_twd, fee = calc_buy_cost_twd(po["market"], po["shares"], fill_px, fx)
-            if (pf["summary"]["cashTwd"] - cost_twd) >= cash_floor:
-                pf["summary"]["cashTwd"] -= cost_twd
-                pf["summary"]["totalFeesPaidTwd"] += fee
-                mkt_val = cost_twd - fee
-                pf["positions"].append({
-                    "id": f"POS-{today_str}-{sym}",
-                    "symbol": sym,
-                    "name": po["name"],
-                    "market": po["market"],
-                    "category": fill_label,
-                    "entryDate": today_str,
-                    "shares": po["shares"],
-                    "entryPrice": fill_px,
-                    "currentPrice": px,
-                    "currency": "USD" if po["market"].startswith("US") else "TWD",
-                    "fxRateAtEntry": fx if po["market"].startswith("US") else 1.0,
-                    "costBasisTwd": cost_twd,
-                    "marketValueTwd": mkt_val,
-                    "unrealizedPnlTwd": -fee,
-                    "unrealizedPnlPct": round((-fee / cost_twd) * 100, 2),
-                    "targetPrice": po["targetPrice"],
-                    "stopLoss": po["stopLoss"],
-                    "riskRewardRatio": round((po["targetPrice"] - fill_px) / max(0.01, fill_px - po["stopLoss"]), 2),
-                    "thesis": po["note"],
-                    "status": "OPEN",
-                })
-                executed_trades.append(
-                    f"⚡【{fill_label}】買進 {sym} {po['name']} {po['shares']}股 @ {fill_px}（投入 NT${cost_twd:,}）"
-                )
-            else:
-                still_pending.append(po)
-        else:
+        pull_triggered = bool(pull and (px <= float(pull) or day_low <= float(pull)))
+        brk_triggered = bool(brk and mkt_preclose and px >= float(brk) and wick < 2.5)
+        if not (pull_triggered or brk_triggered):
             still_pending.append(po)
+            continue
+
+        is_breakout_only = brk_triggered and not pull_triggered
+
+        # CRO macro filter gates + optional declarative macroRules (maxFx, maxVix, minTwii)
+        macro_ok, macro_reason = check_macro_rules(
+            po, fx, vix, twii_px, px, ma50_val, is_breakout_only=is_breakout_only
+        )
+        if not macro_ok:
+            po["lastRejectReason"] = macro_reason
+            still_pending.append(po)
+            continue
+
+        fill_px = round(min(px, float(pull)), 2) if pull_triggered else px
+        fill_label = "盤中限價低接成交" if pull_triggered else "尾盤確認突破買進成交"
+
+        # Pre-fill strict risk gates: anti-FOMO bias20 <= 15%, live_rr >= 2.0, 1.0% NAV sizing, 3-tier concentration/correlation
+        gate = evaluate_buy_risk_gates(
+            pf,
+            po,
+            fill_px=fill_px,
+            fx=fx,
+            cash_floor=cash_floor,
+            calc_buy_cost_fn=calc_buy_cost_twd,
+            ma20=ma20_val,
+            is_breakout_only=is_breakout_only,
+        )
+        if not gate["ok"]:
+            po["lastRejectReason"] = gate["reason"]
+            still_pending.append(po)
+            continue
+
+        shares = gate["shares"]
+        cost_twd = gate["costTwd"]
+        fee = gate["fee"]
+        live_rr = gate["liveRr"]
+        corr_group = gate["corrGroup"]
+        stop_px = float(po["stopLoss"])
+        pf["summary"]["cashTwd"] -= cost_twd
+        pf["summary"]["totalFeesPaidTwd"] += fee
+        mkt_val = cost_twd - fee
+        pf["positions"].append({
+            "id": f"POS-{today_str}-{sym}",
+            "symbol": sym,
+            "name": po["name"],
+            "market": po["market"],
+            "corrGroup": corr_group,
+            "category": fill_label,
+            "entryDate": today_str,
+            "shares": shares,
+            "entryPrice": fill_px,
+            "currentPrice": px,
+            "currency": "USD" if po["market"].startswith("US") else "TWD",
+            "fxRateAtEntry": fx if po["market"].startswith("US") else 1.0,
+            "costBasisTwd": cost_twd,
+            "marketValueTwd": mkt_val,
+            "unrealizedPnlTwd": -fee,
+            "unrealizedPnlPct": round((-fee / cost_twd) * 100, 2),
+            "targetPrice": po["targetPrice"],
+            "stopLoss": stop_px,
+            "initialRiskPerShare": round(fill_px - stop_px, 4),
+            "trailingStage": 0,
+            "riskRewardRatio": live_rr,
+            "thesis": po["note"],
+            "status": "OPEN",
+        })
+        resize_note = f"｜風險定額縮倉 {gate['origShares']}→{shares}股" if gate.get("resized") else ""
+        executed_trades.append(
+            f"⚡【{fill_label}】買進 {sym} {po['name']} {shares}股 @ {fill_px}（投入 NT${cost_twd:,}｜R/R {live_rr:.2f}x{resize_note}）"
+        )
 
     pf["pendingOrders"] = still_pending
 
@@ -439,18 +475,17 @@ def evaluate_pending_orders(pending: list[dict], quotes: dict, fx: float, vix: f
         is_us_mkt = str(o.get("market") or "").startswith("US")
         close_win = "15:40 ET 尾盤" if is_us_mkt else "13:10 尾盤"
 
-        # Extra CRO macro filter check (Boss-approved 2026-12-23)
-        macro_warn = ""
-        if sym == "3711.TW" and fx >= 32.90:
-            macro_warn = f"（⚠️ 注意台幣目前 {fx} 尚未升破 <32.90 濾網）"
-        elif sym == "ANET" and vix >= 25.0:
-            macro_warn = f"（⚠️ 注意 VIX 目前 {vix} 尚未降至 <25 濾網）"
-        elif sym == "6223.TWO" and twii_px < 40200:
-            macro_warn = f"（⚠️ 注意大盤 {twii_px:,.0f} 尚未站上 40,200 濾網）"
-        elif (not is_us_mkt) and brk and twii_px > 0 and twii_px < 40200 and not o.get("allowBelowTwiiFilter"):
-            macro_warn = f"（⚠️ 系統性濾網：大盤 {twii_px:,.0f} 尚未站上 40,200 濾網）"
-        elif brk and vix > 20.0 and fx > 32.90 and (o.get("ma50") or q.get("ma50")) and px < float(o.get("ma50") or q.get("ma50")):
-            macro_warn = f"（⚠️ 逆風濾網：VIX {vix} > 20 且台幣 {fx} > 32.90，禁季線下突破單）"
+        # Extra CRO macro filter check + optional declarative macroRules + anti-FOMO 20MA bias <= 15%
+        ma20_val = o.get("ma20") or q.get("ma20")
+        ma50_val = o.get("ma50") or q.get("ma50")
+        macro_ok, macro_reason = check_macro_rules(
+            o, fx, vix, twii_px, px, ma50_val, is_breakout_only=bool(brk and not (pull and px <= float(pull)))
+        )
+        macro_warn = f"（⚠️ {macro_reason}）" if not macro_ok else ""
+        if not macro_warn and brk and not (pull and px <= float(pull)) and ma20_val and float(ma20_val) > 0:
+            bias20_pct = ((px - float(ma20_val)) / float(ma20_val)) * 100.0
+            if bias20_pct > 15.0:
+                macro_warn = f"（⚠️ 反FOMO閘門：20MA乖離 {bias20_pct:+.1f}% > +15%）"
         macro_blocked = bool(macro_warn)
 
         buy_v = classify_pending_buy_action(
@@ -1004,6 +1039,16 @@ def main() -> None:
         bar = fetch_intraday_bar(sym)
         if bar:
             quotes[sym] = bar
+
+    # Enrich open positions & pending orders with daily MA20/MA50 for Stage-2 trailing stop & anti-FOMO bias20 gate
+    ma_targets = {p["symbol"] for p in pf.get("positions", [])} | {o["symbol"] for o in pf.get("pendingOrders", [])}
+    for sym in ma_targets:
+        if sym in quotes:
+            _, ma20_v, ma50_v, _ = fetch_price_and_mas_full(sym, range_str="4mo", timeout=8)
+            if ma20_v is not None:
+                quotes[sym]["ma20"] = ma20_v
+            if ma50_v is not None:
+                quotes[sym]["ma50"] = ma50_v
 
     twii_px = quotes.get("^TWII", {}).get("price", 39151.81)
     twii_chg = quotes.get("^TWII", {}).get("dayChangePct", 0.0)

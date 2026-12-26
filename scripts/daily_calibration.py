@@ -32,6 +32,7 @@ PORTFOLIO_PATH = ROOT / "portfolio.json"
 BOSS_WATCH_PATH = ROOT / "boss_watchlist.json"
 PULSE_PATH = ROOT / "intraday_pulse.json"
 NEWS_PATH = ROOT / "news_feed.json"
+CANDIDATE_QUEUE_PATH = ROOT / "candidate_queue.json"
 CAL_LOG_PATH = ROOT / "calibration_log.json"
 REPORTS_DIR = ROOT / "daily-reports"
 
@@ -39,9 +40,11 @@ TZ_TW = ZoneInfo("Asia/Taipei")
 
 try:
     from notify_discord import send_discord_message
+    from risk_guard import infer_corr_group
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from notify_discord import send_discord_message
+    from risk_guard import infer_corr_group
 
 RULE_META = {
     "DIV2_STOP_WHIPSAW": {
@@ -83,6 +86,16 @@ RULE_META = {
         "name": "25 檔強弱象限排序短期失真",
         "targetFile": "boss_watchlist.json (quadrant)",
         "suggestedObservation": "前日 Q1 群組平均表現明顯落後 Q4 弱勢群組，觀察市場是否正在高低切換或需等半週體檢重分層。",
+    },
+    "DIV2_CAPITAL_IDLE": {
+        "name": "資金連續閒置踏空警報",
+        "targetFile": "candidate_queue.json / portfolio.json (pendingOrders)",
+        "suggestedObservation": "連續 3 個交易日現金 >= 95% 且待命掛單為 0，但市場已通過總經多頭閘門或出現合格候選標的，建議立即檢視 candidate_queue.json 補掛右側條件單。",
+    },
+    "DIV2_CONCENTRATION_BREACH": {
+        "name": "單一市場／相關性群組集中度超標",
+        "targetFile": "portfolio.json (positions) / scripts/risk_guard.py",
+        "suggestedObservation": "單一市場持倉成本 > 50% NAV 或單一相關性群組 > 35% NAV，檢視是否需分批減碼或分散至低相關市場/題材。",
     },
 }
 
@@ -448,6 +461,82 @@ def evaluate_calibration(now_tw: datetime, pf: dict, bw: dict, pulse: dict, cal_
                     "ruleCode": "DIV2_QUADRANT_DRIFT",
                     "symbol": "Q1_vs_Q4",
                     "detail": f"前日 Q1 強勢股平均隔日 {avg_q1:+.2f}% 明顯落後 Q4 弱勢股 {avg_q4:+.2f}%（風格高低切換訊號）。",
+                })
+
+    # 5. Honest Capital-Idle Check (DIV2_CAPITAL_IDLE):
+    # If last 3 trading days all had cashRatioPct >= 95% AND pendingOrders == 0
+    # AND candidate_queue.json shows any market passing macro bull gate (or approved candidates > 0),
+    # force YELLOW warning (prohibits GREEN).
+    pending_cnt = len(pf.get("pendingOrders") or [])
+    eq_curve = pf.get("equityCurve") or []
+    recent_3 = eq_curve[-3:] if len(eq_curve) >= 3 else []
+    recent_3_idle = False
+    if len(recent_3) == 3:
+        ratios = []
+        for c in recent_3:
+            c_nav = float(c.get("navTwd") or 0.0)
+            c_cash = float(c.get("cashTwd") or 0.0)
+            ratios.append((c_cash / c_nav * 100.0) if c_nav > 0 else 0.0)
+        recent_3_idle = all(r >= 95.0 for r in ratios)
+
+    cur_cash_ratio = float((pf.get("summary") or {}).get("cashRatioPct") or 0.0)
+    if recent_3_idle and cur_cash_ratio >= 95.0 and pending_cnt == 0:
+        cand_q = load_json_safe(CANDIDATE_QUEUE_PATH)
+        mg = cand_q.get("macroGates") or {}
+        tw_pass = bool((mg.get("tw") or {}).get("passed"))
+        us_pass = bool((mg.get("us") or {}).get("passed"))
+        approved_cands = cand_q.get("approvedCandidates") or []
+        if tw_pass or us_pass or len(approved_cands) > 0:
+            open_mkts = []
+            if tw_pass:
+                open_mkts.append("台股")
+            if us_pass:
+                open_mkts.append("美股")
+            mkt_str = "/".join(open_mkts) if open_mkts else "候選池"
+            cand_syms = ", ".join(str(c.get("symbol")) for c in approved_cands[:5])
+            cand_note = f"（合格候選 {len(approved_cands)} 檔：{cand_syms}）" if approved_cands else ""
+            findings.append({
+                "severity": "YELLOW",
+                "ruleCode": "DIV2_CAPITAL_IDLE",
+                "symbol": "PORTFOLIO_CASH",
+                "detail": (
+                    f"近 3 個交易日持續現金 >= 95%（目前 {cur_cash_ratio:.1f}%）且待命掛單為 0，"
+                    f"但 {mkt_str} 已通過總經多頭閘門{cand_note}；強制黃燈告警，禁止評為 GREEN。"
+                ),
+            })
+
+    # 6. Concentration & Correlation Breach Check (DIV2_CONCENTRATION_BREACH):
+    # Single market cost > 50% NAV OR single corrGroup cost > 35% NAV -> YELLOW
+    nav_twd = float((pf.get("summary") or {}).get("navTwd") or pf.get("initialCapitalTwd") or 1000000.0)
+    if nav_twd > 0 and pf.get("positions"):
+        mkt_costs: dict[str, int] = {"TW": 0, "US": 0}
+        grp_costs: dict[str, int] = {}
+        for pos in pf.get("positions", []):
+            cost = int(pos.get("costBasisTwd") or 0)
+            m_raw = str(pos.get("market") or "").upper()
+            m_key = "TW" if m_raw.startswith("TW") else ("US" if m_raw.startswith("US") else m_raw or "OTHER")
+            mkt_costs[m_key] = mkt_costs.get(m_key, 0) + cost
+            grp = infer_corr_group(pos)
+            grp_costs[grp] = grp_costs.get(grp, 0) + cost
+
+        for m_key, m_cost in mkt_costs.items():
+            m_pct = (m_cost / nav_twd) * 100.0
+            if m_pct > 50.0:
+                findings.append({
+                    "severity": "YELLOW",
+                    "ruleCode": "DIV2_CONCENTRATION_BREACH",
+                    "symbol": f"MARKET_{m_key}",
+                    "detail": f"單一市場 {m_key} 持倉總成本 NT${m_cost:,}（佔 NAV {m_pct:.1f}%）超過 50% 警戒線。",
+                })
+
+        for grp, g_cost in grp_costs.items():
+            g_pct = (g_cost / nav_twd) * 100.0
+            if g_pct > 35.0:
+                findings.append({
+                    "severity": "YELLOW",
+                    "ruleCode": "DIV2_CONCENTRATION_BREACH",
+                    "symbol": f"GROUP_{grp}",
+                    "detail": f"單一相關性群組 {grp} 持倉總成本 NT${g_cost:,}（佔 NAV {g_pct:.1f}%）超過 35% 警戒線。",
                 })
 
     severities = [f["severity"] for f in findings]

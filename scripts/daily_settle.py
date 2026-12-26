@@ -18,9 +18,21 @@ from datetime import datetime
 from pathlib import Path
 
 try:
+    from risk_guard import (
+        apply_trailing_stop_and_partial_tp,
+        check_macro_rules,
+        evaluate_buy_risk_gates,
+        infer_corr_group,
+    )
     from us_market_clock import TZ_ET, TZ_TW
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from risk_guard import (
+        apply_trailing_stop_and_partial_tp,
+        check_macro_rules,
+        evaluate_buy_risk_gates,
+        infer_corr_group,
+    )
     from us_market_clock import TZ_ET, TZ_TW
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -120,12 +132,12 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
     prev_nav = prior_curves[-1]["navTwd"] if prior_curves else pf["initialCapitalTwd"]
     actions: list[str] = []
 
-    # 1. Update positions (fetch & evaluate SL/TP ONLY for scoped market)
+    # 1. Update positions (fetch & evaluate SL/TP + stepped trailing stop / 50% partial TP ONLY for scoped market)
     remaining_positions = []
     for pos in pf["positions"]:
         in_scope = market_matches(pos.get("market", ""), scope)
         if in_scope:
-            fetched_px = fetch_latest_price(pos["symbol"])
+            fetched_px, ma20 = fetch_price_and_ma20(pos["symbol"])
             if fetched_px is not None:
                 pos["currentPrice"] = fetched_px
             px = float(pos["currentPrice"])
@@ -156,18 +168,27 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
                 pf["closedTrades"].insert(0, closed)
                 actions.append(f"🎯【達標停利出場】賣出 {pos['symbol']} {pos['name']} {pos['shares']}股 @ {px}（已實現獲利 NT${pnl:+,}）")
                 continue
+
+            # Stepped breakeven trailing stop (Stage 1) & 50% partial take-profit (Stage 2)
+            trailing_events = apply_trailing_stop_and_partial_tp(
+                pf, pos, px, ma20, fx, settlement_date, calc_sell_proceeds_twd
+            )
+            actions.extend(trailing_events)
         else:
             px = float(pos["currentPrice"])
 
         mkt_val = round(pos["shares"] * px * (fx if pos["currency"] == "USD" else 1.0))
         pos["marketValueTwd"] = mkt_val
         pos["unrealizedPnlTwd"] = mkt_val - pos["costBasisTwd"]
-        pos["unrealizedPnlPct"] = round((pos["unrealizedPnlTwd"] / pos["costBasisTwd"]) * 100, 2)
+        pos["unrealizedPnlPct"] = round((pos["unrealizedPnlTwd"] / pos["costBasisTwd"]) * 100, 2) if pos.get("costBasisTwd") else 0.0
+        if not pos.get("corrGroup"):
+            pos["corrGroup"] = infer_corr_group(pos)
+        pos.setdefault("trailingStage", 0)
         remaining_positions.append(pos)
 
     pf["positions"] = remaining_positions
 
-    # 2. Check pending conditional orders (market-scoped + CRO macro & anti-FOMO 20MA bias gates)
+    # 2. Check pending conditional orders (market-scoped + CRO macro + live R/R >= 2.0 + anti-FOMO + 3-tier risk & sizing gates)
     cash_floor = pf.get("cashReserveFloorTwd", 120000)
     still_pending = []
     for po in pf.get("pendingOrders", []):
@@ -190,70 +211,79 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         else:
             triggered = brk_hit
 
-        is_tw = po["market"].startswith("TW")
-
-        # CRO macro filters (parity with intraday_advisor.py; Boss-approved 2026-12-23):
-        # 1. Permanent TW systemic filter: ^TWII >= 40,200 for TW breakout entries
-        # 2. Macro headwind filter: when VIX > 20 and USD/TWD > 32.90, block sub-50MA breakout entries
-        macro_ok = True
-        sym = po["symbol"]
-        if sym == "3711.TW" and fx >= 32.90:
-            macro_ok = False
-        elif sym == "ANET" and vix_px > 0 and vix_px >= 25.0:
-            macro_ok = False
-        elif sym == "6223.TWO" and twii_px > 0 and twii_px < 40200:
-            macro_ok = False
-        if is_tw and brk_hit and not pull_hit and twii_px > 0 and twii_px < 40200 and not po.get("allowBelowTwiiFilter"):
-            macro_ok = False
-        if brk_hit and not pull_hit and vix_px > 20.0 and fx > 32.90 and ma50 and px < ma50:
-            macro_ok = False
-
-        # Anti-FOMO guard for breakout entries: block if > +15% above 20MA
-        bias20_pct = ((px - ma20) / ma20) * 100.0 if ma20 and ma20 > 0 else 0.0
-        anti_fomo_ok = True
-        if brk_hit and not pull_hit and bias20_pct > 15.0:
-            anti_fomo_ok = False
-
-        tw_count = sum(1 for p in pf["positions"] if p["market"].startswith("TW"))
-
-        if triggered and macro_ok and anti_fomo_ok:
-            cost_twd, fee = calc_buy_cost_twd(po["market"], po["shares"], px, fx)
-            if is_tw and tw_count >= 6:
-                still_pending.append(po)
-                continue
-            if (pf["summary"]["cashTwd"] - cost_twd) >= cash_floor:
-                pf["summary"]["cashTwd"] -= cost_twd
-                pf["summary"]["totalFeesPaidTwd"] += fee
-                mkt_val = cost_twd - fee
-                new_pos = {
-                    "id": f"POS-{settlement_date}-{po['symbol']}",
-                    "symbol": po["symbol"],
-                    "name": po["name"],
-                    "market": po["market"],
-                    "category": "條件單右側觸發",
-                    "entryDate": settlement_date,
-                    "shares": po["shares"],
-                    "entryPrice": px,
-                    "currentPrice": px,
-                    "currency": "USD" if po["market"].startswith("US") else "TWD",
-                    "fxRateAtEntry": fx if po["market"].startswith("US") else 1.0,
-                    "costBasisTwd": cost_twd,
-                    "marketValueTwd": mkt_val,
-                    "unrealizedPnlTwd": -fee,
-                    "unrealizedPnlPct": round((-fee / cost_twd) * 100, 2),
-                    "targetPrice": po["targetPrice"],
-                    "expectedReturnPct": round(((po["targetPrice"] / px) - 1) * 100, 2),
-                    "stopLoss": po["stopLoss"],
-                    "riskRewardRatio": round((po["targetPrice"] - px) / max(0.01, px - po["stopLoss"]), 2),
-                    "thesis": po["note"],
-                    "status": "OPEN",
-                }
-                pf["positions"].append(new_pos)
-                actions.append(f"⚡【條件單觸發買進】{po['symbol']} {po['name']} {po['shares']}股 @ {px}（投入 NT${cost_twd:,}）")
-            else:
-                still_pending.append(po)
-        else:
+        if not triggered:
             still_pending.append(po)
+            continue
+
+        is_breakout_only = brk_hit and not pull_hit
+
+        # CRO macro filters + optional declarative macroRules (maxFx, maxVix, minTwii)
+        macro_ok, macro_reason = check_macro_rules(
+            po, fx, vix_px, twii_px, px, ma50, is_breakout_only=is_breakout_only
+        )
+        if not macro_ok:
+            po["lastRejectReason"] = macro_reason
+            actions.append(f"🛡️【總經濾網拒單】{po['symbol']} {po['name']} @ {px}（{macro_reason}）")
+            still_pending.append(po)
+            continue
+
+        # Pre-fill strict risk gates: anti-FOMO 20MA bias <= 15%, live_rr >= 2.0, 1.0% NAV sizing, 3-tier concentration/correlation
+        gate = evaluate_buy_risk_gates(
+            pf,
+            po,
+            fill_px=px,
+            fx=fx,
+            cash_floor=cash_floor,
+            calc_buy_cost_fn=calc_buy_cost_twd,
+            ma20=ma20,
+            is_breakout_only=is_breakout_only,
+        )
+        if not gate["ok"]:
+            po["lastRejectReason"] = gate["reason"]
+            actions.append(f"🚫【風控閘門拒單】{po['symbol']} {po['name']} @ {px}（{gate['reason']}）")
+            still_pending.append(po)
+            continue
+
+        shares = gate["shares"]
+        cost_twd = gate["costTwd"]
+        fee = gate["fee"]
+        live_rr = gate["liveRr"]
+        corr_group = gate["corrGroup"]
+        pf["summary"]["cashTwd"] -= cost_twd
+        pf["summary"]["totalFeesPaidTwd"] += fee
+        mkt_val = cost_twd - fee
+        stop_px = float(po["stopLoss"])
+        new_pos = {
+            "id": f"POS-{settlement_date}-{po['symbol']}",
+            "symbol": po["symbol"],
+            "name": po["name"],
+            "market": po["market"],
+            "corrGroup": corr_group,
+            "category": "條件單右側觸發",
+            "entryDate": settlement_date,
+            "shares": shares,
+            "entryPrice": px,
+            "currentPrice": px,
+            "currency": "USD" if po["market"].startswith("US") else "TWD",
+            "fxRateAtEntry": fx if po["market"].startswith("US") else 1.0,
+            "costBasisTwd": cost_twd,
+            "marketValueTwd": mkt_val,
+            "unrealizedPnlTwd": -fee,
+            "unrealizedPnlPct": round((-fee / cost_twd) * 100, 2),
+            "targetPrice": po["targetPrice"],
+            "expectedReturnPct": round(((po["targetPrice"] / px) - 1) * 100, 2),
+            "stopLoss": stop_px,
+            "initialRiskPerShare": round(px - stop_px, 4),
+            "trailingStage": 0,
+            "riskRewardRatio": live_rr,
+            "thesis": po["note"],
+            "status": "OPEN",
+        }
+        pf["positions"].append(new_pos)
+        resize_note = f"｜風險定額縮倉 {gate['origShares']}→{shares}股" if gate.get("resized") else ""
+        actions.append(
+            f"⚡【條件單觸發買進】{po['symbol']} {po['name']} {shares}股 @ {px}（投入 NT${cost_twd:,}｜R/R {live_rr:.2f}x{resize_note}）"
+        )
     pf["pendingOrders"] = still_pending
 
     # 3. Recompute Fund NAV Summary & Benchmarks (0050.TW / ^GSPC)
@@ -300,6 +330,9 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         sp500_ret_pct = float(pf["summary"].get("sp500ReturnPct", 0.0))
 
     alpha_vs_0050_pct = round(total_ret_pct - tw0050_ret_pct, 2)
+    alpha_vs_sp500_pct = round(total_ret_pct - sp500_ret_pct, 2)
+    composite_5050_ret_pct = round(0.5 * tw0050_ret_pct + 0.5 * sp500_ret_pct, 2)
+    alpha_vs_composite_pct = round(total_ret_pct - composite_5050_ret_pct, 2)
 
     pf["lastUpdated"] = ts_str
     pf["summary"]["navTwd"] = nav
@@ -311,6 +344,9 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
     pf["summary"]["tw0050ReturnPct"] = tw0050_ret_pct
     pf["summary"]["sp500ReturnPct"] = sp500_ret_pct
     pf["summary"]["alphaVs0050Pct"] = alpha_vs_0050_pct
+    pf["summary"]["alphaVsSp500Pct"] = alpha_vs_sp500_pct
+    pf["summary"]["composite5050ReturnPct"] = composite_5050_ret_pct
+    pf["summary"]["alphaVsComposite5050Pct"] = alpha_vs_composite_pct
     pf["summary"]["investedRatioPct"] = round((total_mkt_val / nav) * 100, 1) if nav else 0.0
     pf["summary"]["cashRatioPct"] = round((pf["summary"]["cashTwd"] / nav) * 100, 1) if nav else 0.0
     if tnx_px > 0 and vix_px > 0:
@@ -335,6 +371,8 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         "tw0050NavTwd": tw0050_nav_twd,
         "tw0050ReturnPct": tw0050_ret_pct,
         "sp500ReturnPct": sp500_ret_pct,
+        "alphaVsSp500Pct": alpha_vs_sp500_pct,
+        "composite5050ReturnPct": composite_5050_ret_pct,
     }
     if existing_curve:
         existing_curve.update(curve_payload)
@@ -356,12 +394,17 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         "tw0050ReturnPct": tw0050_ret_pct,
         "sp500ReturnPct": sp500_ret_pct,
         "alphaVs0050Pct": alpha_vs_0050_pct,
+        "alphaVsSp500Pct": alpha_vs_sp500_pct,
+        "composite5050ReturnPct": composite_5050_ret_pct,
+        "alphaVsComposite5050Pct": alpha_vs_composite_pct,
         "cashTwd": pf["summary"]["cashTwd"],
         "actions": combined_actions,
         "commentary": (
             f"自動收盤結算完成（market={scope}, USD/TWD={fx}）：總淨值 NT${nav:,}（累計報酬 {total_ret_pct:+.2f}%），"
             f"對決無腦買 0050（{tw0050_ret_pct:+.2f}%）超額報酬 Alpha {alpha_vs_0050_pct:+.2f}%；"
-            f"S&P 500 同期 {sp500_ret_pct:+.2f}%；持倉市值 NT${total_mkt_val:,}，現金儲備 NT${pf['summary']['cashTwd']:,}。"
+            f"S&P 500 同期 {sp500_ret_pct:+.2f}%（Alpha vs SPX {alpha_vs_sp500_pct:+.2f}%）；"
+            f"50/50 複合基準 {composite_5050_ret_pct:+.2f}%（Alpha {alpha_vs_composite_pct:+.2f}%）；"
+            f"持倉市值 NT${total_mkt_val:,}，現金儲備 NT${pf['summary']['cashTwd']:,}。"
         ),
     }
     if existing_rep and settlement_date != pf["inceptionDate"]:
@@ -375,7 +418,7 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         f"# 百萬實盤模擬基金 · 每日投資結算報告（{settlement_date}）",
         f"- **結算時間**：`{ts_str}`（Asia/Taipei · 市場範圍 `{scope}`）",
         f"- **初始本金**：`NT$1,000,000` ｜ **今日總淨值（NAV）**：**`NT${nav:,}`**（累計 `{total_ret_pct:+.2f}%` / `NT${total_ret_twd:+,}`）",
-        f"- **大盤基準對決**：`0050.TW` 無腦買進 `{tw0050_ret_pct:+.2f}%`（淨值 `NT${tw0050_nav_twd:,}`）➔ **超額報酬 Alpha `{alpha_vs_0050_pct:+.2f}%`** ｜ `S&P 500` `{sp500_ret_pct:+.2f}%`",
+        f"- **大盤基準對決**：`0050.TW` 無腦買進 `{tw0050_ret_pct:+.2f}%`（淨值 `NT${tw0050_nav_twd:,}`）➔ **Alpha vs 0050 `{alpha_vs_0050_pct:+.2f}%`** ｜ `S&P 500` `{sp500_ret_pct:+.2f}%`（**Alpha vs SPX `{alpha_vs_sp500_pct:+.2f}%`**） ｜ **50/50 複合基準 `{composite_5050_ret_pct:+.2f}%`**（Alpha `{alpha_vs_composite_pct:+.2f}%`）",
         f"- **持倉總市值**：`NT${total_mkt_val:,}`（`{pf['summary']['investedRatioPct']}%`） ｜ **機動現金**：`NT${pf['summary']['cashTwd']:,}`（`{pf['summary']['cashRatioPct']}%`）",
         f"- **匯率基準**：`USD/TWD = {fx}`",
         "",
@@ -404,6 +447,9 @@ def settle_portfolio(pf: dict, scope: str = "all", now_tw: datetime | None = Non
         "tw0050ReturnPct": tw0050_ret_pct,
         "alphaVs0050Pct": alpha_vs_0050_pct,
         "sp500ReturnPct": sp500_ret_pct,
+        "alphaVsSp500Pct": alpha_vs_sp500_pct,
+        "composite5050ReturnPct": composite_5050_ret_pct,
+        "alphaVsComposite5050Pct": alpha_vs_composite_pct,
         "actions": combined_actions,
     }
 
@@ -420,7 +466,9 @@ def main() -> int:
     prefix = "[SETTLE-DRY-RUN]" if args.dry_run else "[SETTLED]"
     print(
         f"{prefix} {res['settlementDate']} ({res['scope']}) | NAV=NT${res['navTwd']:,} ({res['totalReturnPct']:+.2f}%) | "
-        f"0050={res['tw0050ReturnPct']:+.2f}% | Alpha={res['alphaVs0050Pct']:+.2f}% | SPX={res['sp500ReturnPct']:+.2f}%"
+        f"0050={res['tw0050ReturnPct']:+.2f}% | Alpha0050={res['alphaVs0050Pct']:+.2f}% | "
+        f"SPX={res['sp500ReturnPct']:+.2f}% (AlphaSPX={res['alphaVsSp500Pct']:+.2f}%) | "
+        f"Comp5050={res['composite5050ReturnPct']:+.2f}%"
     )
     return 0
 
