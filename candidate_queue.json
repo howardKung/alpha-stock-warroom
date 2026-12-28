@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28 21:00:36 (台灣時間)",
-  "date": "2026-12-28",
+  "updatedAt": "2026-12-29 05:30:30 (台灣時間)",
+  "date": "2026-12-29",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
     "threeMaBullish": "lastPrice > ma20 > 0 AND lastPrice > ma50 > 0 AND (ma200 <= 0 OR lastPrice > ma200)",
@@ -22,9 +22,9 @@
     "us": {
       "passed": true,
       "rule": "^GSPC > 50MA AND ^VIX < 20.0",
-      "spxPrice": 7430.93,
-      "spxMa50": 7405.69,
-      "vixPrice": 17.27,
+      "spxPrice": 7418.97,
+      "spxMa50": 7399.19,
+      "vixPrice": 15.43,
       "reason": "PASS"
     },
     "usdTwd": 33.06
