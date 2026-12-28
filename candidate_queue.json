@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26 18:38:00 (台灣時間)",
-  "date": "2026-12-26",
+  "updatedAt": "2026-12-28 08:15:46 (台灣時間)",
+  "date": "2026-12-28",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
     "threeMaBullish": "lastPrice > ma20 > 0 AND lastPrice > ma50 > 0 AND (ma200 <= 0 OR lastPrice > ma200)",
@@ -27,7 +27,7 @@
       "vixPrice": 14.82,
       "reason": "PASS"
     },
-    "usdTwd": 32.98
+    "usdTwd": 32.99
   },
   "summary": {
     "themesScanned": 12,
@@ -60,7 +60,7 @@
       "macroRules": {
         "maxVix": 20.0
       },
-      "watchTrigger": "🟢 收 $393.52 (乖離 +2.08%) 穩站 20/50/200MA ($385.50/$382.97/$378.92) 三線多頭＋交通部核定在台自駕測試催化！列美股物理 AI 首選",
+      "watchTrigger": "🟢 收 $393.52 (乖離 +2.08%) 穩站 20/50/200MA ($385.50/$382.97/$378.92) 三線多頭＋德批准收購埃馬克機床＋台核定自駕測試！列美股物理 AI 首選",
       "macroGateStatus": "PASSED"
     },
     {
@@ -98,46 +98,46 @@
         "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
       ],
       "role": "美股雲端端點防護龍頭",
-      "lastPrice": 253.46,
-      "ma20": 237.72,
-      "ma50": 239.05,
-      "ma200": 190.0,
-      "bias20Pct": 6.62,
-      "stopLoss": 230.59,
-      "targetPrice": 304.15,
-      "riskRewardRatio": 2.22,
-      "suggestedShares": 13,
+      "lastPrice": 259.64,
+      "ma20": 244.77,
+      "ma50": 238.98,
+      "ma200": 192.21,
+      "bias20Pct": 6.08,
+      "stopLoss": 237.43,
+      "targetPrice": 311.57,
+      "riskRewardRatio": 2.34,
+      "suggestedShares": 14,
       "macroRules": {
         "maxVix": 20.0
       },
-      "watchTrigger": "🟡 穩守年線 (86.5) 但暫壓 20MA (34.4) 下整理，等帶量站回 35~242 轉強",
+      "watchTrigger": "🟢 報 $259.64 (乖離 +6.08%) 穩站 20/50/200MA ($244.77/$238.98/$192.21) 三線多頭且遠低於 15% 紅線！列美股資安健康右側候選",
       "macroGateStatus": "PASSED"
     }
   ],
   "macroBlockedCandidates": [
     {
-      "symbol": "3661.TW",
-      "name": "世芯-KY",
+      "symbol": "5203.TW",
+      "name": "訊連",
       "market": "TW",
-      "corrGroup": "SEMICONDUCTOR_AI",
-      "themeId": "custom_asic_ip",
+      "corrGroup": "AI_SOFTWARE_CYBER",
+      "themeId": "pqc_ai_cybersecurity",
       "themes": [
-        "🧠 CSP自研ASIC＆矽智財IP"
+        "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
       ],
-      "role": "AWS/雲端巨頭 AI ASIC 設計服務龍頭",
-      "lastPrice": 4200.0,
-      "ma20": 4166.0,
-      "ma50": 3792.2,
-      "ma200": 3848.85,
-      "bias20Pct": 0.82,
-      "stopLoss": 3906.0,
-      "targetPrice": 5040.0,
-      "riskRewardRatio": 2.86,
-      "suggestedShares": 35,
+      "role": "AI 防偽臉部辨識／資安軟體",
+      "lastPrice": 64.8,
+      "ma20": 60.89,
+      "ma50": 56.98,
+      "ma200": 62.01,
+      "bias20Pct": 6.42,
+      "stopLoss": 59.06,
+      "targetPrice": 77.76,
+      "riskRewardRatio": 2.26,
+      "suggestedShares": 1798,
       "macroRules": {
         "minTwii": 40200
       },
-      "watchTrigger": "🟢 報 4495.0 (+9.9%) 站穩 20/50/200MA 三線且乖離 +14.3% 健康（紅線內！），列多頭優先追蹤",
+      "watchTrigger": "🚨 帶 6.9x 爆量站穩三線，但乖離 +20.38% 略超 15% 紅線，等回測 62 年線附近再看",
       "macroGateStatus": "BLOCKED",
       "macroBlockReason": "^TWII 38,040.02 < 40,200"
     }
