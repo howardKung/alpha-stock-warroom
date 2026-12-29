@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29 08:15:27 (台灣時間)",
+  "updatedAt": "2026-12-29 13:50:46 (台灣時間)",
   "date": "2026-12-29",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
@@ -16,8 +16,8 @@
     "tw": {
       "passed": false,
       "rule": "^TWII >= 40,200",
-      "twiiPrice": 37870.34,
-      "reason": "^TWII 37,870.34 < 40,200"
+      "twiiPrice": 38790.1,
+      "reason": "^TWII 38,790.10 < 40,200"
     },
     "us": {
       "passed": true,
@@ -27,7 +27,7 @@
       "vixPrice": 15.43,
       "reason": "PASS"
     },
-    "usdTwd": 33.06
+    "usdTwd": 33.05
   },
   "summary": {
     "themesScanned": 12,
@@ -139,7 +139,7 @@
       },
       "watchTrigger": "🔴 12/28 盤中急殺 -7.42% 至 87.3 回測月線，驗證反 FOMO 鐵律，暫觀望",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^TWII 37,870.34 < 40,200"
+      "macroBlockReason": "^TWII 38,790.10 < 40,200"
     }
   ]
 }
