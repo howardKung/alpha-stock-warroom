@@ -6,8 +6,8 @@
       "source": "external_cron:discord:div2_us:paper_trader"
     },
     "pre_tw": {
-      "date": "2026-12-28",
-      "sentAt": "2026-12-28 08:15:47 (台灣時間)",
+      "date": "2026-12-29",
+      "sentAt": "2026-12-29 08:15:29 (台灣時間)",
       "source": "external_cron:discord:div2_tw:news_radar"
     },
     "post_tw": {
@@ -26,10 +26,10 @@
       "source": "discord:intel:intel_director"
     },
     "intel_am": {
-      "date": "2026-12-28",
-      "sentAt": "2026-12-28 08:15:47 (台灣時間)",
+      "date": "2026-12-29",
+      "sentAt": "2026-12-29 08:15:29 (台灣時間)",
       "source": "discord:intel:intel_director"
     }
   },
-  "updatedAt": "2026-12-29 05:30:31 (台灣時間)"
+  "updatedAt": "2026-12-29 08:15:29 (台灣時間)"
 }
