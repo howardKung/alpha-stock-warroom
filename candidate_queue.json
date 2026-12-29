@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29 21:00:28 (台灣時間)",
-  "date": "2026-12-29",
+  "updatedAt": "2026-12-30 05:30:31 (台灣時間)",
+  "date": "2026-12-30",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
     "threeMaBullish": "lastPrice > ma20 > 0 AND lastPrice > ma50 > 0 AND (ma200 <= 0 OR lastPrice > ma200)",
@@ -20,100 +20,24 @@
       "reason": "^TWII 38,774.44 < 40,200"
     },
     "us": {
-      "passed": true,
+      "passed": false,
       "rule": "^GSPC > 50MA AND ^VIX < 20.0",
-      "spxPrice": 7418.97,
-      "spxMa50": 7399.19,
-      "vixPrice": 15.86,
-      "reason": "PASS"
+      "spxPrice": 7393.4,
+      "spxMa50": 7393.87,
+      "vixPrice": 15.55,
+      "reason": "^GSPC 7,393.40 <= 50MA 7,393.87"
     },
-    "usdTwd": 33.02
+    "usdTwd": 32.98
   },
   "summary": {
     "themesScanned": 12,
     "totalUniqueSymbols": 73,
     "excludedHeldOrPending": 0,
     "technicalAndRrPassed": 4,
-    "approvedCount": 3,
-    "macroBlockedCount": 1
+    "approvedCount": 0,
+    "macroBlockedCount": 4
   },
-  "approvedCandidates": [
-    {
-      "symbol": "TSLA",
-      "name": "Tesla (Optimus/FSD)",
-      "market": "US",
-      "corrGroup": "ROBOTICS_AUTO",
-      "themeId": "physical_ai_robotics",
-      "themes": [
-        "🤖 物理 AI ＆ 人形機器人核心零件（台美供應鏈）"
-      ],
-      "role": "美股物理AI與人形機器人領頭羊",
-      "lastPrice": 393.52,
-      "ma20": 385.5,
-      "ma50": 382.97,
-      "ma200": 378.92,
-      "bias20Pct": 2.08,
-      "stopLoss": 365.97,
-      "targetPrice": 472.22,
-      "riskRewardRatio": 2.86,
-      "suggestedShares": 11,
-      "macroRules": {
-        "maxVix": 20.0
-      },
-      "watchTrigger": "🟢 收 $393.52 (乖離 +2.08%) 穩站 20/50/200MA ($385.50/$382.97/$378.92) 三線多頭＋德批准收購埃馬克機床＋台核定自駕測試！列美股物理 AI 首選",
-      "macroGateStatus": "PASSED"
-    },
-    {
-      "symbol": "ISRG",
-      "name": "Intuitive Surgical",
-      "market": "US",
-      "corrGroup": "ROBOTICS_AUTO",
-      "themeId": "physical_ai_robotics",
-      "themes": [
-        "🤖 物理 AI ＆ 人形機器人核心零件（台美供應鏈）"
-      ],
-      "role": "手術機器人真獲利龍頭",
-      "lastPrice": 438.28,
-      "ma20": 418.65,
-      "ma50": 430.87,
-      "ma200": 418.98,
-      "bias20Pct": 4.69,
-      "stopLoss": 406.09,
-      "targetPrice": 525.94,
-      "riskRewardRatio": 2.72,
-      "suggestedShares": 9,
-      "macroRules": {
-        "maxVix": 20.0
-      },
-      "watchTrigger": "🟢 收 $438.28 (+0.52% / 乖離 +4.69%) 穩站 20/50/200MA ($418.65/$430.87/$418.98) 三線多頭排列！列美股穩健首選",
-      "macroGateStatus": "PASSED"
-    },
-    {
-      "symbol": "CRWD",
-      "name": "CrowdStrike",
-      "market": "US",
-      "corrGroup": "AI_SOFTWARE_CYBER",
-      "themeId": "pqc_ai_cybersecurity",
-      "themes": [
-        "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
-      ],
-      "role": "美股雲端端點防護龍頭",
-      "lastPrice": 259.64,
-      "ma20": 244.77,
-      "ma50": 238.98,
-      "ma200": 192.21,
-      "bias20Pct": 6.08,
-      "stopLoss": 237.43,
-      "targetPrice": 311.57,
-      "riskRewardRatio": 2.34,
-      "suggestedShares": 14,
-      "macroRules": {
-        "maxVix": 20.0
-      },
-      "watchTrigger": "🟢 報 $259.64 (乖離 +6.08%) 穩站 20/50/200MA ($244.77/$238.98/$192.21) 三線多頭且遠低於 15% 紅線！列美股資安健康右側候選",
-      "macroGateStatus": "PASSED"
-    }
-  ],
+  "approvedCandidates": [],
   "macroBlockedCandidates": [
     {
       "symbol": "2471.TW",
@@ -140,6 +64,84 @@
       "watchTrigger": "🔴 12/28 盤中急殺 -7.42% 至 87.3 回測月線，驗證反 FOMO 鐵律，暫觀望",
       "macroGateStatus": "BLOCKED",
       "macroBlockReason": "^TWII 38,774.44 < 40,200"
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla (Optimus/FSD)",
+      "market": "US",
+      "corrGroup": "ROBOTICS_AUTO",
+      "themeId": "physical_ai_robotics",
+      "themes": [
+        "🤖 物理 AI ＆ 人形機器人核心零件（台美供應鏈）"
+      ],
+      "role": "美股物理AI與人形機器人領頭羊",
+      "lastPrice": 393.52,
+      "ma20": 385.5,
+      "ma50": 382.97,
+      "ma200": 378.92,
+      "bias20Pct": 2.08,
+      "stopLoss": 365.97,
+      "targetPrice": 472.22,
+      "riskRewardRatio": 2.86,
+      "suggestedShares": 11,
+      "macroRules": {
+        "maxVix": 20.0
+      },
+      "watchTrigger": "🟢 收 $393.52 (乖離 +2.08%) 穩站 20/50/200MA ($385.50/$382.97/$378.92) 三線多頭＋德批准收購埃馬克機床＋台核定自駕測試！列美股物理 AI 首選",
+      "macroGateStatus": "BLOCKED",
+      "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+    },
+    {
+      "symbol": "ISRG",
+      "name": "Intuitive Surgical",
+      "market": "US",
+      "corrGroup": "ROBOTICS_AUTO",
+      "themeId": "physical_ai_robotics",
+      "themes": [
+        "🤖 物理 AI ＆ 人形機器人核心零件（台美供應鏈）"
+      ],
+      "role": "手術機器人真獲利龍頭",
+      "lastPrice": 438.28,
+      "ma20": 418.65,
+      "ma50": 430.87,
+      "ma200": 418.98,
+      "bias20Pct": 4.69,
+      "stopLoss": 406.09,
+      "targetPrice": 525.94,
+      "riskRewardRatio": 2.72,
+      "suggestedShares": 9,
+      "macroRules": {
+        "maxVix": 20.0
+      },
+      "watchTrigger": "🟢 收 $438.28 (+0.52% / 乖離 +4.69%) 穩站 20/50/200MA ($418.65/$430.87/$418.98) 三線多頭排列！列美股穩健首選",
+      "macroGateStatus": "BLOCKED",
+      "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike",
+      "market": "US",
+      "corrGroup": "AI_SOFTWARE_CYBER",
+      "themeId": "pqc_ai_cybersecurity",
+      "themes": [
+        "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
+      ],
+      "role": "美股雲端端點防護龍頭",
+      "lastPrice": 259.64,
+      "ma20": 244.77,
+      "ma50": 238.98,
+      "ma200": 192.21,
+      "bias20Pct": 6.08,
+      "stopLoss": 237.43,
+      "targetPrice": 311.57,
+      "riskRewardRatio": 2.34,
+      "suggestedShares": 14,
+      "macroRules": {
+        "maxVix": 20.0
+      },
+      "watchTrigger": "🟢 報 $259.64 (乖離 +6.08%) 穩站 20/50/200MA ($244.77/$238.98/$192.21) 三線多頭且遠低於 15% 紅線！列美股資安健康右側候選",
+      "macroGateStatus": "BLOCKED",
+      "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
     }
   ]
 }
