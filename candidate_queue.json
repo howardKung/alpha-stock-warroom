@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 05:30:31 (台灣時間)",
+  "updatedAt": "2026-12-30 08:15:37 (台灣時間)",
   "date": "2026-12-30",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
@@ -27,7 +27,7 @@
       "vixPrice": 15.55,
       "reason": "^GSPC 7,393.40 <= 50MA 7,393.87"
     },
-    "usdTwd": 32.98
+    "usdTwd": 33.01
   },
   "summary": {
     "themesScanned": 12,
