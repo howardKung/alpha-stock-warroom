@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 13:50:39 (台灣時間)",
+  "updatedAt": "2026-12-30 21:00:31 (台灣時間)",
   "date": "2026-12-30",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
@@ -16,55 +16,29 @@
     "tw": {
       "passed": false,
       "rule": "^TWII >= 40,200",
-      "twiiPrice": 39082.23,
-      "reason": "^TWII 39,082.23 < 40,200"
+      "twiiPrice": 39075.91,
+      "reason": "^TWII 39,075.91 < 40,200"
     },
     "us": {
       "passed": false,
       "rule": "^GSPC > 50MA AND ^VIX < 20.0",
       "spxPrice": 7393.4,
       "spxMa50": 7393.87,
-      "vixPrice": 15.55,
+      "vixPrice": 15.56,
       "reason": "^GSPC 7,393.40 <= 50MA 7,393.87"
     },
-    "usdTwd": 33.04
+    "usdTwd": 33.07
   },
   "summary": {
     "themesScanned": 12,
     "totalUniqueSymbols": 73,
     "excludedHeldOrPending": 0,
-    "technicalAndRrPassed": 4,
+    "technicalAndRrPassed": 7,
     "approvedCount": 0,
-    "macroBlockedCount": 4
+    "macroBlockedCount": 7
   },
   "approvedCandidates": [],
   "macroBlockedCandidates": [
-    {
-      "symbol": "2471.TW",
-      "name": "資通",
-      "market": "TW",
-      "corrGroup": "AI_SOFTWARE_CYBER",
-      "themeId": "pqc_ai_cybersecurity",
-      "themes": [
-        "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
-      ],
-      "role": "金融／政府資安與系統整合",
-      "lastPrice": 87.3,
-      "ma20": 86.15,
-      "ma50": 68.7,
-      "ma200": 55.77,
-      "bias20Pct": 1.33,
-      "stopLoss": 81.19,
-      "targetPrice": 104.76,
-      "riskRewardRatio": 2.86,
-      "suggestedShares": 1689,
-      "macroRules": {
-        "minTwii": 40200
-      },
-      "watchTrigger": "🔴 12/28 盤中急殺 -7.42% 至 87.3 回測月線，驗證反 FOMO 鐵律，暫觀望",
-      "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^TWII 39,082.23 < 40,200"
-    },
     {
       "symbol": "TSLA",
       "name": "Tesla (Optimus/FSD)",
@@ -75,13 +49,13 @@
         "🤖 物理 AI ＆ 人形機器人核心零件（台美供應鏈）"
       ],
       "role": "美股物理AI與人形機器人領頭羊",
-      "lastPrice": 393.52,
-      "ma20": 385.5,
-      "ma50": 382.97,
-      "ma200": 378.92,
-      "bias20Pct": 2.08,
-      "stopLoss": 365.97,
-      "targetPrice": 472.22,
+      "lastPrice": 384.24,
+      "ma20": 383.32,
+      "ma50": 384.03,
+      "ma200": 378.84,
+      "bias20Pct": 0.24,
+      "stopLoss": 357.34,
+      "targetPrice": 461.09,
       "riskRewardRatio": 2.86,
       "suggestedShares": 11,
       "macroRules": {
@@ -90,6 +64,32 @@
       "watchTrigger": "🟢 收 $393.52 (乖離 +2.08%) 穩站 20/50/200MA ($385.50/$382.97/$378.92) 三線多頭＋德批准收購埃馬克機床＋台核定自駕測試！列美股物理 AI 首選",
       "macroGateStatus": "BLOCKED",
       "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+    },
+    {
+      "symbol": "3105.TWO",
+      "name": "穩懋",
+      "market": "TW",
+      "corrGroup": "DEFENSE_SPACE",
+      "themeId": "leo_satellite_space_ai",
+      "themes": [
+        "🛰️ 低軌衛星 ＆ 太空 AI 運算（SpaceX Starmind 供應鏈）"
+      ],
+      "role": "低軌衛星射頻晶片（PA）代工龍頭",
+      "lastPrice": 566.0,
+      "ma20": 554.3,
+      "ma50": 514.09,
+      "ma200": 464.31,
+      "bias20Pct": 2.11,
+      "stopLoss": 526.38,
+      "targetPrice": 679.2,
+      "riskRewardRatio": 2.86,
+      "suggestedShares": 260,
+      "macroRules": {
+        "minTwii": 40200
+      },
+      "watchTrigger": "🟢 站穩 20MA (497.8) 與 200MA 年線 (451.7)，乖離僅 +0.64% 極健康；帶量過季線 514 即翻多",
+      "macroGateStatus": "BLOCKED",
+      "macroBlockReason": "^TWII 39,075.91 < 40,200"
     },
     {
       "symbol": "ISRG",
@@ -101,21 +101,73 @@
         "🤖 物理 AI ＆ 人形機器人核心零件（台美供應鏈）"
       ],
       "role": "手術機器人真獲利龍頭",
-      "lastPrice": 438.28,
-      "ma20": 418.65,
-      "ma50": 430.87,
-      "ma200": 418.98,
-      "bias20Pct": 4.69,
-      "stopLoss": 406.09,
-      "targetPrice": 525.94,
-      "riskRewardRatio": 2.72,
-      "suggestedShares": 9,
+      "lastPrice": 432.49,
+      "ma20": 419.14,
+      "ma50": 431.16,
+      "ma200": 418.57,
+      "bias20Pct": 3.19,
+      "stopLoss": 402.22,
+      "targetPrice": 518.99,
+      "riskRewardRatio": 2.86,
+      "suggestedShares": 10,
       "macroRules": {
         "maxVix": 20.0
       },
       "watchTrigger": "🟢 收 $438.28 (+0.52% / 乖離 +4.69%) 穩站 20/50/200MA ($418.65/$430.87/$418.98) 三線多頭排列！列美股穩健首選",
       "macroGateStatus": "BLOCKED",
       "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+    },
+    {
+      "symbol": "6423.TWO",
+      "name": "億而得",
+      "market": "TW",
+      "corrGroup": "AI_SOFTWARE_CYBER",
+      "themeId": "pqc_ai_cybersecurity",
+      "themes": [
+        "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
+      ],
+      "role": "嵌入式非揮發性記憶體／安全 IP",
+      "lastPrice": 99.1,
+      "ma20": 94.3,
+      "ma50": 84.72,
+      "ma200": 86.78,
+      "bias20Pct": 5.09,
+      "stopLoss": 91.47,
+      "targetPrice": 118.92,
+      "riskRewardRatio": 2.6,
+      "suggestedShares": 1352,
+      "macroRules": {
+        "minTwii": 40200
+      },
+      "watchTrigger": "🔴 12/28 盤中重殺跌停 104.0 (-9.96%)！驗證反 FOMO 鐵律，嚴禁接刀",
+      "macroGateStatus": "BLOCKED",
+      "macroBlockReason": "^TWII 39,075.91 < 40,200"
+    },
+    {
+      "symbol": "3443.TW",
+      "name": "創意",
+      "market": "TW",
+      "corrGroup": "SEMICONDUCTOR_AI",
+      "themeId": "custom_asic_ip",
+      "themes": [
+        "🧠 CSP自研ASIC＆矽智財IP"
+      ],
+      "role": "台積電轉投資 ASIC 與 HBM 封裝設計",
+      "lastPrice": 6855.0,
+      "ma20": 6474.5,
+      "ma50": 6683.0,
+      "ma200": 5328.02,
+      "bias20Pct": 5.88,
+      "stopLoss": 6280.26,
+      "targetPrice": 8226.0,
+      "riskRewardRatio": 2.39,
+      "suggestedShares": 17,
+      "macroRules": {
+        "minTwii": 40200
+      },
+      "watchTrigger": "🟡 報 6605.0 (+10.0%) 站上月線 5990.0 (乖離 +10.3%)，待突破季線 6952.6 / 年線 5141.02",
+      "macroGateStatus": "BLOCKED",
+      "macroBlockReason": "^TWII 39,075.91 < 40,200"
     },
     {
       "symbol": "CRWD",
@@ -127,21 +179,47 @@
         "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
       ],
       "role": "美股雲端端點防護龍頭",
-      "lastPrice": 259.64,
-      "ma20": 244.77,
-      "ma50": 238.98,
-      "ma200": 192.21,
-      "bias20Pct": 6.08,
-      "stopLoss": 237.43,
-      "targetPrice": 311.57,
-      "riskRewardRatio": 2.34,
-      "suggestedShares": 14,
+      "lastPrice": 263.13,
+      "ma20": 248.27,
+      "ma50": 239.99,
+      "ma200": 193.72,
+      "bias20Pct": 5.99,
+      "stopLoss": 240.82,
+      "targetPrice": 315.76,
+      "riskRewardRatio": 2.36,
+      "suggestedShares": 13,
       "macroRules": {
         "maxVix": 20.0
       },
       "watchTrigger": "🟢 報 $259.64 (乖離 +6.08%) 穩站 20/50/200MA ($244.77/$238.98/$192.21) 三線多頭且遠低於 15% 紅線！列美股資安健康右側候選",
       "macroGateStatus": "BLOCKED",
       "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+    },
+    {
+      "symbol": "5203.TW",
+      "name": "訊連",
+      "market": "TW",
+      "corrGroup": "AI_SOFTWARE_CYBER",
+      "themeId": "pqc_ai_cybersecurity",
+      "themes": [
+        "🛡️ 後量子密碼學（PQC）＆ AI 資安防禦（台美供應鏈）"
+      ],
+      "role": "AI 防偽臉部辨識／資安軟體",
+      "lastPrice": 66.6,
+      "ma20": 62.72,
+      "ma50": 57.21,
+      "ma200": 62.03,
+      "bias20Pct": 6.19,
+      "stopLoss": 60.84,
+      "targetPrice": 79.92,
+      "riskRewardRatio": 2.31,
+      "suggestedShares": 1792,
+      "macroRules": {
+        "minTwii": 40200
+      },
+      "watchTrigger": "🔴 12/28 盤中急殺 -6.48% 至 60.6 跌破月線與年線，暫觀望不接刀",
+      "macroGateStatus": "BLOCKED",
+      "macroBlockReason": "^TWII 39,075.91 < 40,200"
     }
   ]
 }
