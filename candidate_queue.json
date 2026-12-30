@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 08:15:37 (台灣時間)",
+  "updatedAt": "2026-12-30 13:50:39 (台灣時間)",
   "date": "2026-12-30",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
@@ -16,8 +16,8 @@
     "tw": {
       "passed": false,
       "rule": "^TWII >= 40,200",
-      "twiiPrice": 38774.44,
-      "reason": "^TWII 38,774.44 < 40,200"
+      "twiiPrice": 39082.23,
+      "reason": "^TWII 39,082.23 < 40,200"
     },
     "us": {
       "passed": false,
@@ -27,7 +27,7 @@
       "vixPrice": 15.55,
       "reason": "^GSPC 7,393.40 <= 50MA 7,393.87"
     },
-    "usdTwd": 33.01
+    "usdTwd": 33.04
   },
   "summary": {
     "themesScanned": 12,
@@ -63,7 +63,7 @@
       },
       "watchTrigger": "🔴 12/28 盤中急殺 -7.42% 至 87.3 回測月線，驗證反 FOMO 鐵律，暫觀望",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^TWII 38,774.44 < 40,200"
+      "macroBlockReason": "^TWII 39,082.23 < 40,200"
     },
     {
       "symbol": "TSLA",
