@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30 21:00:31 (台灣時間)",
-  "date": "2026-12-30",
+  "updatedAt": "2026-12-31 05:30:26 (台灣時間)",
+  "date": "2026-12-31",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
     "threeMaBullish": "lastPrice > ma20 > 0 AND lastPrice > ma50 > 0 AND (ma200 <= 0 OR lastPrice > ma200)",
@@ -22,12 +22,12 @@
     "us": {
       "passed": false,
       "rule": "^GSPC > 50MA AND ^VIX < 20.0",
-      "spxPrice": 7393.4,
-      "spxMa50": 7393.87,
-      "vixPrice": 15.56,
-      "reason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+      "spxPrice": 7331.44,
+      "spxMa50": 7386.68,
+      "vixPrice": 16.82,
+      "reason": "^GSPC 7,331.44 <= 50MA 7,386.68"
     },
-    "usdTwd": 33.07
+    "usdTwd": 33.05
   },
   "summary": {
     "themesScanned": 12,
@@ -63,7 +63,7 @@
       },
       "watchTrigger": "🟢 收 $393.52 (乖離 +2.08%) 穩站 20/50/200MA ($385.50/$382.97/$378.92) 三線多頭＋德批准收購埃馬克機床＋台核定自駕測試！列美股物理 AI 首選",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+      "macroBlockReason": "^GSPC 7,331.44 <= 50MA 7,386.68"
     },
     {
       "symbol": "3105.TWO",
@@ -115,7 +115,7 @@
       },
       "watchTrigger": "🟢 收 $438.28 (+0.52% / 乖離 +4.69%) 穩站 20/50/200MA ($418.65/$430.87/$418.98) 三線多頭排列！列美股穩健首選",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+      "macroBlockReason": "^GSPC 7,331.44 <= 50MA 7,386.68"
     },
     {
       "symbol": "6423.TWO",
@@ -193,7 +193,7 @@
       },
       "watchTrigger": "🟢 報 $259.64 (乖離 +6.08%) 穩站 20/50/200MA ($244.77/$238.98/$192.21) 三線多頭且遠低於 15% 紅線！列美股資安健康右側候選",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^GSPC 7,393.40 <= 50MA 7,393.87"
+      "macroBlockReason": "^GSPC 7,331.44 <= 50MA 7,386.68"
     },
     {
       "symbol": "5203.TW",
