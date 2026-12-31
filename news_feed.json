@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31 13:50:15 (台灣時間)",
+  "lastUpdated": "2026-12-31 21:00:12 (台灣時間)",
   "sourcesRegistry": [
     {
       "name": "鉅亨網 cnyes",
@@ -39,20 +39,20 @@
     }
   ],
   "executiveBrief": {
-    "updatedAt": "2026-12-31 13:50:15 (台灣時間)",
+    "updatedAt": "2026-12-31 21:00:12 (台灣時間)",
     "takeawayItems": [
       {
         "icon": "📈",
         "category": "台美股與供應鏈焦點",
-        "text": "迎接2027年 電信三雄導入AI備戰全台跨年活動 — 中華電、台灣大、遠傳備戰跨年夜，導入AI預測流量並即時調度網路資源。 中華電擴容18處熱區、台灣大跨年區容量達平日8倍以上、遠傳投入60...",
+        "text": "國研院研發無人艇載具下潛超過千米 為海洋研究締造新里程碑",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6710177",
-        "time": "12-31 13:46"
+        "url": "https://news.cnyes.com/news/id/6710711",
+        "time": "12-31 20:58"
       },
       {
         "icon": "🔥",
         "category": "二部自動題材雷達",
-        "text": "🔥🔥 極熱噴出 🛡️ 後量子密碼(PQC)＆AI資安（熱度 56｜漲停/強攻關鍵字 8 則） — 【12/30 產業即時新聞】軟體-系統整合族群強勢大漲 類股掀起全面漲停潮、資安與AI題材點火 - CMoney投資網誌",
+        "text": "🔥🔥 極熱噴出 🛡️ 後量子密碼(PQC)＆AI資安（熱度 56｜漲停/強攻關鍵字 7 則） — 【12/30 產業即時新聞】軟體-系統整合族群強勢大漲 類股掀起全面漲停潮、資安與AI題材點火 - CMoney投資網誌",
         "source": "CMoney投資網誌",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMkVIYmFScEdfdmpKd1c4b2F4bV9UUkpKdVFIUWdoeHdLckpucTBpS1lVRHFDeTNCQmpIR0swdkQ0THpBMEl4MTBsZTk4c0VKYUU2N1pNU1dZLTE4a20tTzl1ckVFbmxpU2s1MWctbUMzeHFMblRPN1lFTVgzLTJ3elpRMEdtZGlyRVpaNnZn?oc=5",
         "time": "Wed, 30 Dec 2026 01:30"
@@ -60,23 +60,23 @@
       {
         "icon": "🌐",
         "category": "國際總經與政策風向",
-        "text": "2013年最差！美伊戰爭+升息打擊年 2026年金價崩跌37% 劇烈震盪後走向何方？ — 國際金價今持平於每盎司3520美元附近，全年累跌逾18%，較今年1月5594.82美元高點回落約37%，恐創2013年來最大年度跌幅。 ...",
+        "text": "2026年全球股市震盪收官 AI熱潮面臨資金考驗 台股狂飆逾33%冠全球 — AI概念股年底鬆動，受債務融資需求、籌資成本高、晶片出口管制與輝達困境影響；台股全年漲逾33%，日股與韓股分別漲21%與23%。 美以對...",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709986",
-        "time": "12-31 12:30"
+        "url": "https://news.cnyes.com/news/id/6710205",
+        "time": "12-31 15:10"
       },
       {
         "icon": "💬",
         "category": "PTT 股版散戶情緒",
-        "text": "🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點｜最熱貼文 (5推)：[新聞] 桑德斯邀六大AI執行長赴參議院作證 罵他A",
+        "text": "🔥 散戶極度亢奮 (100% 偏多) · CRO 警示：留意追高反指標！｜最熱貼文 (28推)：[心得] 真心覺得當沖難！沖了個寂寞",
         "source": "PTT Stock 股版",
-        "url": "https://www.ptt.cc/bbs/Stock/M.1798695823.A.CE9.html",
+        "url": "https://www.ptt.cc/bbs/Stock/M.1798717993.A.2FE.html",
         "time": "12/31"
       },
       {
         "icon": "👽",
         "category": "美股散戶社群熱度",
-        "text": "熱榜冠軍 #1 $SPY SPDR S&P 500 ETF Trust（276 則討論，24h -6%、#2 $NVDA (172則)）",
+        "text": "熱榜冠軍 #1 $SPY SPDR S&P 500 ETF Trust（294 則討論，24h +2%、#2 $NVDA (168則)）",
         "source": "Reddit WSB / r/stocks (ApeWisdom)",
         "url": "https://www.reddit.com/search/?q=%24SPY&sort=hot",
         "time": "24h 即時"
@@ -84,34 +84,34 @@
       {
         "icon": "🤖",
         "category": "AI 科技與變現情報",
-        "text": "全員加薪 3,200 元，中華電提前送上 2027 年大禮",
+        "text": "古巴下令美國外交官離境，美軍遠征海上基地艦將為撤離後盾",
         "source": "科技新報 TechNews",
-        "url": "https://finance.technews.tw/2026/12/31/cht-2027-raise/",
-        "time": "Thu, 31 Dec 2026 05:49"
+        "url": "https://technews.tw/2026/12/31/us-navys-esb-uss-williams-will-provide-options-for-the-situation-in-cuba/",
+        "time": "Thu, 31 Dec 2026 10:13"
       }
     ],
     "boss3MinTakeaways": [
-      "📈 【台美股與供應鏈焦點】迎接2027年 電信三雄導入AI備戰全台跨年活動 — 中華電、台灣大、遠傳備戰跨年夜，導入AI預測流量並即時調度網路資源。 中華電擴容18處熱區、台灣大跨年區容量達平日8倍以上、遠傳投入60...（來源：鉅亨網 cnyes）",
-      "🔥 【二部自動題材雷達】🔥🔥 極熱噴出 🛡️ 後量子密碼(PQC)＆AI資安（熱度 56｜漲停/強攻關鍵字 8 則） — 【12/30 產業即時新聞】軟體-系統整合族群強勢大漲 類股掀起全面漲停潮、資安與AI題材點火 - CMoney投資網誌（來源：CMoney投資網誌）",
-      "🌐 【國際總經與政策風向】2013年最差！美伊戰爭+升息打擊年 2026年金價崩跌37% 劇烈震盪後走向何方？ — 國際金價今持平於每盎司3520美元附近，全年累跌逾18%，較今年1月5594.82美元高點回落約37%，恐創2013年來最大年度跌幅。 ...（來源：鉅亨網 cnyes）",
-      "💬 【PTT 股版散戶情緒】🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點｜最熱貼文 (5推)：[新聞] 桑德斯邀六大AI執行長赴參議院作證 罵他A（來源：PTT Stock 股版）",
-      "👽 【美股散戶社群熱度】熱榜冠軍 #1 $SPY SPDR S&P 500 ETF Trust（276 則討論，24h -6%、#2 $NVDA (172則)）（來源：Reddit WSB / r/stocks (ApeWisdom)）",
-      "🤖 【AI 科技與變現情報】全員加薪 3,200 元，中華電提前送上 2027 年大禮（來源：科技新報 TechNews）"
+      "📈 【台美股與供應鏈焦點】國研院研發無人艇載具下潛超過千米 為海洋研究締造新里程碑（來源：鉅亨網 cnyes）",
+      "🔥 【二部自動題材雷達】🔥🔥 極熱噴出 🛡️ 後量子密碼(PQC)＆AI資安（熱度 56｜漲停/強攻關鍵字 7 則） — 【12/30 產業即時新聞】軟體-系統整合族群強勢大漲 類股掀起全面漲停潮、資安與AI題材點火 - CMoney投資網誌（來源：CMoney投資網誌）",
+      "🌐 【國際總經與政策風向】2026年全球股市震盪收官 AI熱潮面臨資金考驗 台股狂飆逾33%冠全球 — AI概念股年底鬆動，受債務融資需求、籌資成本高、晶片出口管制與輝達困境影響；台股全年漲逾33%，日股與韓股分別漲21%與23%。 美以對...（來源：鉅亨網 cnyes）",
+      "💬 【PTT 股版散戶情緒】🔥 散戶極度亢奮 (100% 偏多) · CRO 警示：留意追高反指標！｜最熱貼文 (28推)：[心得] 真心覺得當沖難！沖了個寂寞（來源：PTT Stock 股版）",
+      "👽 【美股散戶社群熱度】熱榜冠軍 #1 $SPY SPDR S&P 500 ETF Trust（294 則討論，24h +2%、#2 $NVDA (168則)）（來源：Reddit WSB / r/stocks (ApeWisdom)）",
+      "🤖 【AI 科技與變現情報】古巴下令美國外交官離境，美軍遠征海上基地艦將為撤離後盾（來源：科技新報 TechNews）"
     ],
     "div2StockImpact": "🔴 一級警戒 TLT ($82.24)：通膨 3.3% 與年底升息預期威脅債市，跌破 US$80.1 立即機械停損。🟢 正向催化 8299.TWO 群聯 & 3661.TW 世芯-KY：記憶體缺貨至 2028 支撐儲存族群，BIS 交期延長倒逼 CSP 加速自研 ASIC；3017.TW 奇鋐與 7 檔右側掛單（PLTR / 1560 / 3711 / 3665 / 2454 / ANET / 6223）嚴守收盤突破＋匯率／VIX 濾網。",
     "div1CashflowIdea": "① 開發「自託管 LLM API 路由與防爆成本閘道器」（切中 HN 熱榜 Moat + OpenAI Cost Control Mode + Minipg 單檔打包痛點，賣 $29~$79 買斷 / B2B 訂閱）；②「台廠 301 關稅 (15%) × BIS 合規試算＋DevSecOps 金鑰外洩雷達」輕量 SaaS（對應 1Password 入侵與台企導入 OpenAI 資安痛點）。",
     "livePulse": {
-      "topMarketHeadline": "迎接2027年 電信三雄導入AI備戰全台跨年活動",
+      "topMarketHeadline": "國研院研發無人艇載具下潛超過千米 為海洋研究締造新里程碑",
       "topMarketSource": "鉅亨網 cnyes",
-      "topMarketUrl": "https://news.cnyes.com/news/id/6710177",
-      "pttSentiment": "🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點",
-      "topPttPost": "[新聞] 桑德斯邀六大AI執行長赴參議院作證 罵他A",
-      "topPttUrl": "https://www.ptt.cc/bbs/Stock/M.1798695823.A.CE9.html",
-      "topRedditTicker": "$SPY (276 則討論 / 24h -6%)"
+      "topMarketUrl": "https://news.cnyes.com/news/id/6710711",
+      "pttSentiment": "🔥 散戶極度亢奮 (100% 偏多) · CRO 警示：留意追高反指標！",
+      "topPttPost": "[心得] 真心覺得當沖難！沖了個寂寞",
+      "topPttUrl": "https://www.ptt.cc/bbs/Stock/M.1798717993.A.2FE.html",
+      "topRedditTicker": "$SPY (294 則討論 / 24h +2%)"
     }
   },
   "themeRadar": {
-    "totalDetected": 11,
+    "totalDetected": 12,
     "untrackedAlertCount": 0,
     "newlyAutoTracked": [],
     "hotThemes": [
@@ -119,9 +119,9 @@
         "id": "pqc_ai_cybersecurity",
         "name": "🛡️ 後量子密碼(PQC)＆AI資安",
         "score": 56,
-        "newsCount": 12,
+        "newsCount": 14,
         "pttCount": 0,
-        "surgeHits": 8,
+        "surgeHits": 7,
         "tracked": true,
         "newThemeAlert": false,
         "autoTrackedNow": false,
@@ -142,10 +142,10 @@
             "isSurge": true
           },
           {
-            "title": "台股挫565點！PQC概念股強勢 中華資安、普鴻攻漲停 - Yahoo股市",
-            "source": "Yahoo股市",
-            "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxOcVc2TzhtQ2R1MktDU3l6QmxEQzd0dXUyaUVKQ2t4ZmZCNG9kbEZCRnprcDhkNGd4WEpQRGRDMzA1T3lwc3JxM05hS1NTdmtPRDJzaUx4OVFURzBjWEttS3ZuWnRTQkxQOW5hb1NOVFVMeG9EM19iOUc0c0owVW9BNlJIRTREb3oxcFZZckVUZmFhZnZsUkZJR2NuT0NyNG5EVEpNal9vSmNSbVNubkk0WGFsbkc0WFBab1FoU3JFcldYVGlSM1gycVJ5YzcyblNYd09sSUpXYnJUbmpBRFRBMnhXOENwWmZwejVCMWNBcnBHYWZQQnk0TENoUXlMR3VMWWdIeThublZvekx1Q1ltMFJHN3BWcmR2WFlKUnhaXzdhdkNrY3MwZERpaVdsMENIazJGd2QyaGJtY2JPRjlr?oc=5",
-            "time": "Thu, 31 Dec 2026 01:30",
+            "title": "今日漲停股｜資安PQC與CPO齊亮燈，同亨、資通、台林領軍亮燈1230｜豐雲學堂2026 年 12 月 - 永豐金證券",
+            "source": "永豐金證券",
+            "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxPTm5WeVNodGJIekMtZnVYU1BzOEdBYmsyRGtLcmpZSkExY2p2d3Z1U1BORl9UQzFRRGVBNWtJVjZCOVZjTXQzSl9FLU1zeW5mSDViM1RySGtVbDhaVGt2ekRwcy1oRGN4b0NjTjhlVzNBakYyTThaSmk4bWdwZFJTR2VOOUNVY3U0TFVoVXlCRzk1SENjOWNfTUpad1B3cDJjbUo5ZmhtTHBvVG5ybDlSR3pqeU9Ia2JWbDR3ekxmTWVjVWxVT2NFdDhwWXphcHpzTXJkZnlxNmhweGFtd3VFYjIxTTVsTHM4MHdBMzJBUTY0LUthZG91TFRqSjdfejRsSEFyMlloc0p6dUhjYUVsR0szVERJeklRS01BcTg5OVNVckc4dUVxUW1uZFI5QTFhOVRPdGpnc2xMYXdWaHdWT0tXWVFZRzRRalRvR0xSdURYMGZxdi1TeWRIeWtPXzRHWHdtQ3czMFA3TmFycVdfSjZDQXNKbDRsbllBNTUxRV9wSWZZNUZNaEEwYm1ib2t1cEE?oc=5",
+            "time": "Thu, 31 Dec 2026 05:01",
             "isSurge": true
           }
         ]
@@ -153,8 +153,8 @@
       {
         "id": "physical_ai_robotics",
         "name": "🤖 物理AI＆人形機器人",
-        "score": 42,
-        "newsCount": 9,
+        "score": 44,
+        "newsCount": 10,
         "pttCount": 0,
         "surgeHits": 6,
         "tracked": true,
@@ -170,17 +170,17 @@
             "isSurge": true
           },
           {
-            "title": "今日漲停股｜AI零組件與機器人族群搶鏡，台玻、佳能、事欣科亮燈1210｜豐雲學堂2026 年 12 月 - 永豐金證券",
-            "source": "永豐金證券",
-            "url": "https://news.google.com/rss/articles/CBMivANBVV95cUxPWk94YlZoVGxNcVpEWHRhbHJNbVBrZWFGc3ExMklrUlJvallROE5FVDNoNTZ2bkxrLUIzWU5JbjNiMEtvMUNEeWp5a1BWU1prc1h2aVA4Vl9FSFRmcUpHSWhIekp0UTN0ZjZxdm1vNGpwWHA0bmx4TEZqTDVNbEtiTl90eGgwc0xMMFhjdGlhbUlsdkNhSXhBalZtUlFkZllOTF9oZmVHcW53ODRhdlNxMDFybXVUUlh0bUx2eXRfcHlCZFV3SmNkSXRrcWJqVUhRMU5kQm5jczNhRmR6SVBGZnptRGxzQ0gxME1RNWxZSmUxY2h3RVU1Q3BSbS1ucjNVa2xQN1ZhdW93cmJUbE5lQVZPUDl1dklKY3Zkejk4dXhrQkp5VTJmazlYUUFBY2ctRU55U3JkeC1STkxMS1lDV2dLWkFKYkFvYTBJdTFSRXBSMGREdUlkRDNuM3l4enU2UWstdF93dE9xdXhSa0xJdGpTbmVFR24yNElVc3YydVc1WU50MGZwdmp6NXBjVGp6ZGFBWElwNUZTejV2MFNub1o4RTlBdm55TmEydlhXRWdqRUZ2TmZzQmxnVTI?oc=5",
-            "time": "Thu, 10 Dec 2026 08:00",
-            "isSurge": true
-          },
-          {
             "title": "今日漲停股｜機器人、工業電腦族群齊噴，盟立、研華、所羅門領軍亮燈1218｜豐雲學堂2026 年 12 月 - 永豐金證券",
             "source": "永豐金證券",
             "url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxPRjE3Wkl3c3ZnSUhmQWc0X2l5OFNEV3pLWDhxM1RfZXZGbzJHSTd0elA5QTJ4UWtRMWpZSjdsaDBQV29neW50ZUZISEUtYVo3OGxFMloyMV91YUNOeFQ1ZDdNVUh5VmxxOGFhQklycnpPNGJuUWE5Rmp1bGRKRU1hVTlfM01sWGJiOURLT1Nla0g5YlhaUW1Yc0JmQS1uWC16LVQzajJfYXE4aURtWTVmOU5YVENNTHpiWm1UVDZSM2l3M0VtRzRiOE1yZEVCZjM2MWRBM05iMmQ5Q1Zja1VTY291b3ZCME1sOFg5NlIzMEJMU3lpdnVMenBwWlZKamJRQWd4TkhfSElRWkJfcHRmbnhmQjVhel9FRWxoMXYtZURxVGU0Y0pkd0FDZUJXZTk1OGRKZXMxR3pLSDU1ZHNZb3czVlJEd0xMWmE0VGp6amZXaEgwekI3anhCTWl5Y0VEblFXcUtYSzBKbUVpYmM5SDZ4ZGFoSThyYXJxWEo3N25qU2FBQ1Y3c3BkZEhtZDhnaXF5TTZfUWh0OUMyWkJFZjBNWm9QX0dselktM3lIVHRJOTRJZmNGMVhPaXQ3VmkzWGVYenR5d25FZGRJWl9UaDlWRQ?oc=5",
             "time": "Thu, 17 Dec 2026 08:00",
+            "isSurge": true
+          },
+          {
+            "title": "今日漲停股｜AI零組件與機器人族群搶鏡，台玻、佳能、事欣科亮燈1210｜豐雲學堂2026 年 12 月 - 永豐金證券",
+            "source": "永豐金證券",
+            "url": "https://news.google.com/rss/articles/CBMivANBVV95cUxPWk94YlZoVGxNcVpEWHRhbHJNbVBrZWFGc3ExMklrUlJvallROE5FVDNoNTZ2bkxrLUIzWU5JbjNiMEtvMUNEeWp5a1BWU1prc1h2aVA4Vl9FSFRmcUpHSWhIekp0UTN0ZjZxdm1vNGpwWHA0bmx4TEZqTDVNbEtiTl90eGgwc0xMMFhjdGlhbUlsdkNhSXhBalZtUlFkZllOTF9oZmVHcW53ODRhdlNxMDFybXVUUlh0bUx2eXRfcHlCZFV3SmNkSXRrcWJqVUhRMU5kQm5jczNhRmR6SVBGZnptRGxzQ0gxME1RNWxZSmUxY2h3RVU1Q3BSbS1ucjNVa2xQN1ZhdW93cmJUbE5lQVZPUDl1dklKY3Zkejk4dXhrQkp5VTJmazlYUUFBY2ctRU55U3JkeC1STkxMS1lDV2dLWkFKYkFvYTBJdTFSRXBSMGREdUlkRDNuM3l4enU2UWstdF93dE9xdXhSa0xJdGpTbmVFR24yNElVc3YydVc1WU50MGZwdmp6NXBjVGp6ZGFBWElwNUZTejV2MFNub1o4RTlBdm55TmEydlhXRWdqRUZ2TmZzQmxnVTI?oc=5",
+            "time": "Thu, 10 Dec 2026 08:00",
             "isSurge": true
           }
         ]
@@ -188,22 +188,15 @@
       {
         "id": "silicon_photonics_cpo",
         "name": "💡 矽光子＆CPO光通訊",
-        "score": 30,
-        "newsCount": 7,
+        "score": 24,
+        "newsCount": 6,
         "pttCount": 0,
-        "surgeHits": 4,
+        "surgeHits": 3,
         "tracked": true,
         "newThemeAlert": false,
         "autoTrackedNow": false,
         "heatBadge": "🔥🔥 極熱噴出",
         "topHeadlines": [
-          {
-            "title": "〈焦點股〉中國光通訊模組2027報價喊漲！ 波若威、東典聯袂飆漲逾8%",
-            "source": "鉅亨網 cnyes",
-            "url": "https://news.cnyes.com/news/id/6710162",
-            "time": "12-31 13:28",
-            "isSurge": true
-          },
           {
             "title": "AI光通訊題材帶動！創威(6530)股價逆勢鎖漲停！ - 口袋證券",
             "source": "口袋證券",
@@ -215,16 +208,58 @@
             "title": "今日漲停股｜資安PQC與CPO齊亮燈，同亨、資通、台林領軍亮燈1230｜豐雲學堂2026 年 12 月 - 永豐金證券",
             "source": "永豐金證券",
             "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxPTm5WeVNodGJIekMtZnVYU1BzOEdBYmsyRGtLcmpZSkExY2p2d3Z1U1BORl9UQzFRRGVBNWtJVjZCOVZjTXQzSl9FLU1zeW5mSDViM1RySGtVbDhaVGt2ekRwcy1oRGN4b0NjTjhlVzNBakYyTThaSmk4bWdwZFJTR2VOOUNVY3U0TFVoVXlCRzk1SENjOWNfTUpad1B3cDJjbUo5ZmhtTHBvVG5ybDlSR3pqeU9Ia2JWbDR3ekxmTWVjVWxVT2NFdDhwWXphcHpzTXJkZnlxNmhweGFtd3VFYjIxTTVsTHM4MHdBMzJBUTY0LUthZG91TFRqSjdfejRsSEFyMlloc0p6dUhjYUVsR0szVERJeklRS01BcTg5OVNVckc4dUVxUW1uZFI5QTFhOVRPdGpnc2xMYXdWaHdWT0tXWVFZRzRRalRvR0xSdURYMGZxdi1TeWRIeWtPXzRHWHdtQ3czMFA3TmFycVdfSjZDQXNKbDRsbllBNTUxRV9wSWZZNUZNaEEwYm1ib2t1cEE?oc=5",
-            "time": "Wed, 30 Dec 2026 07:00",
+            "time": "Thu, 31 Dec 2026 05:01",
             "isSurge": true
+          },
+          {
+            "title": "矽光子CPO 是什麼？量子金鑰QKD 點火？2026 矽光子概念股與光通訊產業鏈一次看｜豐雲學堂2026 年 12 月 - 永豐金證券",
+            "source": "永豐金證券",
+            "url": "https://news.google.com/rss/articles/CBMi4wNBVV95cUxQTGNvSk9RYU5kalBLSVhzLXdMeXZFSXBuZF9yaUtLcFd4bWRQVDNOU2d6UlpUcHltelZVb2xSRVVDeVdqLWlCQm02QXZ6b3dfaWhBRnBReUxwYVdabjVYbXpjZkhiVjdZVXVfaUlFSXhhS2NwVVoyM0tKOUZBaW9aeTlHSm9icDhSc2xRRUFlcmxtaldSbTNrMmEwQ01wRXJkY3VfODBaMW9QS253b2poNnVWY3BNUG1RR3lSZXJmRGRBWFZ6d01aWTdOZDdmbExldldwRVAzZWlfM2JJSDkyYk1ndkg5bWhEUndheGVYMFpJWUg4eVFIdzhxaGR6LWZ6dVM3MWZ4Tjdzd245emViaU9nYnplLVdEZGh6Q0haU0ZlREo3d2hlWURCV3ZPWVI2N1BMWWVCaFViM3FpNmd4Vk9jVWdUNWJwUHk3Znk3S3lUSGtmbGU3VWYxQW84TlNNMnhjSUotVDFfa3g4UTM4NUFRT3c1dHFLcGpGU04xdm5xa2tqYmJWaVlyMkNhMHVwV09yM29rVEJaMS11VzZleHh6X2cxVU03Tk5Ia2VKMkZKNXJYSVpDZzBRU2l6Z3F4Z2F0Z1hRYmszWFl5X2d3Qk5CaTBldGxMQko0NEhiZmVBUWM?oc=5",
+            "time": "Mon, 21 Dec 2026 09:52",
+            "isSurge": true
+          }
+        ]
+      },
+      {
+        "id": "liquid_cooling_power",
+        "name": "🧊 液冷散熱＆48V高壓電源",
+        "score": 18,
+        "newsCount": 5,
+        "pttCount": 0,
+        "surgeHits": 2,
+        "tracked": true,
+        "newThemeAlert": false,
+        "autoTrackedNow": false,
+        "heatBadge": "🔥🔥 極熱噴出",
+        "topHeadlines": [
+          {
+            "title": "〈2026封關〉AI滑軌雙雄獲利大增 川湖年漲65.3%一度登股后",
+            "source": "鉅亨網 cnyes",
+            "url": "https://news.cnyes.com/news/id/6710401",
+            "time": "12-31 19:10",
+            "isSurge": true
+          },
+          {
+            "title": "台股逐洞賽│多空攻防 關注輝達GTC、黃仁勳赴國會",
+            "source": "工商時報",
+            "url": "https://www.ctee.com.tw/news/20261201701800-430206",
+            "time": "Tue, 01 Dec 2026 08:52",
+            "isSurge": true
+          },
+          {
+            "title": "歐盟研究整合雙相浸沒式液冷與熱泵，提高AI資料中心廢熱再利用效率",
+            "source": "iThome",
+            "url": "https://www.ithome.com.tw/news/181854",
+            "time": "2026-12-31  06:12:44",
+            "isSurge": false
           }
         ]
       },
       {
         "id": "leo_satellite_space_ai",
         "name": "🛰️ 低軌衛星＆太空AI運算",
-        "score": 14,
-        "newsCount": 5,
+        "score": 12,
+        "newsCount": 4,
         "pttCount": 0,
         "surgeHits": 1,
         "tracked": true,
@@ -240,52 +275,73 @@
             "isSurge": true
           },
           {
-            "title": "AI恐慌讓「末世地堡」成富豪剛需！傳祖克柏、奧特曼都有 SpaceX高層砸500萬美元買 蓋茲竟有11座！",
-            "source": "鉅亨網 cnyes",
-            "url": "https://news.cnyes.com/news/id/6709974",
-            "time": "12-31 12:00",
-            "isSurge": false
-          },
-          {
             "title": "12月28日盤前／晶片出口管制不確定性干擾 台股區間震盪、類股輪動",
             "source": "經濟日報",
             "url": "https://money.udn.com/money/story/5607/9965488",
             "time": "Mon, 28 Dec 2026 00:37",
             "isSurge": false
+          },
+          {
+            "title": "黃仁勳給特殊折扣？馬斯克親上火線闢謠「跟其他客戶同價」",
+            "source": "TVBS新聞網",
+            "url": "https://news.tvbs.com.tw/world/4072230",
+            "time": "Tue, 29 Dec 2026 08:01",
+            "isSurge": false
           }
         ]
       },
       {
-        "id": "liquid_cooling_power",
-        "name": "🧊 液冷散熱＆48V高壓電源",
-        "score": 12,
-        "newsCount": 4,
+        "id": "memory_dram_price_hike",
+        "name": "💾 記憶體/DRAM/儲存漲價潮",
+        "score": 8,
+        "newsCount": 2,
         "pttCount": 0,
         "surgeHits": 1,
         "tracked": true,
         "newThemeAlert": false,
         "autoTrackedNow": false,
-        "heatBadge": "🔥🔥 極熱噴出",
+        "heatBadge": "🔥 升溫點火",
         "topHeadlines": [
           {
-            "title": "台股逐洞賽│多空攻防 關注輝達GTC、黃仁勳赴國會",
-            "source": "工商時報",
-            "url": "https://www.ctee.com.tw/news/20261201701800-430206",
-            "time": "Tue, 01 Dec 2026 08:52",
+            "title": "〈2026封關〉南亞受惠AI電子材料需求強勁 年漲2倍為傳產表現最佳",
+            "source": "鉅亨網 cnyes",
+            "url": "https://news.cnyes.com/news/id/6710629",
+            "time": "12-31 19:31",
             "isSurge": true
           },
           {
-            "title": "馬斯克喊 SST 是未來，台達電、光寶科搶攻 AI 電力商機",
-            "source": "科技新報 TechNews",
-            "url": "https://technews.tw/2026/12/31/musk-sst-future-delta-liteon-ai-power/",
-            "time": "Thu, 31 Dec 2026 05:31",
+            "title": "00918換股13進13出！聯電、群聯入列 半導體與廠務工程股成布局重心",
+            "source": "鉅亨網 cnyes",
+            "url": "https://news.cnyes.com/news/id/6710579",
+            "time": "12-31 18:54",
             "isSurge": false
+          }
+        ]
+      },
+      {
+        "id": "custom_asic_ip",
+        "name": "🧠 CSP自研ASIC＆矽智財IP",
+        "score": 8,
+        "newsCount": 2,
+        "pttCount": 0,
+        "surgeHits": 1,
+        "tracked": true,
+        "newThemeAlert": false,
+        "autoTrackedNow": false,
+        "heatBadge": "🔥 升溫點火",
+        "topHeadlines": [
+          {
+            "title": "〈2026封關〉AI滑軌雙雄獲利大增 川湖年漲65.3%一度登股后",
+            "source": "鉅亨網 cnyes",
+            "url": "https://news.cnyes.com/news/id/6710401",
+            "time": "12-31 19:10",
+            "isSurge": true
           },
           {
-            "title": "台股開盤／台積電跌15元！台股開盤漲近百點 散熱、電子零組件突圍",
-            "source": "inews.setn on MSN",
-            "url": "https://www.msn.com/zh-tw/money/other/台股開盤-台積電跌15元-台股開盤漲近百點-散熱-電子零組件突圍/ar-AA2iKuVa",
-            "time": "Thu, 03 Dec 2026 01:09",
+            "title": "輝達涼了？路透：Google攜手台積電自研晶片產能「明年追上」",
+            "source": "Yahoo奇摩新聞",
+            "url": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%B6%BC%E4%BA%86-%E8%B7%AF%E9%80%8F-google%E6%94%9C%E6%89%8B%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%87%AA%E7%A0%94%E6%99%B6%E7%89%87%E7%94%A2%E8%83%BD-%E6%98%8E%E5%B9%B4%E8%BF%BD%E4%B8%8A-034259839.html",
+            "time": "Tue, 29 Dec 2026 16:00",
             "isSurge": false
           }
         ]
@@ -303,13 +359,6 @@
         "heatBadge": "🔥 升溫點火",
         "topHeadlines": [
           {
-            "title": "對安全升級達初步共識 比特幣強彈突破5.1萬美元 造成空單大爆倉",
-            "source": "鉅亨網 cnyes",
-            "url": "https://news.cnyes.com/news/id/6710154",
-            "time": "12-31 13:41",
-            "isSurge": false
-          },
-          {
             "title": "法國考慮在烏克蘭領空攔截俄羅斯飛彈",
             "source": "鉅亨網 cnyes",
             "url": "https://news.cnyes.com/news/id/6709852",
@@ -322,54 +371,12 @@
             "url": "https://news.cnyes.com/news/id/6709798",
             "time": "12-31 11:40",
             "isSurge": false
-          }
-        ]
-      },
-      {
-        "id": "biotech_pharma",
-        "name": "🧬 生技新藥＆醫療AI",
-        "score": 4,
-        "newsCount": 2,
-        "pttCount": 0,
-        "surgeHits": 0,
-        "tracked": true,
-        "newThemeAlert": false,
-        "autoTrackedNow": false,
-        "heatBadge": "👀 零星提及",
-        "topHeadlines": [
-          {
-            "title": "〈焦點股〉2026封關日 製藥三雄帶旺生技族群走揚",
-            "source": "鉅亨網 cnyes",
-            "url": "https://news.cnyes.com/news/id/6710041",
-            "time": "12-31 10:42",
-            "isSurge": false
           },
           {
-            "title": "12月28日盤前／晶片出口管制不確定性干擾 台股區間震盪、類股輪動",
-            "source": "經濟日報",
-            "url": "https://money.udn.com/money/story/5607/9965488",
-            "time": "Mon, 28 Dec 2026 00:37",
-            "isSurge": false
-          }
-        ]
-      },
-      {
-        "id": "memory_dram_price_hike",
-        "name": "💾 記憶體/DRAM/儲存漲價潮",
-        "score": 2,
-        "newsCount": 1,
-        "pttCount": 0,
-        "surgeHits": 0,
-        "tracked": true,
-        "newThemeAlert": false,
-        "autoTrackedNow": false,
-        "heatBadge": "👀 零星提及",
-        "topHeadlines": [
-          {
-            "title": "美光慘吞八連跌！創逾11年最長連跌紀錄 股價跌破700美元",
+            "title": "川普被告知：伊朗向古巴交付無人機 「海湖莊園」是潛在目標",
             "source": "鉅亨網 cnyes",
-            "url": "https://news.cnyes.com/news/id/6709748",
-            "time": "12-31 11:50",
+            "url": "https://news.cnyes.com/news/id/6709836",
+            "time": "12-31 09:59",
             "isSurge": false
           }
         ]
@@ -380,75 +387,83 @@
   "sections": {
     "marketAndAi": [
       {
-        "title": "迎接2027年 電信三雄導入AI備戰全台跨年活動",
-        "summary": "中華電、台灣大、遠傳備戰跨年夜，導入AI預測流量並即時調度網路資源。 中華電擴容18處熱區、台灣大跨年區容量達平日8倍以上、遠傳投入60台行動通訊車支援16場活動。",
-        "url": "https://news.cnyes.com/news/id/6710177",
-        "source": "鉅亨網 cnyes",
-        "time": "12-31 13:46",
-        "tags": []
-      },
-      {
-        "title": "〈焦點股〉中國光通訊模組2027報價喊漲！ 波若威、東典聯袂飆漲逾8%",
-        "summary": "中國光通訊模組廠因PCB、DSP等零組件漲價，800G模組至少漲1成、1.6T上看25%至30%。 法人看好漲勢明年蔓延台廠供應鏈，波若威、東典光電、聯鈞等光通訊股盤中走強。",
-        "url": "https://news.cnyes.com/news/id/6710162",
-        "source": "鉅亨網 cnyes",
-        "time": "12-31 13:28",
-        "tags": []
-      },
-      {
-        "title": "〈焦點股〉川普拍板精煉銅關稅推升銅價大漲 線纜族群急拉走揚",
+        "title": "國研院研發無人艇載具下潛超過千米 為海洋研究締造新里程碑",
         "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710100",
+        "url": "https://news.cnyes.com/news/id/6710711",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 12:03",
+        "time": "12-31 20:58",
         "tags": []
       },
       {
-        "title": "AI搶人大戰續燒！勞部調查職缺飆30萬個年增3.5萬 招募期拉長至3.2月",
-        "summary": "9月底全台工業及服務業職缺29.4萬個、年增3.5萬；全時職缺平均招募3.2個月，補人難度升高。 製造業職缺11萬居冠，住宿及餐飲、醫療保健、營建工程招募時間較長，需求集中高技術人才。",
-        "url": "https://news.cnyes.com/news/id/6710066",
+        "title": "台股封關日外資大舉調節金融股 由買轉賣台積電3617張",
+        "summary": "台股31日開低走低跌240點、三大法人合計賣超214.15億，外資期貨淨空單增至10.45萬口。 外資調節凱基金、元大金等金融股；法人指38,500點附近具支撐，後續看電子權值股與量能。",
+        "url": "https://news.cnyes.com/news/id/6710708",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 11:28",
-        "tags": []
+        "time": "12-31 20:49",
+        "tags": [
+          "0050.TW"
+        ]
       },
       {
-        "title": "〈焦點股〉敬鵬前3季EPS達2.42元明年看旺 股價滾量突破平台整理",
+        "title": "鉅亨速報 - Factset 最新調查：和碩(4938-TW)EPS預估下修至5.75元，預估目標價為99元",
         "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710060",
+        "url": "https://news.cnyes.com/news/id/6710675",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 11:07",
+        "time": "12-31 20:11",
         "tags": []
       },
       {
-        "title": "iPhone遭2,000個網站惡意攻擊 竊取手機保存密碼",
-        "summary": "全球超過2,000個網站存在針對蘋果手機的惡意代碼或可加載相關代碼的腳本。 超過500個屬於銀行、政府機關、學校、醫院、企業及新聞機構，包括奈及利亞預算辦公室、泰國國家檔案館等。",
-        "url": "https://news.cnyes.com/news/id/6710163",
+        "title": "〈2026封關〉南亞受惠AI電子材料需求強勁 年漲2倍為傳產表現最佳",
+        "summary": "南亞2026年封關收181.5元，較2025年60.2元全年大漲201.4%，居傳產股首位、唯一非電子股入榜漲幅前30名。 受AI記憶體缺貨與資料中心需求帶動，南亞電子材料成營收主軸，前3季EPS 10.07元、前11月營收3209.16億元年增34.95%。",
+        "url": "https://news.cnyes.com/news/id/6710629",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 13:35",
+        "time": "12-31 19:31",
         "tags": []
       },
       {
-        "title": "桑德斯邀六大AI執行長赴參議院作證 罵他們一邊開發AI一邊準備末日",
-        "summary": "參議院桑德斯致函6大科技執行長，要求就不受監管AI對就業、兒童、隱私與人類存續威脅赴院作證，聽證日期未定。 眾院已排定2027年2月9日聽證，5位執行長同意出席；微軟納德拉列入參院名單，國會將加碼AI監管壓力。",
-        "url": "https://news.cnyes.com/news/id/6710026",
+        "title": "2027年先看這篇！0至18歲月領5千 首周身分證尾數分流懶人包",
+        "summary": "衛福部推0至18歲兒少成長津貼，每人每月5000元；明年1月4日10時起線上申請，首周分流、1月9日起全面開放。 不排富、不排擠，且可與育兒津貼或托育補助並領；6歲以下領5000元，6至18歲為現金2500元加專戶2500元。",
+        "url": "https://news.cnyes.com/news/id/6710628",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 12:30",
+        "time": "12-31 19:29",
         "tags": []
       },
       {
-        "title": "Snap砸5億美元和解青少年成癮案 Snapchat每天限用90分鐘、夜間還要家長點頭",
-        "summary": "Snap與33州等和解青少年成癮案，最高賠5億美元，未認錯；北美用戶流失下股價收漲5.7%。 13至17歲預設每日限用90分鐘，夜間限制、家長控管與年齡驗證上路，訊息與Streaks仍保留。",
-        "url": "https://news.cnyes.com/news/id/6710068",
+        "title": "美國經濟2027年面臨4大考驗！市場押注Fed連續升息 AI投資熱潮能撐多久？",
+        "summary": "美國經濟穩健邁入2027年，但通膨仍高，市場押注聯準會將在1月及3月連續升息。 美國消費仍具韌性，但實質薪資縮水、儲蓄率下降，美股若重挫恐拖累消費支出。 AI投資年底出現降溫跡象，加上就業成長乏力、房貸利率仍逾7%，恐成2027年經濟隱憂。",
+        "url": "https://news.cnyes.com/news/id/6710688",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 12:20",
-        "tags": []
+        "time": "12-31 20:47",
+        "tags": [
+          "TLT"
+        ]
       },
       {
-        "title": "上看萬點！華爾街2027年標普500目標創史上最樂觀",
-        "summary": "華爾街策略師普遍看好標普500將自秋季修正反彈，CNBC調查平均2027年底目標8,423點，較12月14日收盤價仍有21%上漲空間。 高盛、摩根士丹利與巴克萊同看8,700點，德銀喊9,000點；最保守者如摩根大通下修至7,700點，風險聚焦AI支出放緩與利率走勢。",
-        "url": "https://news.cnyes.com/news/id/6709797",
+        "title": "演算法非言論保障！美聯邦法官裁定加州保護青少年新法如期生效",
+        "summary": "美國聯邦地院駁回 Google、Meta、TikTok 訴訟，允許加州 AB 1709 依期生效 法案禁向未滿16歲者提供成癮性功能，含個人化推薦、自動播放；法院認定不違憲",
+        "url": "https://news.cnyes.com/news/id/6710522",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 12:10",
+        "time": "12-31 19:40",
+        "tags": [
+          "META"
+        ]
+      },
+      {
+        "title": "大多頭Tom Lee喊標普衝8900點 科技股與降息預期成焦點",
+        "summary": "Fundstrat Tom Lee估聯準會2027年轉鴿派降息，喊標普500年底目標8,900點、看漲約20%。 他看好科技AI股，稱明年貢獻標普500近76%盈餘成長；Fed紀要則示警仍可能再升息。",
+        "url": "https://news.cnyes.com/news/id/6710503",
+        "source": "鉅亨網 cnyes",
+        "time": "12-31 19:00",
+        "tags": [
+          "TLT"
+        ]
+      },
+      {
+        "title": "高盛預測亞馬遜AI營收2028年達1370億美元 超AWS 2025年總和",
+        "summary": "高盛估AWS AI營收將自2026年281億美元增至2028年1,369億美元，並維持亞馬遜買入、目標價370美元 亞馬遜擴大Trainium與Bedrock布局，但2026年9月止12個月自由現金流轉為淨流出424億美元",
+        "url": "https://news.cnyes.com/news/id/6710491",
+        "source": "鉅亨網 cnyes",
+        "time": "12-31 18:30",
         "tags": []
       },
       {
@@ -491,11 +506,11 @@
         "tags": []
       },
       {
-        "title": "今日漲停股｜AI零組件與機器人族群搶鏡，台玻、佳能、事欣科亮燈1210｜豐雲學堂2026 年 12 月 - 永豐金證券",
-        "summary": "今日漲停股｜AI零組件與機器人族群搶鏡，台玻、佳能、事欣科亮燈1210｜豐雲學堂2026 年 12 月 永豐金證券",
-        "url": "https://news.google.com/rss/articles/CBMivANBVV95cUxPWk94YlZoVGxNcVpEWHRhbHJNbVBrZWFGc3ExMklrUlJvallROE5FVDNoNTZ2bkxrLUIzWU5JbjNiMEtvMUNEeWp5a1BWU1prc1h2aVA4Vl9FSFRmcUpHSWhIekp0UTN0ZjZxdm1vNGpwWHA0bmx4TEZqTDVNbEtiTl90eGgwc0xMMFhjdGlhbUlsdkNhSXhBalZtUlFkZllOTF9oZmVHcW53ODRhdlNxMDFybXVUUlh0bUx2eXRfcHlCZFV3SmNkSXRrcWJqVUhRMU5kQm5jczNhRmR6SVBGZnptRGxzQ0gxME1RNWxZSmUxY2h3RVU1Q3BSbS1ucjNVa2xQN1ZhdW93cmJUbE5lQVZPUDl1dklKY3Zkejk4dXhrQkp5VTJmazlYUUFBY2ctRU55U3JkeC1STkxMS1lDV2dLWkFKYkFvYTBJdTFSRXBSMGREdUlkRDNuM3l4enU2UWstdF93dE9xdXhSa0xJdGpTbmVFR24yNElVc3YydVc1WU50MGZwdmp6NXBjVGp6ZGFBWElwNUZTejV2MFNub1o4RTlBdm55TmEydlhXRWdqRUZ2TmZzQmxnVTI?oc=5",
+        "title": "今日漲停股｜機器人、工業電腦族群齊噴，盟立、研華、所羅門領軍亮燈1218｜豐雲學堂2026 年 12 月 - 永豐金證券",
+        "summary": "今日漲停股｜機器人、工業電腦族群齊噴，盟立、研華、所羅門領軍亮燈1218｜豐雲學堂2026 年 12 月 永豐金證券",
+        "url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxPRjE3Wkl3c3ZnSUhmQWc0X2l5OFNEV3pLWDhxM1RfZXZGbzJHSTd0elA5QTJ4UWtRMWpZSjdsaDBQV29neW50ZUZISEUtYVo3OGxFMloyMV91YUNOeFQ1ZDdNVUh5VmxxOGFhQklycnpPNGJuUWE5Rmp1bGRKRU1hVTlfM01sWGJiOURLT1Nla0g5YlhaUW1Yc0JmQS1uWC16LVQzajJfYXE4aURtWTVmOU5YVENNTHpiWm1UVDZSM2l3M0VtRzRiOE1yZEVCZjM2MWRBM05iMmQ5Q1Zja1VTY291b3ZCME1sOFg5NlIzMEJMU3lpdnVMenBwWlZKamJRQWd4TkhfSElRWkJfcHRmbnhmQjVhel9FRWxoMXYtZURxVGU0Y0pkd0FDZUJXZTk1OGRKZXMxR3pLSDU1ZHNZb3czVlJEd0xMWmE0VGp6amZXaEgwekI3anhCTWl5Y0VEblFXcUtYSzBKbUVpYmM5SDZ4ZGFoSThyYXJxWEo3N25qU2FBQ1Y3c3BkZEhtZDhnaXF5TTZfUWh0OUMyWkJFZjBNWm9QX0dselktM3lIVHRJOTRJZmNGMVhPaXQ3VmkzWGVYenR5d25FZGRJWl9UaDlWRQ?oc=5",
         "source": "永豐金證券",
-        "time": "Thu, 10 Dec 2026 08:00",
+        "time": "Thu, 17 Dec 2026 08:00",
         "tags": []
       },
       {
@@ -507,11 +522,11 @@
         "tags": []
       },
       {
-        "title": "今日漲停股｜機器人、工業電腦族群齊噴，盟立、研華、所羅門領軍亮燈1218｜豐雲學堂2026 年 12 月 - 永豐金證券",
-        "summary": "今日漲停股｜機器人、工業電腦族群齊噴，盟立、研華、所羅門領軍亮燈1218｜豐雲學堂2026 年 12 月 永豐金證券",
-        "url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxPRjE3Wkl3c3ZnSUhmQWc0X2l5OFNEV3pLWDhxM1RfZXZGbzJHSTd0elA5QTJ4UWtRMWpZSjdsaDBQV29neW50ZUZISEUtYVo3OGxFMloyMV91YUNOeFQ1ZDdNVUh5VmxxOGFhQklycnpPNGJuUWE5Rmp1bGRKRU1hVTlfM01sWGJiOURLT1Nla0g5YlhaUW1Yc0JmQS1uWC16LVQzajJfYXE4aURtWTVmOU5YVENNTHpiWm1UVDZSM2l3M0VtRzRiOE1yZEVCZjM2MWRBM05iMmQ5Q1Zja1VTY291b3ZCME1sOFg5NlIzMEJMU3lpdnVMenBwWlZKamJRQWd4TkhfSElRWkJfcHRmbnhmQjVhel9FRWxoMXYtZURxVGU0Y0pkd0FDZUJXZTk1OGRKZXMxR3pLSDU1ZHNZb3czVlJEd0xMWmE0VGp6amZXaEgwekI3anhCTWl5Y0VEblFXcUtYSzBKbUVpYmM5SDZ4ZGFoSThyYXJxWEo3N25qU2FBQ1Y3c3BkZEhtZDhnaXF5TTZfUWh0OUMyWkJFZjBNWm9QX0dselktM3lIVHRJOTRJZmNGMVhPaXQ3VmkzWGVYenR5d25FZGRJWl9UaDlWRQ?oc=5",
+        "title": "今日漲停股｜AI零組件與機器人族群搶鏡，台玻、佳能、事欣科亮燈1210｜豐雲學堂2026 年 12 月 - 永豐金證券",
+        "summary": "今日漲停股｜AI零組件與機器人族群搶鏡，台玻、佳能、事欣科亮燈1210｜豐雲學堂2026 年 12 月 永豐金證券",
+        "url": "https://news.google.com/rss/articles/CBMivANBVV95cUxPWk94YlZoVGxNcVpEWHRhbHJNbVBrZWFGc3ExMklrUlJvallROE5FVDNoNTZ2bkxrLUIzWU5JbjNiMEtvMUNEeWp5a1BWU1prc1h2aVA4Vl9FSFRmcUpHSWhIekp0UTN0ZjZxdm1vNGpwWHA0bmx4TEZqTDVNbEtiTl90eGgwc0xMMFhjdGlhbUlsdkNhSXhBalZtUlFkZllOTF9oZmVHcW53ODRhdlNxMDFybXVUUlh0bUx2eXRfcHlCZFV3SmNkSXRrcWJqVUhRMU5kQm5jczNhRmR6SVBGZnptRGxzQ0gxME1RNWxZSmUxY2h3RVU1Q3BSbS1ucjNVa2xQN1ZhdW93cmJUbE5lQVZPUDl1dklKY3Zkejk4dXhrQkp5VTJmazlYUUFBY2ctRU55U3JkeC1STkxMS1lDV2dLWkFKYkFvYTBJdTFSRXBSMGREdUlkRDNuM3l4enU2UWstdF93dE9xdXhSa0xJdGpTbmVFR24yNElVc3YydVc1WU50MGZwdmp6NXBjVGp6ZGFBWElwNUZTejV2MFNub1o4RTlBdm55TmEydlhXRWdqRUZ2TmZzQmxnVTI?oc=5",
         "source": "永豐金證券",
-        "time": "Thu, 17 Dec 2026 08:00",
+        "time": "Thu, 10 Dec 2026 08:00",
         "tags": []
       },
       {
@@ -565,25 +580,33 @@
         ]
       },
       {
+        "title": "今日漲停股｜資安PQC與CPO齊亮燈，同亨、資通、台林領軍亮燈1230｜豐雲學堂2026 年 12 月 - 永豐金證券",
+        "summary": "今日漲停股｜資安PQC與CPO齊亮燈，同亨、資通、台林領軍亮燈1230｜豐雲學堂2026 年 12 月 永豐金證券",
+        "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxPTm5WeVNodGJIekMtZnVYU1BzOEdBYmsyRGtLcmpZSkExY2p2d3Z1U1BORl9UQzFRRGVBNWtJVjZCOVZjTXQzSl9FLU1zeW5mSDViM1RySGtVbDhaVGt2ekRwcy1oRGN4b0NjTjhlVzNBakYyTThaSmk4bWdwZFJTR2VOOUNVY3U0TFVoVXlCRzk1SENjOWNfTUpad1B3cDJjbUo5ZmhtTHBvVG5ybDlSR3pqeU9Ia2JWbDR3ekxmTWVjVWxVT2NFdDhwWXphcHpzTXJkZnlxNmhweGFtd3VFYjIxTTVsTHM4MHdBMzJBUTY0LUthZG91TFRqSjdfejRsSEFyMlloc0p6dUhjYUVsR0szVERJeklRS01BcTg5OVNVckc4dUVxUW1uZFI5QTFhOVRPdGpnc2xMYXdWaHdWT0tXWVFZRzRRalRvR0xSdURYMGZxdi1TeWRIeWtPXzRHWHdtQ3czMFA3TmFycVdfSjZDQXNKbDRsbllBNTUxRV9wSWZZNUZNaEEwYm1ib2t1cEE?oc=5",
+        "source": "永豐金證券",
+        "time": "Thu, 31 Dec 2026 05:01",
+        "tags": []
+      },
+      {
         "title": "台股挫565點！PQC概念股強勢 中華資安、普鴻攻漲停 - Yahoo股市",
         "summary": "台股挫565點！PQC概念股強勢 中華資安、普鴻攻漲停 Yahoo股市",
         "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxOcVc2TzhtQ2R1MktDU3l6QmxEQzd0dXUyaUVKQ2t4ZmZCNG9kbEZCRnprcDhkNGd4WEpQRGRDMzA1T3lwc3JxM05hS1NTdmtPRDJzaUx4OVFURzBjWEttS3ZuWnRTQkxQOW5hb1NOVFVMeG9EM19iOUc0c0owVW9BNlJIRTREb3oxcFZZckVUZmFhZnZsUkZJR2NuT0NyNG5EVEpNal9vSmNSbVNubkk0WGFsbkc0WFBab1FoU3JFcldYVGlSM1gycVJ5YzcyblNYd09sSUpXYnJUbmpBRFRBMnhXOENwWmZwejVCMWNBcnBHYWZQQnk0TENoUXlMR3VMWWdIeThublZvekx1Q1ltMFJHN3BWcmR2WFlKUnhaXzdhdkNrY3MwZERpaVdsMENIazJGd2QyaGJtY2JPRjlr?oc=5",
         "source": "Yahoo股市",
         "time": "Thu, 31 Dec 2026 01:30",
         "tags": []
-      },
-      {
-        "title": "中華資安（7765）和普鴻（6590）為何盤中漲停？後量子密碼是什麼，誰接到訂單？ - 口袋證券",
-        "summary": "中華資安（7765）和普鴻（6590）為何盤中漲停？後量子密碼是什麼，誰接到訂單？ 口袋證券",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8xM2F5blhNcHhrY1NQam1RaTdXX1JneVl5dUdycmxLVWQtOHFLcDZTbXc0N0RCdWFxUlFTdWhDVEEwQVpjTjBfd1JfbHdJTlBKYl9PQmZ0akxHcUU0TV9VM0tHVUJNQQ?oc=5",
-        "source": "口袋證券",
-        "time": "Thu, 31 Dec 2026 05:05",
-        "tags": []
       }
     ],
     "globalMacroTariff": [
       {
-        "title": "2013年最差！美伊戰爭+升息打擊年 2026年金價崩跌37% 劇烈震盪後走向何方？",
+        "title": "2026年全球股市震盪收官 AI熱潮面臨資金考驗 台股狂飆逾33%冠全球",
+        "summary": "AI概念股年底鬆動，受債務融資需求、籌資成本高、晶片出口管制與輝達困境影響；台股全年漲逾33%，日股與韓股分別漲21%與23%。 美以對伊朗戰爭推升油價，布蘭特全年漲約43%；美元指數升至22個月新高107.07，全年漲近9%，比特幣跌42%、黃金跌逾18%。",
+        "url": "https://news.cnyes.com/news/id/6710205",
+        "source": "鉅亨網 cnyes",
+        "time": "12-31 15:10",
+        "tags": []
+      },
+      {
+        "title": "2013年來最差！美伊戰爭+升息打擊 2026年金價崩跌37% 劇烈震盪後走向何方？",
         "summary": "國際金價今持平於每盎司3520美元附近，全年累跌逾18%，較今年1月5594.82美元高點回落約37%，恐創2013年來最大年度跌幅。 Fed鷹派升息、美元與美債殖利率走高壓抑金價，WGC指11月黃金ETF淨流出16億美元；但央行續增持，小摩看2027年底回升至4500美元。",
         "url": "https://news.cnyes.com/news/id/6709986",
         "source": "鉅亨網 cnyes",
@@ -639,255 +662,249 @@
         "source": "鉅亨網 cnyes",
         "time": "12-31 09:17",
         "tags": []
-      },
-      {
-        "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
-        "summary": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。 社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
-        "url": "https://news.cnyes.com/news/id/6709499",
-        "source": "鉅亨網 cnyes",
-        "time": "12-31 07:00",
-        "tags": []
       }
     ],
     "aiToolsCashflow": [
       {
-        "title": "全員加薪 3,200 元，中華電提前送上 2027 年大禮",
-        "summary": "中華電信員工迎來新年加薪大禮！中華電信董事長簡志誠在 2026 年最後一天向員工寄出內部信宣布，為與全體員工共 […]",
-        "url": "https://finance.technews.tw/2026/12/31/cht-2027-raise/",
+        "title": "古巴下令美國外交官離境，美軍遠征海上基地艦將為撤離後盾",
+        "summary": "美軍 12 月 28 日凌晨空襲古巴哈瓦那港海軍造船廠後，古巴隨即宣布與美國斷交，並要求美國外交人員離境，雖然 […]",
+        "url": "https://technews.tw/2026/12/31/us-navys-esb-uss-williams-will-provide-options-for-the-situation-in-cuba/",
         "source": "科技新報 TechNews",
-        "time": "Thu, 31 Dec 2026 05:49",
+        "time": "Thu, 31 Dec 2026 10:13",
         "tags": []
       },
       {
-        "title": "領先全球，斯里蘭卡預計開放空中計程車載客觀光",
-        "summary": "美國財經媒體 CNBC 報導，斯里蘭卡預計將成為全球第一個開放觀光客搭乘自動駕駛空中計程車的國家。 據報導，斯 […]",
-        "url": "https://technews.tw/2026/12/31/this-tiny-asian-country-is-set-to-be-the-first-to-fly-tourists-in-air-taxis/",
+        "title": "美晶片管制法將上路，路透揭中國晶片廠仰賴外國設備面臨挑戰",
+        "summary": "美國新晶片出口管制措施即將上路，路透社檢視企業紀錄的結果，中國晶片製造商高度仰賴外國設備與技術專業支援，突顯北 […]",
+        "url": "https://technews.tw/2026/12/31/us-chip-controls-china-foundries-foreign-equipment-challenges/",
         "source": "科技新報 TechNews",
-        "time": "Thu, 31 Dec 2026 05:45",
+        "time": "Thu, 31 Dec 2026 10:10",
         "tags": []
       },
       {
-        "title": "AI 威脅加劇，美國公布傳統加密演算法淘汰時程",
-        "summary": "在示警 AI 技術可能威脅現有加密機制近一個月後，美國政府終於公布具體面臨風險的加密演算法，並呼籲企業加速導入 […]",
-        "url": "https://technews.tw/2026/12/31/us-government-pqc/",
+        "title": "土耳其通知美國 S-400 已離境，重返 F-35 計畫露曙光",
+        "summary": "土耳其國防部昨日宣布，從俄羅斯購買的 S-400 長程防空系統已離開土耳其，相關通知也已送交美國國防部長赫格塞 […]",
+        "url": "https://technews.tw/2026/12/31/turkey-confirmed-its-s-400s-have-left-the-country/",
         "source": "科技新報 TechNews",
-        "time": "Thu, 31 Dec 2026 05:36",
+        "time": "Thu, 31 Dec 2026 09:22",
         "tags": []
       },
       {
-        "title": "馬斯克喊 SST 是未來，台達電、光寶科搶攻 AI 電力商機",
-        "summary": "特斯拉執行長馬斯克 30 日於社群平台 X 表示，「固態變壓器是未來」。目前包括伊頓、GEV、台灣的台達電、光 […]",
-        "url": "https://technews.tw/2026/12/31/musk-sst-future-delta-liteon-ai-power/",
+        "title": "核二、核三重啟下一步，帶你認識核燃料棒",
+        "summary": "核二、核三廠再運轉程序持續推進，除了安全檢查及運轉執照換發，核燃料採購也是影響核電廠重啟時程的關鍵。不過，全球 […]",
+        "url": "https://technews.tw/2026/12/31/nuclear-plants-safety-checks-fuel-rods-purchase/",
         "source": "科技新報 TechNews",
-        "time": "Thu, 31 Dec 2026 05:31",
+        "time": "Thu, 31 Dec 2026 09:01",
         "tags": []
       },
       {
-        "title": "影子圖書館搜尋引擎Anna's Archive無法存取伺服器，恐被迫關站",
-        "summary": "影子圖書館搜尋引擎Anna's Archive已在12月中告知用戶，因無法存取伺服器，恐怕將關站。 Anna's Archive是一個用於檢索影子圖書館的開源搜尋引擎。根據維基百科，它是由化名「Anna」的人士在執法部門於2022年查封Z-Library後不久",
-        "url": "https://www.ithome.com.tw/news/181834",
+        "title": "泰國電信業者True自研AI基地臺能源管理系統，低流量時段最高節能85%",
+        "summary": "泰國電信業者True日前公布自行開發的AI能源管理系統EnergySense導入成果，透過AI預測行動通訊網路流量，動態控制基地臺無線電設備的供電，其在低流量時段最高可節省85%的電力，高於既有節能系統的約15%。截至今年11月，True已在逾1,000座基地",
+        "url": "https://www.ithome.com.tw/news/181856",
         "source": "iThome",
-        "time": "2026-12-31  01:12:18",
+        "time": "2026-12-31  06:12:10",
         "tags": []
       },
       {
-        "title": "日本數位廳電子申請系統、檔案共享系統接連被駭，恐有大量個資外洩",
-        "summary": "日本數位廳本週分別公告，透過公眾服務入口網站MyNaportal使用的電子申請系統及法人設立等一站式服務，以及政府解決方案服務（Government Solution Service，GSS）的檔案共享服務遭到未經授權的存取，警告可能有大量個資外洩。",
-        "url": "https://www.ithome.com.tw/news/181833",
+        "title": "突顯PQC產品競爭優勢，普鴻強調基礎架構、應用服務及資安三合一，兼顧攻擊面縮減及密碼學敏捷性",
+        "summary": "近期後量子密碼學（PQC）成為資安市場的熱門焦點，普鴻資訊12月29日召開法說會，在揭露PQC產品在金融業、政府及醫療院所等領域的市場導入進展之餘，該公司董事長林群國也進一步說明普鴻在PQC領域的技術發展，以及與其他業者在產品架構上的差異。",
+        "url": "https://www.ithome.com.tw/news/181809",
         "source": "iThome",
-        "time": "2026-12-31  12:12:06",
+        "time": "2026-12-31  06:12:03",
         "tags": []
       },
       {
-        "title": "國際刑警組織協調跨國執法行動HAECHI-VII打擊網路詐騙，查扣1.42億美元資產",
-        "summary": "國際刑警組織（INTERPOL）於12月25日公布跨國執法行動Operation HAECHI-VII的初步成果，這項行動於2026年7月至11月間展開，由INTERPOL協調48個國家及地區的執法機關，共同打擊利用網路進行的跨國金融犯罪。INTERPOL指出",
-        "url": "https://www.ithome.com.tw/news/181832",
+        "title": "NSA敦促加速後量子密碼轉型，微軟MDASH新增四大類密碼學檢測",
+        "summary": "美國國家安全局（NSA）12月2日發布〈立即採取行動邁向後量子〉（Immediate Actions to Push Toward Post-Quantum，PP-26-4956）資安指引，敦促國家安全系統（National Security Systems，",
+        "url": "https://www.ithome.com.tw/news/181855",
         "source": "iThome",
-        "time": "2026-12-31  12:12:11",
+        "time": "2026-12-31  06:12:44",
         "tags": []
       },
       {
-        "title": "Snap以最高5億美元和解青少年安全案，將限制每日使用時間",
-        "summary": "社群媒體業者Snap周二（12/29）宣布，已與美國39名檢察長達成和解，將於8年內支付約3.5億美元，並限制青少年每日使用旗下社交通訊平臺Snapchat的時間。若美國其它州及屬地皆加入和解，總金額將達5億美元。",
-        "url": "https://www.ithome.com.tw/news/181831",
+        "title": "歐盟研究整合雙相浸沒式液冷與熱泵，提高AI資料中心廢熱再利用效率",
+        "summary": "隨著AI及高效能運算（HPC）帶動資料中心機櫃功率密度提高，如何改善冷卻效率，以及有效回收及利用IT設備產生的廢熱，已成為資料中心永續發展的重要課題。奧地利科技研究院（AIT）周一（12/28）公布其主導的歐盟研究專案CoolHeatDC技術發展方向，將採用天",
+        "url": "https://www.ithome.com.tw/news/181854",
         "source": "iThome",
-        "time": "2026-12-31  12:12:47",
+        "time": "2026-12-31  06:12:44",
         "tags": []
       }
     ],
     "twTrendingCrypto": [
       {
-        "title": "厚外套再度登場！元旦起兩波冷氣團接力 賈新興：第二波更強 - UDN",
-        "summary": "厚外套再度登場！元旦起兩波冷氣團接力 賈新興：第二波更強 UDN 恐跌破10度！2027首波冷氣團元旦報到 第二波更強 東森新聞 跨年夜越晚越冷「北、東部炸雨」！3地有望迎接元旦曙光 Yahoo新聞 兩波冷氣團接力！首波跨年夜南下北台灣下探13度 迎曙光機率低",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE92UjQzYUFQOVJQOV9ZODY3U295cTktYVBXVHZrWlFFczZiYkJFb2FuUHpBWGFiTXlFV2Z3RHlrTEtMTHh5VFBTR0I5aUlYeVJv0gFWQVVfeXFMUDFJSVBtTk9QdGFlUUNvaDVYX3lqekRxOGptTUgzTkQ2dmFQeWxSdVA2dk5ZOGdFSjd5enZ3ZERtUWd6RkZsb25WNnhDVUtxbjdXM0g0QVE?oc=5",
-        "source": "UDN",
-        "time": "Thu, 31 Dec 2026 00:33",
+        "title": "2027跨年就在今晚！台北、台中、高雄晚會交通管制及大眾運輸一次看 - 東森新聞",
+        "summary": "2027跨年就在今晚！台北、台中、高雄晚會交通管制及大眾運輸一次看 東森新聞 2027跨年直播線上看！全台18場晚會YouTube、電視轉播、卡司順序 | 生活消費 | 生活 NOWnews今日新聞 影／台北跨年晚會即將開始 市府捷運站人潮逐漸湧現 UDN 蔣",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9mN3pnT2ZmbDBnV28yUFNFUmJod2Q3bzB1ZXc4Um02aGdBYkZGWnZqQUxVR1lKUGtjZTNiT2FYTDBpUi1FMEUtZEFYeTNnSVEtUmJNOQ?oc=5",
+        "source": "東森新聞",
+        "time": "Thu, 31 Dec 2026 02:45",
         "tags": []
       },
       {
-        "title": "川普簽署豪豬法案 加速對台軍售流程 | 政治 - 中央社 CNA",
-        "summary": "川普簽署豪豬法案 加速對台軍售流程 | 政治 中央社 CNA 川普簽豪豬法案！王鴻薇：放行140億美元軍購案，讓賴清德過境？ Yahoo股市 川普簽「豪豬法案」 外交部：對維護台海和平具重要意義 Rti 中央廣播電臺 「台灣」被寫進美國軍售法15次、45年來首",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5iOHJ0YS0yYVloQzVDRDR4WUNwSE96VDByeWVGN3UyTVhhY2lWanRiMmpKQmtvVFFrdm5reUhhNUx2eERKZ2cyeW9BMTUwUWNDQWV5OUJmVEhyMUZHTWd3?oc=5",
+        "title": "林宜瑾宣布辭立委：好好面對官司並尊重最終判決| 政治 - 中央社 CNA",
+        "summary": "林宜瑾宣布辭立委：好好面對官司並尊重最終判決| 政治 中央社 CNA 曾和「賴醫師」聊官司林宜瑾今宣布請辭立委| 政治 | 要聞 UDN 忘關麥風波燒掉工作！林宜瑾請辭「台南立委補選+1」 傳徵召黃偉哲參戰| 政治 三立新聞 涉詐領助理費！林宜瑾宣布請辭立委：",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwMC1YdDdGQ1RGWjVUa0RFYlJRZmwxLUQ3SXV0cUJ2ZGFyd0dRRGVrTWJUclFreUFTQ1pRN081akFLLVNqQVdqV0ZVcnpxS3JjclFRRlpfWGRobE1lYjhF?oc=5",
         "source": "中央社 CNA",
-        "time": "Wed, 30 Dec 2026 21:52",
+        "time": "Thu, 31 Dec 2026 12:25",
         "tags": []
       },
       {
-        "title": "超強聖嬰持續增強中！史上最熱12月 明年夏天不排除成反聖嬰氣溫更高 - UDN",
-        "summary": "超強聖嬰持續增強中！史上最熱12月 明年夏天不排除成反聖嬰氣溫更高 UDN 2026年均溫24.9度史上第3高 2027年首季估氣溫正常偏高[影] 中央社 CNA 超級聖嬰放大災害 人為暖化推波助瀾 Yahoo WWA調查全球24起極端氣候事件 19起與氣候變",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hX2VIMHYxYTRZSVZ1Z0RXODNvbV9ZZDZ4ZUF5bnE1WFhTSTFEQTBHdl9jWGZuMTNtN0tGaG5MekRtdGNScE5SMk9VcHBQWk1x0gFWQVVfeXFMUGhibWZVdlRKb2lhQS1uNlFDRzk1Z3RSVDVaVVJaUExQbXRMSmpzUTVZblI4T0FyaGl6WDlsQzhMbjlNTlA3Zm5BcmhLREJoN1R1MERpZWc?oc=5",
+        "title": "5千元成長津貼明年1月4日起分流登記 免納所得稅 - UDN",
+        "summary": "5千元成長津貼明年1月4日起分流登記 免納所得稅 UDN 0-18歲兒少成長津貼每月5000元申請方式、撥款時程等QA一次看| 生活 中央社 CNA 0至18歲津貼元旦上路 成年至少可領108萬元 公視新聞 「0至18歲每月5000元津貼」上路 1/4起「依身",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9neTBjdHNHZGx5ajNXR0xBYlBiNk05emI1LTFlbktPajNXVU9iQ2V0NW5URldid0dUSVFFeW1iU3Rrd1dnRXY5Y1hCRzBSaEs40gFWQVVfeXFMUDMtT216NTkyQVdxcERObE1BNXlEM2xUWUZTYmw2VERZX0Fsck9FQmE4S05MRFVmbWJ0MURKdnVmQ2ZoQkNQemR4V3JySlE0bVVlQTRwSlE?oc=5",
         "source": "UDN",
-        "time": "Thu, 31 Dec 2026 02:54",
+        "time": "Thu, 31 Dec 2026 04:59",
+        "tags": []
+      },
+      {
+        "title": "台中跨年夜3線接駁至凌晨1點半 網讚：樂團是主角 - 大紀元",
+        "summary": "台中跨年夜3線接駁至凌晨1點半 網讚：樂團是主角 大紀元 台中跨年活動有什麼？跨年2027中部懶人包：卡司順序、直播平台、麗寶煙火一次看 Harper's BAZAAR 2027台中跨年全攻略！台中4大跨年晚會全攻略 卡司時間、免費接駁、煙火秒數一次看 自由娛",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5MblhQTWhNcmRpZlRqcE9RSUM4NDBEb0FVYjJ3WGt3YWJQSVZXdXg2S19TNFhJeks3OWUtdlRERm5RYlhLLUtzT29EbkRmdkdWRGtwN1N2YlRKRjlvVVg1RF930gFnQVVfeXFMTld3Sjgxektzc2l5VVppenpoMGVMZ29kT1dHWHFuSWttZ25nSGQ5QWhNcVdIMmE1emJjVmlSRWlkbjBaMzVsRk5ydnV3NmxEVmY3dHFSZVNzN2sxZ0FGYVZ2NGhZNFRwSQ?oc=5",
+        "source": "大紀元",
+        "time": "Thu, 31 Dec 2026 05:13",
         "tags": []
       },
       {
         "title": "MyData平台估45萬戶個資遭駭 如何查詢自身資料是否外洩？ - 公視新聞",
-        "summary": "MyData平台估45萬戶個資遭駭 如何查詢自身資料是否外洩？ 公視新聞 「民眾有夠衰，還要自己善後！」45萬戶個資遭駭、免費換身分證字號被批擾民，民進黨團續轟數發部，莊瑞雄籲行政院推一站式服務 Yahoo新聞 MyData資安事件補救措施 綠促建立一站式服務",
+        "summary": "MyData平台估45萬戶個資遭駭 如何查詢自身資料是否外洩？ 公視新聞 前往 Google 新聞瀏覽更多頭條新聞和觀點",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4zV3hPZmFyekhkTi1hV2dpWGQ2RE1GblNQemhVUXJKY2xmQnE4VVpYMnZpd3VnY09YcG1kaGR4MUUyV2pMVFpEcTVlSTNTZmM?oc=5",
         "source": "公視新聞",
         "time": "Wed, 30 Dec 2026 04:37",
         "tags": []
       },
       {
-        "title": "「極度失望」還是「充滿期待」：美國民眾如何看待特朗普轟炸古巴？ - BBC",
-        "summary": "「極度失望」還是「充滿期待」：美國民眾如何看待特朗普轟炸古巴？ BBC 卡斯楚女兒籲家族放手 盼古巴和平交權 中央社 CNA 美空襲古巴哈瓦那港 總統狄亞士卡奈誓言不屈服 公視新聞 川普被告知：伊朗向古巴交付無人機 「海湖莊園」是潛在目標 鉅亨網 CIA情報不",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE41QnlGQkZ3YlBEbE4zUWs3UTFvS2ZzX1JfYXpTQmZMb1JhU0tvaXhIT0VRbF9ua0xRanRsMzMxMGFyZmpHclQwNVdCRGVTTXpjdW9WZzd3Q3hZUzE1clZZVTI5N1FFekHSAWxBVV95cUxQdTFSUzloQUxfTkc5N1ZacFBGeW5KQkpYUG9LQXJBVFJTelFrR0JDNWd5RkJiUUxpSUlORko0SDNNeXhGQ2M0R0JxeXFoYlRUN1BKNk83dGlpZjc5Vkx4aVhBckwydmt1d0VLamQ?oc=5",
-        "source": "BBC",
-        "time": "Wed, 30 Dec 2026 10:57",
-        "tags": []
-      },
-      {
-        "title": "對安全升級達初步共識 比特幣強彈突破5.1萬美元 造成空單大爆倉",
-        "summary": "比特幣周四亞洲盤一度漲逾5%至7%，突破51,500美元；24小時空頭爆倉約3.5億美元，占總爆倉八成以上。 社群對Waystone量子抗性提案修正達初步共識，允許保留secp256k1簽章模式；啟用日期未定。",
-        "url": "https://news.cnyes.com/news/id/6710154",
+        "title": "CryptoQuant預測比特幣2027年走勢：三種情境最高上看9.9萬美元",
+        "summary": "CryptoQuant估比特幣2027年基準高點84,000美元，悲觀74,000、樂觀99,000美元，屬當年潛在天花板非年底目標。 公司稱截至12月28日已實現價格約49,400美元，過去25天有24天收盤低於此水準；築底恐仍需數月，Fed政策與後量子簽章升級為關鍵變數。",
+        "url": "https://news.cnyes.com/news/id/6710588",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 13:41",
-        "tags": []
+        "time": "12-31 20:40",
+        "tags": [
+          "TLT"
+        ]
       },
       {
-        "title": "Trellix終端安全平台三處漏洞遭利用, 同日列入KEV",
+        "title": "782 億美元融資背後：AI 正在摧毀創業公司的護城河",
         "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710170",
+        "url": "https://news.cnyes.com/news/id/6710702",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 13:30",
+        "time": "12-31 20:30",
         "tags": []
       },
       {
-        "title": "VMware vCenter命令注入漏洞遭利用, 美方限期升級排查",
+        "title": "當AI開始自動尋找漏洞，網路安全股該如何重估？",
         "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710169",
+        "url": "https://news.cnyes.com/news/id/6710693",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 13:30",
+        "time": "12-31 20:30",
         "tags": []
       },
       {
-        "title": "加密年末反彈 BTC突破5.1萬美元 抗量子行情來了？",
+        "title": "AI敲響全球加密系統警鐘 後量子密碼遷移潮來襲 諮詢公司訂單激增",
         "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710151",
+        "url": "https://news.cnyes.com/news/id/6710692",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 13:00",
+        "time": "12-31 20:30",
         "tags": []
       }
     ],
     "cryptoIntel": [
       {
-        "title": "對安全升級達初步共識 比特幣強彈突破5.1萬美元 造成空單大爆倉",
-        "summary": "比特幣周四亞洲盤一度漲逾5%至7%，突破51,500美元；24小時空頭爆倉約3.5億美元，占總爆倉八成以上。 社群對Waystone量子抗性提案修正達初步共識，允許保留secp256k1簽章模式；啟用日期未定。",
-        "url": "https://news.cnyes.com/news/id/6710154",
+        "title": "CryptoQuant預測比特幣2027年走勢：三種情境最高上看9.9萬美元",
+        "summary": "CryptoQuant估比特幣2027年基準高點84,000美元，悲觀74,000、樂觀99,000美元，屬當年潛在天花板非年底目標。 公司稱截至12月28日已實現價格約49,400美元，過去25天有24天收盤低於此水準；築底恐仍需數月，Fed政策與後量子簽章升級為關鍵變數。",
+        "url": "https://news.cnyes.com/news/id/6710588",
         "source": "鉅亨網 cnyes",
-        "time": "12-31 13:41",
-        "tags": []
-      },
-      {
-        "title": "Trellix終端安全平台三處漏洞遭利用, 同日列入KEV",
-        "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710170",
-        "source": "鉅亨網 cnyes",
-        "time": "12-31 13:30",
-        "tags": []
-      },
-      {
-        "title": "VMware vCenter命令注入漏洞遭利用, 美方限期升級排查",
-        "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710169",
-        "source": "鉅亨網 cnyes",
-        "time": "12-31 13:30",
-        "tags": []
-      },
-      {
-        "title": "加密年末反彈 BTC突破5.1萬美元 抗量子行情來了？",
-        "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710151",
-        "source": "鉅亨網 cnyes",
-        "time": "12-31 13:00",
-        "tags": []
-      },
-      {
-        "title": "GCSA洞察: Google廣告引流, 品牌Logo藏毒, 木馬盯上iPhone用戶",
-        "summary": "",
-        "url": "https://news.cnyes.com/news/id/6710150",
-        "source": "鉅亨網 cnyes",
-        "time": "12-31 13:00",
-        "tags": []
-      },
-      {
-        "title": "ETF 資金回流、量子抗性升級推動 比特幣突破5.1萬美元",
-        "summary": "加密貨幣市場在2026年封關日迎來強勁反彈，比特幣一天內大漲近7%，一舉突破51,000美元關卡，主要由機構大戶提領籌碼、現貨ETF資金轉為淨流入，以及市場對量子抗性升級的信心回溫所推動。 觀察籌碼與資金面，機構累積動作是本波急漲的關鍵推手。投資機構Abrax",
-        "url": "https://udn.com/news/story/7239/9972966",
-        "source": "聯合新聞網",
-        "time": "Wed, 30 Dec 2026 15:22",
-        "tags": []
-      },
-      {
-        "title": "比特幣再叩 5 萬美元大關！ETF 資金回流、美股聖誕休市，近 115 億美元選擇權今午結算",
-        "summary": "加密貨幣市場迎來「聖誕行情」！比特幣聖誕節一度逼近 5 萬美元，24 小時上漲逾 5%，比特幣現貨 ETF 暫吸金 1.46 億美元。美股今日休市，近 115 億美元 BTC、ETH 選擇權將於下午 4 時結算，市場迎來年底波動考驗。",
-        "url": "https://blockcast.it/2026/12/25/bitcoin-christmas-rally-50000-etf-inflows-options-expiry-2026/",
-        "source": "區塊客",
-        "time": "Thu, 24 Dec 2026 20:10",
-        "tags": []
-      },
-      {
-        "title": "比特幣跨年前暴衝 5.1 萬美元大關！空頭爆倉逾 3.5 億美元",
-        "summary": "比特幣在 2026 年最後一天迎來強勁反彈，即使聯準會最新會議紀錄釋出鷹派訊號，幣價仍逆勢突破 5.1 萬美元大關，過去 24 小時更有超過 3.5 億美元的比特幣空頭部位遭到強制平倉。比特幣過去 24 小時最低觸及 47,666 美元，最高衝上 51,740",
-        "url": "https://blockcast.it/2026/12/31/bitcoin-surges-past-51000-before-new-year/",
-        "source": "區塊客",
-        "time": "Wed, 30 Dec 2026 16:00",
+        "time": "12-31 20:40",
         "tags": [
           "TLT"
         ]
       },
       {
-        "title": "今日加密貨幣：在ETF資金流向不一之際，比特幣、以太坊和XRP反彈",
-        "summary": "加密貨幣價格週四小幅走高，買家在關鍵心理價位附近重新入場。比特幣（BTC）重返48,000美元上方，當日上漲超過2%，以太坊（ETH）上漲近3%，交投於1,570美元附近。同時，瑞波幣（XRP）上漲至接近0.80美元，漲幅約為2%。",
-        "url": "https://www.fxstreet.hk/cryptocurrencies/news/jin-ri-jia-mi-huo-bi-zai-etfzi-jin-liu-xiang-bu-zhi-ji-bi-te-bi-yi-tai-fang-he-xrpfan-dan-202612241030",
-        "source": "FXStreet",
-        "time": "Thu, 24 Dec 2026 02:30",
+        "title": "782 億美元融資背後：AI 正在摧毀創業公司的護城河",
+        "summary": "",
+        "url": "https://news.cnyes.com/news/id/6710702",
+        "source": "鉅亨網 cnyes",
+        "time": "12-31 20:30",
         "tags": []
       },
       {
-        "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
-        "summary": "Matt Corallo says new Bitcoin wallets should avoid relying solely on secp256k1, even as the revised Waystone proposal allows it as",
-        "url": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "source": "cointelegraph.com",
-        "time": "Thu, 31 Dec 2026 05:09",
+        "title": "當AI開始自動尋找漏洞，網路安全股該如何重估？",
+        "summary": "",
+        "url": "https://news.cnyes.com/news/id/6710693",
+        "source": "鉅亨網 cnyes",
+        "time": "12-31 20:30",
         "tags": []
       },
       {
-        "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
-        "summary": "Bitcoin’s early Thursday rally came amid quantum-security developments and hawkish Fed minutes.",
-        "url": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "source": "cointelegraph.com",
-        "time": "Thu, 31 Dec 2026 02:14",
+        "title": "AI敲響全球加密系統警鐘 後量子密碼遷移潮來襲 諮詢公司訂單激增",
+        "summary": "",
+        "url": "https://news.cnyes.com/news/id/6710692",
+        "source": "鉅亨網 cnyes",
+        "time": "12-31 20:30",
+        "tags": []
+      },
+      {
+        "title": "比特幣年末報喜收官 站上5萬美元：量子威脅為何反成看漲敘事",
+        "summary": "",
+        "url": "https://news.cnyes.com/news/id/6710646",
+        "source": "鉅亨網 cnyes",
+        "time": "12-31 20:00",
+        "tags": []
+      },
+      {
+        "title": "比特幣今年慘跌46%！ETF單週失血9億鎂，市場押注聖誕難站回5萬",
+        "summary": "比特幣回落至約46,355美元，過去24小時近7萬人遭清算、爆倉達3億美元。美國比特幣現貨ETF上週淨流出約9.02億美元，渣打銀行亦將2027年目標價腰斬至10萬美元。",
+        "url": "https://www.cryptocity.tw/news/bitcoin-etf-outflows-2027-market-outlook",
+        "source": "cryptocity",
+        "time": "Sun, 20 Dec 2026 16:03",
+        "tags": []
+      },
+      {
+        "title": "刷卡賺比特幣、穩定幣繳卡費！日本囤幣公司Metaplanet推信用卡",
+        "summary": "日本 比特幣 儲備企業 Metaplanet 於 12 月 29 日發布 官方公告 ，宣布攜手日本金融科技公司 Nudge 推出聯名信用卡「METAPLANET Card」，持卡人未來可透過日常消費獲得比特幣（$BTC）回饋，並使用日圓 穩定幣 （$JPYC）",
+        "url": "https://www.cryptocity.tw/news/metaplanet-nudge-bitcoin-rewards-credit-card",
+        "source": "cryptocity",
+        "time": "Tue, 29 Dec 2026 16:00",
         "tags": [
-          "TLT"
+          "META"
         ]
       },
       {
-        "title": "NSA names cryptographic algorithms at risk from AI advances",
-        "summary": "Cryptography professor Matthew Green says the warning reinforces the urgency of Ethereum’s planned move to quantum-resistant valid",
-        "url": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "title": "幣安：恢復比特幣和以太幣等加密貨幣提現",
+        "summary": "【大紀元2026年11月01日訊】（大紀元記者張婷綜合報導）週日（11月1日），加密貨幣交易所幣安（Binance）恢復了比特幣（BTC）、以太幣（ETH）及部分穩定幣的提現服務，並表示將分階段恢復其它 ...",
+        "url": "https://www.epochtimes.com/b5/26/11/1/n14880923.htm",
+        "source": "epochtimes.com",
+        "time": "Sun, 01 Nov 2026 09:56",
+        "tags": []
+      },
+      {
+        "title": "比特幣週末反彈再熄火！BTC ETF 單週失血逾 9 億美元，以太幣 ETF 終結 11 週撤資潮",
+        "summary": "加密貨幣 市場在經歷上週劇烈震盪後，週末一度迎來反彈，但進入今（21）日亞洲交易時段， 比特幣 （BTC）與 以太幣 （ETH）雙雙回落。 值得注意，上週兩大 加密貨幣 的價格表現及現貨 ETF 資金流向明顯分歧： 比特幣 全週下跌 2.44%， 以太幣 則逆",
+        "url": "https://news.cnyes.com/news/id/6700376",
+        "source": "Anue鉅亨",
+        "time": "Mon, 21 Dec 2026 07:01",
+        "tags": []
+      },
+      {
+        "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+        "summary": "Arisk traced funds to wallets linked to 19 incidents since September, with proceeds from earlier exploits helping finance subseque",
+        "url": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "source": "cointelegraph.com",
-        "time": "Wed, 30 Dec 2026 23:26",
+        "time": "Thu, 31 Dec 2026 12:40",
+        "tags": []
+      },
+      {
+        "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+        "summary": "Three presidential vetoes have left Poland unable to issue MiCA licenses, but firms licensed elsewhere in the EU can still serve P",
+        "url": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "source": "cointelegraph.com",
+        "time": "Thu, 31 Dec 2026 12:30",
+        "tags": []
+      },
+      {
+        "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+        "summary": "Bitcoin transaction fees fell to their lowest level since January 2020, even as the number of daily transactions rose 37% over Chr",
+        "url": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "source": "cointelegraph.com",
+        "time": "Thu, 31 Dec 2026 10:25",
         "tags": []
       }
     ],
@@ -901,27 +918,19 @@
         "tags": []
       },
       {
-        "title": "黃仁勳重返輝達CEO：川普表明直接介入人事，但輝達國安疑慮仍未解惑",
-        "summary": "陷入國安疑雲和桃色風暴的黃仁勳，在主動辭去輝達CEO職位後歷經11天的時間，輝達董事會在11月23日突發宣告：黃仁勳重回擔任輝達CEO，即日生效。消息公告後原本一路走跌的輝達股價，在美股收盤時大漲31.5%、市值增加將近1兆美元，同時連動華爾街整體走高：那斯達",
-        "url": "https://global.udn.com/global_vision/story/8662/9897990",
-        "source": "轉角國際",
-        "time": "Mon, 23 Nov 2026 19:45",
-        "tags": []
-      },
-      {
-        "title": "美媒揭黃仁勳婚外情橫跨五城市 隨川普訪中還脫隊密會",
-        "summary": "【編譯張翠蘭／綜合外電】美國人工智慧（AI）晶片龍頭輝達執行長黃仁勳，先前因與疑似中國間諜的女商人黃樂的婚外情，捲入晶片走私案和國安疑雲，重創公司和個人聲譽。美媒近日披露兩人的婚外情細節，包括足跡遍及兩大洲的五座城市，出入頂級飯店，黃仁勳甚至還在隨總統川普訪問",
-        "url": "https://www.knews.com.tw/news/14C74EB6A0054A98FD52F0D6D4F33834",
-        "source": "知新聞",
-        "time": "Wed, 30 Dec 2026 12:58",
-        "tags": []
-      },
-      {
         "title": "馬斯克、黃仁勳十多年交情牽扯龐大利益 曾為這件事起衝突",
         "summary": "紐約時報報導，Nvidia輝達(另稱英偉達)執行長黃仁勳11月因婚外情風波一度辭職，馬斯克是最積極聲援他的科技業大亨之一。不過，兩人長達十多年的交情背後，除了龐大的商業利益，私下也有不少摩擦。多名知情人士透露，馬斯克曾因晶片價格問題與黃仁勳發生衝突，甚至多次下",
         "url": "https://udn.com/news/story/6811/9961805",
         "source": "聯合新聞網",
         "time": "Fri, 25 Dec 2026 06:27",
+        "tags": []
+      },
+      {
+        "title": "黃仁勳重返輝達CEO：川普表明直接介入人事，但輝達國安疑慮仍未解惑",
+        "summary": "陷入國安疑雲和桃色風暴的黃仁勳，在主動辭去輝達CEO職位後歷經11天的時間，輝達董事會在11月23日突發宣告：黃仁勳重回擔任輝達CEO，即日生效。消息公告後原本一路走跌的輝達股價，在美股收盤時大漲31.5%、市值增加將近1兆美元，同時連動華爾街整體走高：那斯達",
+        "url": "https://global.udn.com/global_vision/story/8662/9897990",
+        "source": "轉角國際",
+        "time": "Mon, 23 Nov 2026 19:45",
         "tags": []
       },
       {
@@ -949,6 +958,14 @@
         "tags": []
       },
       {
+        "title": "美媒揭黃仁勳婚外情橫跨五城市 隨川普訪中還脫隊密會",
+        "summary": "【編譯張翠蘭／綜合外電】美國人工智慧（AI）晶片龍頭輝達執行長黃仁勳，先前因與疑似中國間諜的女商人黃樂的婚外情，捲入晶片走私案和國安疑雲，重創公司和個人聲譽。美媒近日披露兩人的婚外情細節，包括足跡遍及兩大洲的五座城市，出入頂級飯店，黃仁勳甚至還在隨總統川普訪問",
+        "url": "https://www.knews.com.tw/news/14C74EB6A0054A98FD52F0D6D4F33834",
+        "source": "知新聞",
+        "time": "Thu, 31 Dec 2026 02:58",
+        "tags": []
+      },
+      {
         "title": "孔令信觀點：黃仁勳唇亡馬斯克齒寒？這不只是一場期中選舉的秋後算帳",
         "summary": "黃仁勳三度遭到美國國會議員的連番「修理」，同時全球股市也因著黃仁勳的突然辭CEO到川普下令「給黃第二次機會」再還巢而震盪，如今全球股市已經再度震盪，而且跌跌不休的趨勢愈來愈明顯 ...",
         "url": "https://www.storm.mg/article/11190487",
@@ -962,14 +979,86 @@
     "pttStock": {
       "sourceName": "批踢踢實業坊 PTT Stock 股版",
       "sourceUrl": "https://www.ptt.cc/bbs/Stock/index.html",
-      "sentimentBullPct": 0,
-      "sentimentLabel": "🥶 散戶恐慌悲觀 (0% 偏多) · 往往對應短線清洗浮額低點",
+      "sentimentBullPct": 100,
+      "sentimentLabel": "🔥 散戶極度亢奮 (100% 偏多) · CRO 警示：留意追高反指標！",
       "hotPosts": [
         {
-          "push": "5",
-          "score": 5,
-          "title": "[新聞] 桑德斯邀六大AI執行長赴參議院作證 罵他A",
-          "url": "https://www.ptt.cc/bbs/Stock/M.1798695823.A.CE9.html",
+          "push": "28",
+          "score": 28,
+          "title": "[心得] 真心覺得當沖難！沖了個寂寞",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798717993.A.2FE.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "19",
+          "score": 19,
+          "title": "[情報] 2026 ETF績效之王 前100名",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798714502.A.73A.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "16",
+          "score": 16,
+          "title": "[心得] 2026年報",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798719282.A.0DF.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "8",
+          "score": 8,
+          "title": "[情報] 2026 績效之王 前100名",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798714481.A.BD1.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "8",
+          "score": 8,
+          "title": "[情報] 2026猴市 台股加權指數日均震盪幅度",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798718102.A.4AB.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "7",
+          "score": 7,
+          "title": "[情報] 00900公告配息金額 0.142元",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798712481.A.F7E.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "7",
+          "score": 7,
+          "title": "[心得] 2026年報 清光轉職債蛙",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798716660.A.5ED.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "4",
+          "score": 4,
+          "title": "[心得] 中環(2323) 2026年年報(OpenAI整理)",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798715097.A.8F5.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "1",
+          "score": 1,
+          "title": "[情報] 1231 上市櫃股票週轉率排行",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798715646.A.E34.html",
           "source": "PTT Stock 股版",
           "date": "12/31",
           "tags": []
@@ -977,8 +1066,17 @@
         {
           "push": "0",
           "score": 0,
-          "title": "Re: [新聞] 川普拍板精煉銅關稅！明年15% 後年加倍",
-          "url": "https://www.ptt.cc/bbs/Stock/M.1798695566.A.BD6.html",
+          "title": "[新聞] 外資封關提款215億！買超5強全金融 狂掃",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798714090.A.97A.html",
+          "source": "PTT Stock 股版",
+          "date": "12/31",
+          "tags": []
+        },
+        {
+          "push": "0",
+          "score": 0,
+          "title": "[情報] 1231 上市櫃外資投信買超金額排行",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1798714609.A.DB4.html",
           "source": "PTT Stock 股版",
           "date": "12/31",
           "tags": []
@@ -990,9 +1088,9 @@
         "rank": 1,
         "ticker": "SPY",
         "name": "SPDR S&P 500 ETF Trust",
-        "mentions": 276,
-        "upvotes": 769,
-        "momentum24hPct": -6,
+        "mentions": 294,
+        "upvotes": 895,
+        "momentum24hPct": 2,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24SPY&sort=hot"
       },
@@ -1000,9 +1098,9 @@
         "rank": 2,
         "ticker": "NVDA",
         "name": "NVIDIA",
-        "mentions": 172,
-        "upvotes": 735,
-        "momentum24hPct": 41,
+        "mentions": 168,
+        "upvotes": 748,
+        "momentum24hPct": 44,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24NVDA&sort=hot"
       },
@@ -1011,8 +1109,8 @@
         "ticker": "MU",
         "name": "Micron Technology",
         "mentions": 143,
-        "upvotes": 295,
-        "momentum24hPct": -37,
+        "upvotes": 282,
+        "momentum24hPct": -38,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24MU&sort=hot"
       },
@@ -1020,9 +1118,9 @@
         "rank": 4,
         "ticker": "QQQ",
         "name": "Invesco QQQ ETF",
-        "mentions": 108,
-        "upvotes": 296,
-        "momentum24hPct": 54,
+        "mentions": 111,
+        "upvotes": 353,
+        "momentum24hPct": 59,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24QQQ&sort=hot"
       },
@@ -1031,8 +1129,8 @@
         "ticker": "DTE",
         "name": "DTE Energy",
         "mentions": 54,
-        "upvotes": 492,
-        "momentum24hPct": 74,
+        "upvotes": 545,
+        "momentum24hPct": 108,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24DTE&sort=hot"
       },
@@ -1041,132 +1139,132 @@
         "ticker": "SPCX",
         "name": "SpaceX",
         "mentions": 54,
-        "upvotes": 355,
-        "momentum24hPct": 35,
+        "upvotes": 368,
+        "momentum24hPct": 42,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24SPCX&sort=hot"
       },
       {
         "rank": 7,
-        "ticker": "PLTR",
-        "name": "Palantir",
+        "ticker": "PANW",
+        "name": "Palo Alto Networks",
         "mentions": 52,
-        "upvotes": 267,
-        "momentum24hPct": 160,
+        "upvotes": 203,
+        "momentum24hPct": 247,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24PLTR&sort=hot"
+        "url": "https://www.reddit.com/search/?q=%24PANW&sort=hot"
       },
       {
         "rank": 8,
-        "ticker": "PANW",
-        "name": "Palo Alto Networks",
-        "mentions": 46,
-        "upvotes": 177,
-        "momentum24hPct": 318,
+        "ticker": "PLTR",
+        "name": "Palantir",
+        "mentions": 49,
+        "upvotes": 328,
+        "momentum24hPct": 81,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24PANW&sort=hot"
+        "url": "https://www.reddit.com/search/?q=%24PLTR&sort=hot"
       },
       {
         "rank": 9,
         "ticker": "GOOG",
         "name": "Alphabet (Google)",
-        "mentions": 32,
-        "upvotes": 78,
-        "momentum24hPct": -47,
+        "mentions": 34,
+        "upvotes": 81,
+        "momentum24hPct": -39,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
         "url": "https://www.reddit.com/search/?q=%24GOOG&sort=hot"
       },
       {
         "rank": 10,
-        "ticker": "GOOGL",
-        "name": "Alphabet (Google)",
-        "mentions": 31,
-        "upvotes": 89,
-        "momentum24hPct": -55,
+        "ticker": "ET",
+        "name": "Energy Transfer Partners",
+        "mentions": 30,
+        "upvotes": 46,
+        "momentum24hPct": 58,
         "source": "Reddit (r/wallstreetbets · r/stocks)",
-        "url": "https://www.reddit.com/search/?q=%24GOOGL&sort=hot"
+        "url": "https://www.reddit.com/search/?q=%24ET&sort=hot"
       }
     ],
     "hackerNews": [
       {
-        "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
-        "points": 1110,
-        "comments": 749,
-        "source": "Hacker News",
-        "url": "https://news.ycombinator.com/item?id=51090202",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51090202"
-      },
-      {
         "title": "Ladybird is now available for Windows",
-        "points": 1043,
-        "comments": 487,
+        "points": 1198,
+        "comments": 552,
         "source": "Hacker News (ladybird.org)",
         "url": "https://ladybird.org/posts/windows-alpha/",
         "hnCommentsUrl": "https://news.ycombinator.com/item?id=51120999"
       },
       {
+        "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+        "points": 1149,
+        "comments": 762,
+        "source": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51090202",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51090202"
+      },
+      {
         "title": "How LLMs work, an intuitive and visual guide",
-        "points": 895,
-        "comments": 191,
+        "points": 1071,
+        "comments": 228,
         "source": "Hacker News (jonathanlhuang.com)",
         "url": "https://www.jonathanlhuang.com/llms/",
         "hnCommentsUrl": "https://news.ycombinator.com/item?id=51120884"
       },
       {
-        "title": "Shrooms.md – recreational drugs for your agent",
-        "points": 477,
-        "comments": 146,
-        "source": "Hacker News (github.com)",
-        "url": "https://github.com/xraymemory/shrooms.md",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51120843"
-      },
-      {
-        "title": "NIST – Cryptographic Algorithm Transitions",
-        "points": 463,
-        "comments": 306,
+        "title": "Cryptographic Algorithm Transitions",
+        "points": 626,
+        "comments": 380,
         "source": "Hacker News (csrc.nist.gov)",
         "url": "https://csrc.nist.gov/projects/crypto-transitions",
         "hnCommentsUrl": "https://news.ycombinator.com/item?id=51125724"
       },
       {
+        "title": "Shrooms.md – recreational drugs for your agent",
+        "points": 621,
+        "comments": 178,
+        "source": "Hacker News (github.com)",
+        "url": "https://github.com/xraymemory/shrooms.md",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51120843"
+      },
+      {
+        "title": "Claude Sift Beacon Evidence",
+        "points": 549,
+        "comments": 204,
+        "source": "Hacker News (github.com)",
+        "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51130170"
+      },
+      {
         "title": "Down the USB-C rabbit hole",
-        "points": 377,
-        "comments": 227,
+        "points": 462,
+        "comments": 268,
         "source": "Hacker News (chuck.is)",
         "url": "https://chuck.is/usb-c/",
         "hnCommentsUrl": "https://news.ycombinator.com/item?id=51121362"
       },
       {
         "title": "RSS is the modern web at a more sensible pace",
-        "points": 368,
-        "comments": 145,
+        "points": 444,
+        "comments": 181,
         "source": "Hacker News (chrs.wales)",
         "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
         "hnCommentsUrl": "https://news.ycombinator.com/item?id=51123718"
       },
       {
-        "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
-        "points": 327,
-        "comments": 86,
-        "source": "Hacker News (reddit.com)",
-        "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51127182"
-      },
-      {
-        "title": "IBM ends U.S. visa sponsorship for most positions in its consulting division",
-        "points": 303,
-        "comments": 248,
-        "source": "Hacker News (lawcommentary.com)",
-        "url": "https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline",
-        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51121758"
-      },
-      {
-        "title": "Vegetables are now half as nutritious than 60 years ago",
-        "points": 291,
-        "comments": 137,
+        "title": "Vegetables are now half as nutritious than 60 years ago?",
+        "points": 415,
+        "comments": 203,
         "source": "Hacker News (independent.co.uk)",
         "url": "https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html",
         "hnCommentsUrl": "https://news.ycombinator.com/item?id=51120890"
+      },
+      {
+        "title": "WhatsApp's metadata collection undermines end-to-end encryption",
+        "points": 310,
+        "comments": 107,
+        "source": "Hacker News (symbolic.software)",
+        "url": "https://symbolic.software/blog/2026-12-30-whatsapp/",
+        "hnCommentsUrl": "https://news.ycombinator.com/item?id=51129195"
       }
     ]
   }
