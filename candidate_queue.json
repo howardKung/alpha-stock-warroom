@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 08:15:24 (台灣時間)",
+  "updatedAt": "2026-12-31 13:50:21 (台灣時間)",
   "date": "2026-12-31",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
@@ -16,8 +16,8 @@
     "tw": {
       "passed": false,
       "rule": "^TWII >= 40,200",
-      "twiiPrice": 39075.91,
-      "reason": "^TWII 39,075.91 < 40,200"
+      "twiiPrice": 38842.78,
+      "reason": "^TWII 38,842.78 < 40,200"
     },
     "us": {
       "passed": false,
@@ -27,7 +27,7 @@
       "vixPrice": 16.82,
       "reason": "^GSPC 7,331.44 <= 50MA 7,386.68"
     },
-    "usdTwd": 33.07
+    "usdTwd": 33.05
   },
   "summary": {
     "themesScanned": 12,
@@ -89,7 +89,7 @@
       },
       "watchTrigger": "🟢 站穩 20MA (497.8) 與 200MA 年線 (451.7)，乖離僅 +0.64% 極健康；帶量過季線 514 即翻多",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^TWII 39,075.91 < 40,200"
+      "macroBlockReason": "^TWII 38,842.78 < 40,200"
     },
     {
       "symbol": "ISRG",
@@ -141,7 +141,7 @@
       },
       "watchTrigger": "🔴 12/28 盤中重殺跌停 104.0 (-9.96%)！驗證反 FOMO 鐵律，嚴禁接刀",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^TWII 39,075.91 < 40,200"
+      "macroBlockReason": "^TWII 38,842.78 < 40,200"
     },
     {
       "symbol": "3443.TW",
@@ -167,7 +167,7 @@
       },
       "watchTrigger": "🟡 報 6605.0 (+10.0%) 站上月線 5990.0 (乖離 +10.3%)，待突破季線 6952.6 / 年線 5141.02",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^TWII 39,075.91 < 40,200"
+      "macroBlockReason": "^TWII 38,842.78 < 40,200"
     },
     {
       "symbol": "CRWD",
@@ -219,7 +219,7 @@
       },
       "watchTrigger": "🔴 12/28 盤中急殺 -6.48% 至 60.6 跌破月線與年線，暫觀望不接刀",
       "macroGateStatus": "BLOCKED",
-      "macroBlockReason": "^TWII 39,075.91 < 40,200"
+      "macroBlockReason": "^TWII 38,842.78 < 40,200"
     }
   ]
 }
