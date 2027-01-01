@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01 13:00:13 (台灣時間)",
-  "updatedEpochMs": 1798779613171,
+  "updatedAt": "2027-01-01 13:20:08 (台灣時間)",
+  "updatedEpochMs": 1798780808589,
   "intervalMinutes": 20,
-  "sessionCode": "TW_QUIET_SCAN",
-  "checkpointLabel": "🔎 台股盤中 20m 巡檢撮合 (13:00)",
+  "sessionCode": "TW_PRECLOSE",
+  "checkpointLabel": "⚡ 台股尾盤收盤前決策＆買賣執行哨",
   "overallStrategy": "🟢 盤中持續追蹤 7 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
   "executedTrades": [],
   "bossActionableSignals": [
@@ -12,7 +12,7 @@
       "type": "🚨 持股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
       "title": "2449 京元電子 現價 170.0 <= 防守價 182.0",
-      "detail": "現價 170.0 跌破關鍵防守線 182.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
+      "detail": "現價 170.0 跌破關鍵防守線 182.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
     },
     {
       "key": "BOSS:2420:TRIM_ZONE",
@@ -26,28 +26,28 @@
       "type": "🚨 持股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
       "title": "8110 華東 現價 31.25 <= 防守價 31.5",
-      "detail": "現價 31.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
+      "detail": "現價 31.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
     },
     {
       "key": "BOSS:00991A:STOP_BREACH",
       "type": "🚨 持股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
       "title": "00991A 復華未來50主動ETF 現價 11.27 <= 防守價 12.3",
-      "detail": "現價 11.27 跌破關鍵防守線 12.3！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
+      "detail": "現價 11.27 跌破關鍵防守線 12.3！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
     },
     {
       "key": "BOSS:3037:STOP_BREACH",
       "type": "🚨 持股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
       "title": "3037 欣興 現價 627.0 <= 防守價 710.0",
-      "detail": "現價 627.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
+      "detail": "現價 627.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
     },
     {
       "key": "BOSS:2329:STOP_BREACH",
       "type": "🚨 持股跌破防守線建議",
       "actionVerdict": "🔴 已破防守・建議賣出／汰弱",
       "title": "2329 華泰 現價 27.25 <= 防守價 31.5",
-      "detail": "現價 27.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。"
+      "detail": "現價 27.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。"
     },
     {
       "key": "BOSS:8112:PULLBACK_ADD",
@@ -144,7 +144,7 @@
       "defenseStop": 182.0,
       "resistanceOrTrim": 200.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 170.0 跌破關鍵防守線 182.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 170.0 跌破關鍵防守線 182.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -190,7 +190,7 @@
       "defenseStop": 31.5,
       "resistanceOrTrim": 33.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 31.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 31.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -213,7 +213,7 @@
       "defenseStop": 12.3,
       "resistanceOrTrim": 15.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 11.27 跌破關鍵防守線 12.3！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 11.27 跌破關鍵防守線 12.3！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -236,7 +236,7 @@
       "defenseStop": 710.0,
       "resistanceOrTrim": 780.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 627.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 627.0 跌破關鍵防守線 710.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -282,7 +282,7 @@
       "defenseStop": 31.5,
       "resistanceOrTrim": 34.2,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 27.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意13:10 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 27.25 跌破關鍵防守線 31.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -376,7 +376,7 @@
       "defenseStop": 10.8,
       "resistanceOrTrim": 14.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 10.58 跌破關鍵防守線 10.8！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 10.58 跌破關鍵防守線 10.8！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -402,7 +402,7 @@
       "defenseStop": 34.0,
       "resistanceOrTrim": 52.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 30.65 跌破關鍵防守線 34.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 30.65 跌破關鍵防守線 34.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -428,7 +428,7 @@
       "defenseStop": 208.0,
       "resistanceOrTrim": 255.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 205.54 跌破關鍵防守線 208.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 205.54 跌破關鍵防守線 208.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -454,7 +454,7 @@
       "defenseStop": 13.0,
       "resistanceOrTrim": 19.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 10.71 跌破關鍵防守線 13.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 10.71 跌破關鍵防守線 13.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -480,7 +480,7 @@
       "defenseStop": 12.2,
       "resistanceOrTrim": 15.8,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 12.15 跌破關鍵防守線 12.2！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 12.15 跌破關鍵防守線 12.2！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -503,7 +503,7 @@
       "defenseStop": 142.0,
       "resistanceOrTrim": 180.0,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 134.85 跌破關鍵防守線 142.0！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 134.85 跌破關鍵防守線 142.0！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -529,7 +529,7 @@
       "defenseStop": 19.5,
       "resistanceOrTrim": 27.5,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 19.24 跌破關鍵防守線 19.5！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 19.24 跌破關鍵防守線 19.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -555,7 +555,7 @@
       "defenseStop": 37.5,
       "resistanceOrTrim": 48.5,
       "badge": "🚨 跌破前低防守警戒",
-      "advice": "現價 37.32 跌破關鍵防守線 37.5！嚴禁向下攤平，留意15:40 ET 尾盤站不回汰弱賣出降曝險。",
+      "advice": "現價 37.32 跌破關鍵防守線 37.5！嚴禁向下攤平，留意收盤前汰弱賣出降曝險。",
       "actionStatus": "SELL_STOP",
       "actionLabel": "🔴建議賣出(破防)",
       "shouldActNow": true,
@@ -750,8 +750,22 @@
   ],
   "scanHistoryToday": {
     "date": "2027-01-01",
-    "totalRuns": 29,
+    "totalRuns": 30,
     "runs": [
+      {
+        "time": "13:20:08",
+        "label": "⚡ 台股尾盤收盤前決策＆買賣執行哨",
+        "twiiPrice": 38835.27,
+        "twiiChangePct": -0.62,
+        "navTwd": 1032221,
+        "alphaPct": 5.46,
+        "quotesChecked": 33,
+        "tradesCount": 0,
+        "activeBossSignals": 7,
+        "newBossSignals": 0,
+        "tgPushed": true,
+        "note": "📡 整點／關鍵哨推播完畢｜巡檢 33 檔即時報價"
+      },
       {
         "time": "13:00:13",
         "label": "🔎 台股盤中 20m 巡檢撮合 (13:00)",
