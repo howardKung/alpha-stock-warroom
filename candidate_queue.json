@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01 21:00:28 (台灣時間)",
-  "date": "2027-01-01",
+  "updatedAt": "2027-01-02 05:30:27 (台灣時間)",
+  "date": "2027-01-02",
   "source": "boss_watchlist.json (themeWatchlists 12 themes)",
   "criteria": {
     "threeMaBullish": "lastPrice > ma20 > 0 AND lastPrice > ma50 > 0 AND (ma200 <= 0 OR lastPrice > ma200)",
