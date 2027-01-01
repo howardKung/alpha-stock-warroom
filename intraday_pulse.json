@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01 23:00:10 (台灣時間)",
-  "updatedEpochMs": 1798815610461,
+  "updatedAt": "2027-01-01 23:20:10 (台灣時間)",
+  "updatedEpochMs": 1798816810656,
   "intervalMinutes": 20,
-  "sessionCode": "US_QUIET_SCAN",
-  "checkpointLabel": "🔎 美股盤中 20m 巡檢撮合 (23:00)",
+  "sessionCode": "US_INTRADAY",
+  "checkpointLabel": "🇺🇸 美股開盤 20m 盯盤＆買賣建議哨",
   "overallStrategy": "🟢 盤中持續追蹤 10 檔大 Boss 買賣訊號（今日稍早已知會 TG，不重複洗版），每 20 分鐘自動刷新報價中。",
   "executedTrades": [],
   "bossActionableSignals": [
@@ -771,8 +771,22 @@
   ],
   "scanHistoryToday": {
     "date": "2027-01-01",
-    "totalRuns": 32,
+    "totalRuns": 33,
     "runs": [
+      {
+        "time": "23:20:10",
+        "label": "🇺🇸 美股開盤 20m 盯盤＆買賣建議哨",
+        "twiiPrice": 38835.27,
+        "twiiChangePct": -0.62,
+        "navTwd": 1032221,
+        "alphaPct": 5.46,
+        "quotesChecked": 33,
+        "tradesCount": 0,
+        "activeBossSignals": 10,
+        "newBossSignals": 0,
+        "tgPushed": true,
+        "note": "📡 整點／關鍵哨推播完畢｜巡檢 33 檔即時報價"
+      },
       {
         "time": "23:00:10",
         "label": "🔎 美股盤中 20m 巡檢撮合 (23:00)",
