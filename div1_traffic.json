@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 07:36:38 (台灣時間)",
+  "updatedAt": "2027-01-01 14:54:18 (台灣時間)",
   "apify": {
     "liveCount": 5,
     "totalRuns": 8,
@@ -209,6 +209,17 @@
     "portalUrl": "https://creators.n8n.io/"
   },
   "history": [
+    {
+      "time": "01-01 14:54",
+      "apifyRuns": 8,
+      "apifyUsers": 5,
+      "ghViews14d": 2,
+      "ghUniques14d": 2,
+      "ghClones14d": 124,
+      "n8nApproved": 0,
+      "events": [],
+      "tgSent": false
+    },
     {
       "time": "01-01 07:36",
       "apifyRuns": 8,
@@ -519,17 +530,6 @@
     },
     {
       "time": "12-24 02:59",
-      "apifyRuns": 8,
-      "apifyUsers": 5,
-      "ghViews14d": 2,
-      "ghUniques14d": 2,
-      "ghClones14d": 124,
-      "n8nApproved": 0,
-      "events": [],
-      "tgSent": false
-    },
-    {
-      "time": "12-23 19:28",
       "apifyRuns": 8,
       "apifyUsers": 5,
       "ghViews14d": 2,
